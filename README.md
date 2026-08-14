@@ -54,11 +54,16 @@ Following the build order in `CLAUDE.md`:
 
 1. ✅ **Project scaffolding** — Vite + React + Tailwind + Dexie + Router, design
    tokens, app shell, route structure, Settings with API-key entry.
-2. ⬜ Product context setup
-3. ⬜ Prospect profile creation
-4. ⬜ Research enrichment
-5. ⬜ Envisionment generation
-6. ⬜ Other outputs (talking points, one-pager, discovery deepeners)
+2. ✅ **Product context setup** — repeatable-section form + Claude document import.
+3. ✅ **Prospect profile creation** — light creation form + detail hub (Context /
+   Outputs tabs), context that compounds over time.
+4. ✅ **Research enrichment** — three parallel web searches, findings streamed in
+   as accept / edit / dismiss cards.
+5. ✅ **Envisionment generation** — streaming into a TipTap editor, reading view
+   first with edit-on-click, version history.
+6. ✅ **Other outputs** — demo talking points, follow-up one-pager, discovery
+   deepeners (talking points and one-pager use the envisionment as context;
+   deepeners deliberately do not).
 
 ## Branching workflow
 
