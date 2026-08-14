@@ -192,3 +192,43 @@ export function isSupportedDocument(file) {
   const type = file.type || '';
   return /pdf$/i.test(type) || /\.pdf$/i.test(name) || TEXT_LIKE.test(name);
 }
+
+// ── Streaming generation (Envisionment + other outputs, steps 5–6) ─────────
+
+/**
+ * Stream a generation into the UI. All AI generation streams (architecture
+ * decision) — watching the text appear is part of the experience, and it keeps
+ * long responses under HTTP timeouts. onChunk receives the full accumulated
+ * text each tick so callers can render progressively without stitching deltas.
+ *
+ * @param {{ system: string, user: string, maxTokens?: number, onChunk?: (fullText: string) => void }} opts
+ * @returns {Promise<string>} the complete generated text
+ */
+export async function streamGeneration({ system, user, maxTokens = 4000, onChunk }) {
+  const client = getClient();
+  const stream = client.messages.stream({
+    model: MODEL,
+    max_tokens: maxTokens,
+    system,
+    messages: [{ role: 'user', content: user }],
+  });
+
+  let full = '';
+  for await (const event of stream) {
+    if (event.type === 'content_block_delta' && event.delta?.type === 'text_delta') {
+      full += event.delta.text;
+      onChunk?.(full);
+    }
+  }
+
+  // Guard: fall back to the assembled final message if the delta loop yielded
+  // nothing (e.g. a non-text stop) so callers always get the real output.
+  if (!full) {
+    const final = await stream.finalMessage();
+    full = final.content
+      .filter((b) => b.type === 'text')
+      .map((b) => b.text)
+      .join('');
+  }
+  return full;
+}

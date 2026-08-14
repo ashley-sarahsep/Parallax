@@ -13,6 +13,7 @@ import Settings from './pages/Settings';
 import ProductSetup from './pages/ProductSetup';
 import ProspectNew from './pages/ProspectNew';
 import ProspectDetail from './pages/ProspectDetail';
+import Envisionment from './pages/Envisionment';
 import Placeholder from './pages/Placeholder';
 
 export default function App() {
@@ -27,16 +28,7 @@ export default function App() {
 
         <Route path="prospect/:id" element={<ProspectDetail />} />
 
-        <Route
-          path="prospect/:id/envision"
-          element={
-            <Placeholder
-              title="Envisionment"
-              description="A narrative of the prospect's transformed world — written in their language, honest about the transition, specific enough that it could only be about them."
-              step="Build order · Step 5"
-            />
-          }
-        />
+        <Route path="prospect/:id/envision" element={<Envisionment />} />
 
         <Route
           path="prospect/:id/talking-points"
