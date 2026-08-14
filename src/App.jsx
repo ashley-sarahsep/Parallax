@@ -11,6 +11,8 @@ import Shell from './components/layout/Shell';
 import Dashboard from './pages/Dashboard';
 import Settings from './pages/Settings';
 import ProductSetup from './pages/ProductSetup';
+import ProspectNew from './pages/ProspectNew';
+import ProspectDetail from './pages/ProspectDetail';
 import Placeholder from './pages/Placeholder';
 
 export default function App() {
@@ -21,27 +23,9 @@ export default function App() {
 
         <Route path="product" element={<ProductSetup />} />
 
-        <Route
-          path="prospect/new"
-          element={
-            <Placeholder
-              title="New prospect"
-              description="Start with a company name, industry, and contact role — everything else is optional and fills in over time. Capturing context here is itself part of the value: it pulls you into the prospect's world."
-              step="Build order · Step 3"
-            />
-          }
-        />
+        <Route path="prospect/new" element={<ProspectNew />} />
 
-        <Route
-          path="prospect/:id"
-          element={
-            <Placeholder
-              title="Prospect"
-              description="The hub for one prospect: their context and notes, the research you've accepted, and every generated output — envisionment, talking points, one-pager, and discovery deepeners."
-              step="Build order · Steps 3–6"
-            />
-          }
-        />
+        <Route path="prospect/:id" element={<ProspectDetail />} />
 
         <Route
           path="prospect/:id/envision"

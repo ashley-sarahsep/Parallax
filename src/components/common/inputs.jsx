@@ -35,3 +35,18 @@ export function TextArea({ label, rows = 3, className = '', ...rest }) {
     </label>
   );
 }
+
+export function Select({ label, options = [], className = '', ...rest }) {
+  return (
+    <label className="block">
+      <Label>{label}</Label>
+      <select className={`${fieldBase} ${className}`} {...rest}>
+        {options.map(([value, text]) => (
+          <option key={value} value={value}>
+            {text}
+          </option>
+        ))}
+      </select>
+    </label>
+  );
+}

@@ -9,7 +9,7 @@
  * inviting state, not an error.
  */
 import Button from '../common/Button';
-import { TextInput, TextArea } from '../common/inputs';
+import { TextInput, TextArea, Select } from '../common/inputs';
 
 export default function RepeatableSection({
   title,
@@ -52,17 +52,24 @@ export default function RepeatableSection({
           >
             <div className="grid gap-3 sm:grid-cols-2">
               {fields.map((field) => {
-                const Comp = field.type === 'textarea' ? TextArea : TextInput;
                 const spanFull =
                   field.type === 'textarea' || field.width === 'full';
+                const shared = {
+                  label: field.label,
+                  value: entry[field.key] || '',
+                  onChange: (e) => updateEntry(index, field.key, e.target.value),
+                };
+                let control;
+                if (field.type === 'textarea') {
+                  control = <TextArea placeholder={field.placeholder} {...shared} />;
+                } else if (field.type === 'select') {
+                  control = <Select options={field.options} {...shared} />;
+                } else {
+                  control = <TextInput placeholder={field.placeholder} {...shared} />;
+                }
                 return (
                   <div key={field.key} className={spanFull ? 'sm:col-span-2' : ''}>
-                    <Comp
-                      label={field.label}
-                      placeholder={field.placeholder}
-                      value={entry[field.key] || ''}
-                      onChange={(e) => updateEntry(index, field.key, e.target.value)}
-                    />
+                    {control}
                   </div>
                 );
               })}
