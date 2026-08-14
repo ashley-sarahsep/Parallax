@@ -14,6 +14,9 @@ import ProductSetup from './pages/ProductSetup';
 import ProspectNew from './pages/ProspectNew';
 import ProspectDetail from './pages/ProspectDetail';
 import Envisionment from './pages/Envisionment';
+import TalkingPoints from './pages/TalkingPoints';
+import OnePager from './pages/OnePager';
+import Deepeners from './pages/Deepeners';
 import Placeholder from './pages/Placeholder';
 
 export default function App() {
@@ -29,39 +32,9 @@ export default function App() {
         <Route path="prospect/:id" element={<ProspectDetail />} />
 
         <Route path="prospect/:id/envision" element={<Envisionment />} />
-
-        <Route
-          path="prospect/:id/talking-points"
-          element={
-            <Placeholder
-              title="Demo talking points"
-              description="A demo guide organized around the prospect's pain points, with branching guidance for the objections they might raise."
-              step="Build order · Step 6"
-            />
-          }
-        />
-
-        <Route
-          path="prospect/:id/one-pager"
-          element={
-            <Placeholder
-              title="Follow-up one-pager"
-              description="A shareable summary the internal champion can forward — so the value survives being re-explained to stakeholders who weren't on the call."
-              step="Build order · Step 6"
-            />
-          }
-        />
-
-        <Route
-          path="prospect/:id/deepeners"
-          element={
-            <Placeholder
-              title="Discovery deepeners"
-              description="Questions to ask next, drawn from the gaps in what you know — with why each matters and what to listen for."
-              step="Build order · Step 6"
-            />
-          }
-        />
+        <Route path="prospect/:id/talking-points" element={<TalkingPoints />} />
+        <Route path="prospect/:id/one-pager" element={<OnePager />} />
+        <Route path="prospect/:id/deepeners" element={<Deepeners />} />
 
         <Route path="settings" element={<Settings />} />
 
