@@ -12,6 +12,7 @@ import Dashboard from './pages/Dashboard';
 import Settings from './pages/Settings';
 import ProductSetup from './pages/ProductSetup';
 import ProspectNew from './pages/ProspectNew';
+import ProspectImport from './pages/ProspectImport';
 import ProspectDetail from './pages/ProspectDetail';
 import Envisionment from './pages/Envisionment';
 import TalkingPoints from './pages/TalkingPoints';
@@ -28,6 +29,7 @@ export default function App() {
         <Route path="product" element={<ProductSetup />} />
 
         <Route path="prospect/new" element={<ProspectNew />} />
+        <Route path="prospect/import" element={<ProspectImport />} />
 
         <Route path="prospect/:id" element={<ProspectDetail />} />
 

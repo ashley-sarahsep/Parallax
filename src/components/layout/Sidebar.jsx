@@ -43,6 +43,9 @@ export default function Sidebar() {
         <NavLink to="/prospect/new" className={navClass}>
           New prospect
         </NavLink>
+        <NavLink to="/prospect/import" className={navClass}>
+          Import prospects
+        </NavLink>
       </nav>
 
       {/* Prospect list */}

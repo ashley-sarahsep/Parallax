@@ -499,6 +499,7 @@ envision/
 /                           → Dashboard (prospect list + quick actions)
 /product                    → Product context setup
 /prospect/new               → New prospect creation
+/prospect/import            → CSV/spreadsheet import
 /prospect/:id               → Prospect detail (tabbed: context | outputs | notes)
 /prospect/:id/envision      → Generate/view envisionment
 /prospect/:id/talking-points → Generate/view talking points
@@ -601,6 +602,21 @@ The product context should feel substantial but not overwhelming. Pre-populate s
 The rep creates a new prospect. The minimum viable input is company name + industry + contact role. Everything else is optional at creation — the profile gets richer over time.
 
 On saving with at least a company name and industry, immediately offer to run research enrichment. Don't auto-run it — present a button: "Research this prospect's industry and company." The rep should feel in control of when AI kicks in.
+
+**Flow 2b: CSV / Spreadsheet Import**
+The rep uploads a CSV (or .xlsx) containing prospect data — typically exported from a CRM, a lead list from marketing, or a personal tracking spreadsheet.
+
+The import flow:
+
+1. **Upload:** The rep drops a file or clicks to browse. Accept .csv, .tsv, and .xlsx formats.
+2. **AI-powered column mapping:** Send the column headers and the first 3-5 rows to Claude with a prompt like: "Here are the headers and sample data from a prospect spreadsheet. Map each column to the corresponding Envision prospect field (companyName, industry, companySize, contactName, contactRole, currentTools, painPoints, triggerEvent, etc.) or mark it as 'unmapped' if it doesn't correspond to anything. Return the mapping as JSON." Present the suggested mapping to the rep as a simple review screen — each CSV column paired with the Envision field it maps to, with dropdowns to change the mapping or mark a column as "skip."
+3. **Preview:** Show the first few prospects as they'd appear after import, so the rep can confirm the data looks right before committing.
+4. **Import:** Create prospect records in bulk. Each imported prospect gets the same minimum treatment as a manually created one — it shows up in the prospect list, ready for research enrichment and context building.
+5. **Post-import nudge:** After import, surface a message like "12 prospects imported. Most are missing pain points and discovery context — these will produce better envisionments after you add notes from your conversations."
+
+**Why AI-powered mapping matters:** Reps export data from dozens of different sources. One CRM says "Account Name," another says "Company," a personal spreadsheet says "Org." A manual mapping UI where the rep has to match 15 columns is tedious enough that they won't bother. Claude reading the headers and saying "I think 'Org' is your company name and 'POC Title' is the contact role — right?" takes ten seconds and removes the friction that kills adoption of import features.
+
+**What the import should NOT do:** It should not auto-run research enrichment or generate envisionments for imported prospects. Bulk-imported data is typically thinner than manually entered data — a CRM export might have company name, contact, and industry, but no pain points, no trigger event, no discovery notes. The tool should make it easy to import and then clearly signal which prospects need more context before the AI can be useful. Generating confident envisionments from thin imported data would violate the product's core principle of specificity over generality.
 
 **Flow 3: Research Enrichment**
 When the rep triggers research, make 2-3 Claude API calls with web search enabled:

@@ -14,6 +14,8 @@
  */
 import Anthropic from '@anthropic-ai/sdk';
 import { buildProductExtractionPrompt } from '../prompts/product-extraction';
+import { buildColumnMappingPrompt } from '../prompts/import-mapping';
+import { normalizeMapping } from '../lib/importMapping';
 
 const API_KEY_STORAGE = 'envision_api_key';
 
@@ -231,4 +233,32 @@ export async function streamGeneration({ system, user, maxTokens = 4000, onChunk
       .join('');
   }
   return full;
+}
+
+// ── CSV / spreadsheet column mapping (Flow 2b) ─────────────────────────────
+
+/**
+ * Ask Claude to map spreadsheet columns to Envision prospect fields. Returns a
+ * mapping keyed by header; the rep reviews and can override every entry before
+ * import. Throws if no key is configured — callers fall back to the keyword
+ * heuristic in that case.
+ *
+ * @param {string[]} headers
+ * @param {object[]} sampleRows first few rows (objects keyed by header)
+ * @returns {Promise<Record<string,string>>}
+ */
+export async function mapSpreadsheetColumns(headers, sampleRows) {
+  const client = getClient();
+  const response = await client.messages.create({
+    model: MODEL,
+    max_tokens: 1500,
+    messages: [
+      { role: 'user', content: buildColumnMappingPrompt(headers, sampleRows.slice(0, 5)) },
+    ],
+  });
+  const text = response.content
+    .filter((b) => b.type === 'text')
+    .map((b) => b.text)
+    .join('');
+  return normalizeMapping(headers, extractJson(text));
 }

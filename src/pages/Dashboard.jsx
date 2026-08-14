@@ -31,9 +31,14 @@ export default function Dashboard() {
             Each prospect is a living picture of one buyer's world.
           </p>
         </div>
-        <Button intent="primary" onClick={() => navigate('/prospect/new')}>
-          New prospect
-        </Button>
+        <div className="flex items-center gap-2">
+          <Button intent="secondary" onClick={() => navigate('/prospect/import')}>
+            Import
+          </Button>
+          <Button intent="primary" onClick={() => navigate('/prospect/new')}>
+            New prospect
+          </Button>
+        </div>
       </header>
 
       {/* Gentle setup nudges — shown only while something foundational is missing. */}
