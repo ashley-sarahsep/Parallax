@@ -1,0 +1,52 @@
+/**
+ * Design tokens — the single source of truth for Envision's visual identity.
+ *
+ * Everything visual resolves through these custom properties, so the app can be
+ * re-skinned later (Phase 2/3 with Claude Design) by editing this one file. The
+ * spec (§9.7) ships "clean defaults, not final branding." Per the builder
+ * context, when a choice is open we go warmer and more restrained rather than
+ * default blue/purple — hence the warm off-white surfaces and a muted clay
+ * accent instead of the placeholder blue. Swap the accent freely; nothing in
+ * the components hardcodes a color.
+ */
+:root {
+  /* Surfaces — warm off-white, not stark white */
+  --surface-bg: #faf8f5;
+  --surface-card: #ffffff;
+  --surface-elevated: #ffffff;
+
+  /* Text */
+  --text-primary: #1c1a17;
+  --text-secondary: #6b655d;
+  --text-muted: #9a938a;
+
+  /* Borders */
+  --border-default: #e9e4dc;
+  --border-strong: #d6cfc4;
+
+  /* Accent — a restrained clay/terracotta, used sparingly.
+     Warm rather than corporate blue; signals craft over dashboard. */
+  --accent: #b0533a;
+  --accent-strong: #954127;
+  --accent-soft: #f7ede8;
+
+  /* Typography */
+  --font-body: 'Inter', system-ui, -apple-system, sans-serif;
+  --font-reading: 'Source Serif 4', Georgia, 'Times New Roman', serif;
+
+  /* Spacing rhythm */
+  --space-xs: 4px;
+  --space-sm: 8px;
+  --space-md: 16px;
+  --space-lg: 24px;
+  --space-xl: 32px;
+  --space-2xl: 48px;
+
+  /* Radius */
+  --radius-sm: 6px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+
+  /* Reading measure for generated narrative content */
+  --reading-width: 680px;
+}
