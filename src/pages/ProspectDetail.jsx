@@ -13,6 +13,7 @@ import { PIPELINE_STAGES } from '../lib/prospectOptions';
 import Button from '../components/common/Button';
 import ProspectContext from '../components/prospect/ProspectContext';
 import ProspectOutputs from '../components/prospect/ProspectOutputs';
+import ResearchPanel from '../components/research/ResearchPanel';
 
 const TABS = [
   ['context', 'Context'],
@@ -25,7 +26,6 @@ export default function ProspectDetail() {
   const { prospect, loading, saving, notFound, save, remove } = useProspect(id);
   const [tab, setTab] = useState('context');
   const [confirmDelete, setConfirmDelete] = useState(false);
-  const [researchNote, setResearchNote] = useState(false);
 
   if (loading) {
     return <div className="px-8 py-10 text-sm text-text-muted">Loading…</div>;
@@ -98,24 +98,12 @@ export default function ProspectDetail() {
 
       {/* Active tab */}
       {tab === 'context' ? (
-        <ProspectContext
-          key={prospect.id}
-          prospect={prospect}
-          saving={saving}
-          onSave={save}
-          onResearch={() => setResearchNote(true)}
-        />
+        <>
+          <ResearchPanel prospect={prospect} onSave={save} />
+          <ProspectContext key={prospect.id} prospect={prospect} saving={saving} onSave={save} />
+        </>
       ) : (
         <ProspectOutputs prospectId={prospect.id} />
-      )}
-
-      {/* Research enrichment is the next build step; keep the offer honest. */}
-      {researchNote && tab === 'context' && (
-        <div className="mt-6 rounded-md bg-surface-bg px-4 py-3 text-sm text-text-secondary">
-          Research enrichment lands next (build order step 4). It'll research the
-          industry, company, and likely pain points and surface them as cards you
-          accept, edit, or dismiss.
-        </div>
       )}
 
       {/* Danger zone — quiet, with confirmation */}

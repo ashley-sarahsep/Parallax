@@ -119,7 +119,7 @@ function fileToBase64(file) {
  * Pull a JSON object out of a model response, tolerating stray prose or code
  * fences. Returns the parsed object, or throws if nothing parseable is found.
  */
-function extractJson(text) {
+export function extractJson(text) {
   const cleaned = text.replace(/```json\s*|\s*```/g, '').trim();
   try {
     return JSON.parse(cleaned);

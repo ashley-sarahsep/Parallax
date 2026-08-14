@@ -17,7 +17,7 @@ function stripEmpty(entries) {
   return entries.filter((e) => Object.values(e).some((v) => String(v || '').trim()));
 }
 
-export default function ProspectContext({ prospect, saving, onSave, onResearch }) {
+export default function ProspectContext({ prospect, saving, onSave }) {
   const [form, setForm] = useState(() => ({
     companyName: prospect.companyName || '',
     industry: prospect.industry || '',
@@ -66,22 +66,6 @@ export default function ProspectContext({ prospect, saving, onSave, onResearch }
 
   return (
     <div>
-      {/* Research enrichment offer (wired up in build order step 4) */}
-      <div className="mb-8 flex items-center justify-between rounded-lg border border-border bg-accent-soft/60 px-5 py-4">
-        <div>
-          <p className="text-sm font-medium text-text-primary">
-            Research this prospect
-          </p>
-          <p className="mt-0.5 text-sm text-text-secondary">
-            Let Envision research their industry, company, and likely pain points —
-            you review and accept what's useful.
-          </p>
-        </div>
-        <Button intent="secondary" onClick={onResearch}>
-          Research
-        </Button>
-      </div>
-
       {/* Company & contact */}
       <section className="grid gap-4 sm:grid-cols-2">
         <div className="sm:col-span-2">
