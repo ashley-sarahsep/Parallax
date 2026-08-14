@@ -10,6 +10,7 @@ import { Routes, Route } from 'react-router-dom';
 import Shell from './components/layout/Shell';
 import Dashboard from './pages/Dashboard';
 import Settings from './pages/Settings';
+import ProductSetup from './pages/ProductSetup';
 import Placeholder from './pages/Placeholder';
 
 export default function App() {
@@ -18,16 +19,7 @@ export default function App() {
       <Route element={<Shell />}>
         <Route index element={<Dashboard />} />
 
-        <Route
-          path="product"
-          element={
-            <Placeholder
-              title="Product setup"
-              description="Describe your product once — value props, features, differentiators, honest objections, case studies, and limitations. This grounds every envisionment so outputs are specific, not generic."
-              step="Build order · Step 2"
-            />
-          }
-        />
+        <Route path="product" element={<ProductSetup />} />
 
         <Route
           path="prospect/new"

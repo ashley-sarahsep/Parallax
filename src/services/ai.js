@@ -13,6 +13,7 @@
  * storage, the client factory, and a connection test used by Settings.
  */
 import Anthropic from '@anthropic-ai/sdk';
+import { buildProductExtractionPrompt } from '../prompts/product-extraction';
 
 const API_KEY_STORAGE = 'envision_api_key';
 
@@ -88,4 +89,106 @@ export async function testConnection(key) {
     }
     return { ok: false, message: err?.message || 'Could not reach the Claude API.' };
   }
+}
+
+// ── Document parsing (Product setup, build order step 2) ───────────────────
+
+/** File types we can hand to Claude as plain text (read client-side). */
+const TEXT_LIKE = /\.(txt|md|markdown|csv|json|html?|rtf)$/i;
+
+/** Read a File as a UTF-8 string. */
+function fileToText(file) {
+  return file.text();
+}
+
+/** Read a File as base64 (no data: prefix) — used for PDF document blocks. */
+function fileToBase64(file) {
+  return new Promise((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onerror = () => reject(new Error('Could not read the file.'));
+    reader.onload = () => {
+      const result = String(reader.result || '');
+      // strip the "data:<mime>;base64," prefix
+      resolve(result.slice(result.indexOf(',') + 1));
+    };
+    reader.readAsDataURL(file);
+  });
+}
+
+/**
+ * Pull a JSON object out of a model response, tolerating stray prose or code
+ * fences. Returns the parsed object, or throws if nothing parseable is found.
+ */
+function extractJson(text) {
+  const cleaned = text.replace(/```json\s*|\s*```/g, '').trim();
+  try {
+    return JSON.parse(cleaned);
+  } catch {
+    // Fall back to the outermost {...} span.
+    const start = cleaned.indexOf('{');
+    const end = cleaned.lastIndexOf('}');
+    if (start !== -1 && end > start) {
+      return JSON.parse(cleaned.slice(start, end + 1));
+    }
+    throw new Error("Couldn't read structured product info from that document.");
+  }
+}
+
+/**
+ * Extract structured product context from an uploaded document or pasted text.
+ *
+ * The rep gets to review and edit everything before it's saved (see the Product
+ * setup screen), so this returns a plain partial-product object — never writes
+ * to storage itself.
+ *
+ * @param {{ file?: File, text?: string }} input
+ * @returns {Promise<object>} partial product ({ valueProps, features, ... })
+ */
+export async function parseProductDocument({ file, text } = {}) {
+  const client = getClient();
+  const instruction = buildProductExtractionPrompt();
+
+  // Build the user content: pasted text and text-like files go in as text;
+  // PDFs go in as a document block so Claude reads them natively.
+  let content;
+  if (file && /pdf$/i.test(file.type || file.name)) {
+    const data = await fileToBase64(file);
+    content = [
+      {
+        type: 'document',
+        source: { type: 'base64', media_type: 'application/pdf', data },
+      },
+      { type: 'text', text: instruction },
+    ];
+  } else {
+    const raw = text ?? (file ? await fileToText(file) : '');
+    if (!raw.trim()) {
+      throw new Error('That file looks empty — try another, or paste the text.');
+    }
+    content = [
+      { type: 'text', text: `PRODUCT DOCUMENT:\n\n${raw}` },
+      { type: 'text', text: instruction },
+    ];
+  }
+
+  const response = await client.messages.create({
+    model: MODEL,
+    max_tokens: 4000,
+    messages: [{ role: 'user', content }],
+  });
+
+  const textOut = response.content
+    .filter((b) => b.type === 'text')
+    .map((b) => b.text)
+    .join('');
+
+  return extractJson(textOut);
+}
+
+/** True when a filename/type is something we can parse today. */
+export function isSupportedDocument(file) {
+  if (!file) return false;
+  const name = file.name || '';
+  const type = file.type || '';
+  return /pdf$/i.test(type) || /\.pdf$/i.test(name) || TEXT_LIKE.test(name);
 }
