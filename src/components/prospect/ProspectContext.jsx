@@ -20,6 +20,7 @@ function stripEmpty(entries) {
 export default function ProspectContext({ prospect, saving, onSave }) {
   const [form, setForm] = useState(() => ({
     companyName: prospect.companyName || '',
+    website: prospect.website || '',
     industry: prospect.industry || '',
     industryDetail: prospect.industryDetail || '',
     companySize: prospect.companySize || '',
@@ -75,6 +76,12 @@ export default function ProspectContext({ prospect, saving, onSave }) {
             onChange={(e) => update({ companyName: e.target.value })}
           />
         </div>
+        <TextInput
+          label="Website"
+          placeholder="northwindhealth.com"
+          value={form.website}
+          onChange={(e) => update({ website: e.target.value })}
+        />
         <TextInput
           label="Industry"
           value={form.industry}

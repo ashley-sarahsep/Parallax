@@ -155,6 +155,7 @@ export function prospectContextBlock(prospect) {
   sections.push(
     block([
       line('COMPANY', prospect.companyName),
+      line('WEBSITE', prospect.website),
       line('INDUSTRY', prospect.industry),
       line('VERTICAL', prospect.industryDetail),
       line('COMPANY SIZE', prospect.companySize),

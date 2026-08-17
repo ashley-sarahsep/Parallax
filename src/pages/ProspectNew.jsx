@@ -23,6 +23,7 @@ export default function ProspectNew() {
   const { products, refreshProspects } = useApp();
   const [form, setForm] = useState({
     companyName: '',
+    website: '',
     industry: '',
     industryDetail: '',
     companySize: '',
@@ -76,6 +77,12 @@ export default function ProspectNew() {
             autoFocus
           />
         </div>
+        <TextInput
+          label="Website"
+          placeholder="northwindhealth.com"
+          value={form.website}
+          onChange={(e) => update({ website: e.target.value })}
+        />
         <TextInput
           label="Industry"
           placeholder="Digital health"

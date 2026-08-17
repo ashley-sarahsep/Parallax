@@ -34,6 +34,7 @@ const SHARED_OUTPUT_RULES = `Use web search to ground what you can. Then return 
 
 Rules:
 - Prefer specific over generic. Tie findings to this company's size, vertical, and role — not the broad industry.
+- Prefer concrete, sourced numbers. Where a credible figure exists — a benchmark, market size, adoption rate, typical cost or time — include it in the summary with its source. A specific statistic the rep can quote is worth more than a general observation. Never invent, round, or approximate a number to seem precise.
 - Return only what you can support. If search turns up little, return fewer findings (an empty array [] is a valid, honest answer). Do not fabricate news, numbers, or quotes.
 - Mark each finding's confidence honestly. "inferred" is fine and useful; a fake "confirmed" is not.
 - Keep it to the 3–5 findings that would most change how the rep prepares.
@@ -43,6 +44,7 @@ Return the JSON array only.`;
 export function buildResearchPrompt(type, prospect) {
   const {
     companyName,
+    website,
     industry,
     industryDetail,
     companySize,
@@ -51,6 +53,14 @@ export function buildResearchPrompt(type, prospect) {
 
   const vertical = industryDetail || industry;
   const sizeClause = companySize ? ` (roughly ${companySize} employees)` : '';
+  // Identity anchors the model must use before trusting any company-specific
+  // fact — the guard against confusing a same-named business for this one.
+  const anchors = [
+    website ? `website ${website}` : null,
+    vertical ? `${vertical} sector` : null,
+    companySize ? `~${companySize} employees` : null,
+  ].filter(Boolean);
+  const anchorClause = anchors.length ? anchors.join(', ') : 'the details above';
 
   if (type === 'industry') {
     return `You are briefing a B2B sales rep before they engage ${companyName || 'a prospect'}, a ${vertical} company${sizeClause}. Research the current pressures, trends, and challenges specific to ${vertical} companies of this size heading into 2026 — regulatory shifts, market dynamics, where teams like theirs are investing.
@@ -59,7 +69,13 @@ ${SHARED_OUTPUT_RULES}`;
   }
 
   if (type === 'company') {
-    return `You are briefing a B2B sales rep before they engage ${companyName}, a ${vertical} company${sizeClause}. Research anything recent and specific about ${companyName} itself: funding, leadership changes, product launches, strategy shifts, notable news. Only report what you can actually find about THIS company — if you can't confirm it's the right company or find real news, return an empty array rather than guessing.
+    return `You are briefing a B2B sales rep before they engage ${companyName}, a ${vertical} company${sizeClause}. Research anything recent and specific about ${companyName} itself: funding, leadership changes, product launches, strategy shifts, notable news.
+
+CONFIRM IDENTITY FIRST. "${companyName}" may share its name with other, unrelated businesses. Use the anchors you have — ${anchorClause} — to make sure every fact you report is about THIS specific company. Do not blend details from same-named companies together.
+
+If more than one plausible company matches the name and you cannot tell which one is the prospect, do NOT guess and do NOT merge them. Instead return a single finding: title "Confirm which company — the name is ambiguous", confidence "inferred", and a summary that lists each candidate with what distinguishes it (website, headquarters, size, focus) so the rep can pick the right one. Report nothing else in that case.
+
+If you can confirm identity but simply can't find real news, return an empty array rather than inventing any.
 
 ${SHARED_OUTPUT_RULES}`;
   }

@@ -16,6 +16,7 @@
 // Target fields the rep can map a column to. Order = display order.
 export const FIELD_OPTIONS = [
   ['companyName', 'Company name'],
+  ['website', 'Website / domain'],
   ['industry', 'Industry'],
   ['industryDetail', 'Vertical / specific'],
   ['companySize', 'Company size'],
@@ -41,6 +42,7 @@ const ARRAY_FIELDS = new Set(['currentTools', 'painPoints', 'competitors']);
 // Keyword → field guesses, checked in order (first match wins). Company is
 // checked before generic "name" so "Company Name" doesn't become contactName.
 const HEURISTICS = [
+  [/(website|domain|\burl\b|web ?site|homepage)/, 'website'],
   [/(company|account|organi[sz]ation|\borg\b|business)/, 'companyName'],
   [/(industry|vertical|sector|market)/, 'industry'],
   [/(size|employees|headcount|staff|team size)/, 'companySize'],

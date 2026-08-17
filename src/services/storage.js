@@ -54,6 +54,10 @@ const defaults = {
   prospects: () => ({
     productId: null,
     companyName: '',
+    // Website / domain — the disambiguation anchor. A company name alone is
+    // ambiguous (many businesses share one); the domain lets research confirm
+    // it's looking at the right company before reporting anything.
+    website: '',
     industry: '',
     industryDetail: '',
     companySize: '',
