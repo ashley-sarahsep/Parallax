@@ -31,6 +31,31 @@ export const PIPELINE_STAGES = [
   ['closed-lost', 'Closed — Lost'],
 ];
 
+/**
+ * A colour per pipeline stage, so a prospect's status reads at a glance on the
+ * dashboard and in the sidebar. `dot` is the solid marker; `soft`/`text` are a
+ * matched pale-fill + readable-text pair for pill labels. Warm, low-saturation
+ * tones that sit alongside the app's palette rather than shouting over it —
+ * cooler early in the funnel, warming through the deal, green/grey at the end.
+ *
+ * Class strings are written out in full (no interpolation) so Tailwind's
+ * content scanner keeps them in the build.
+ */
+export const STAGE_COLORS = {
+  research: { dot: 'bg-slate-400', soft: 'bg-slate-100', text: 'text-slate-700' },
+  discovery: { dot: 'bg-sky-500', soft: 'bg-sky-100', text: 'text-sky-800' },
+  demo: { dot: 'bg-indigo-500', soft: 'bg-indigo-100', text: 'text-indigo-800' },
+  proposal: { dot: 'bg-amber-500', soft: 'bg-amber-100', text: 'text-amber-800' },
+  negotiation: { dot: 'bg-orange-500', soft: 'bg-orange-100', text: 'text-orange-800' },
+  'closed-won': { dot: 'bg-emerald-500', soft: 'bg-emerald-100', text: 'text-emerald-800' },
+  'closed-lost': { dot: 'bg-rose-400', soft: 'bg-rose-100', text: 'text-rose-700' },
+};
+
+/** Colour classes for a stage value, falling back to the first stage. */
+export function stageColor(value) {
+  return STAGE_COLORS[value] || STAGE_COLORS.research;
+}
+
 export const PRIORITY = [
   ['high', 'High'],
   ['medium', 'Medium'],

@@ -8,6 +8,7 @@
  */
 import { NavLink } from 'react-router-dom';
 import { useApp } from '../../context/AppContext';
+import StageBadge from '../prospect/StageBadge';
 
 const navItemBase =
   'block rounded-md px-3 py-2 text-sm font-medium transition-colors';
@@ -62,11 +63,14 @@ export default function Sidebar() {
         <div className="space-y-1">
           {prospects.map((p) => (
             <NavLink key={p.id} to={`/prospect/${p.id}`} className={navClass}>
-              <span className="block truncate">
-                {p.companyName || 'Untitled prospect'}
+              <span className="flex items-center gap-2">
+                <StageBadge stage={p.pipelineStage} variant="dot" />
+                <span className="truncate">
+                  {p.companyName || 'Untitled prospect'}
+                </span>
               </span>
               {p.industry && (
-                <span className="block truncate text-xs text-text-muted">
+                <span className="block truncate pl-[18px] text-xs text-text-muted">
                   {p.industry}
                 </span>
               )}
