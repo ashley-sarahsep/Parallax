@@ -7,7 +7,7 @@ import { Link, useNavigate } from 'react-router-dom';
 import { useApp } from '../context/AppContext';
 import { hasApiKey } from '../services/ai';
 import Button from '../components/common/Button';
-import EmptyState from '../components/common/EmptyState';
+import QuickStart from '../components/QuickStart';
 
 export default function Dashboard() {
   const { prospects, products, hydrated } = useApp();
@@ -15,6 +15,16 @@ export default function Dashboard() {
 
   if (!hydrated) {
     return <div className="px-8 py-10 text-sm text-text-muted">Loading…</div>;
+  }
+
+  // First-run / empty workspace: lead with the quick-start guide so the rep
+  // never has to guess what to do next.
+  if (prospects.length === 0) {
+    return (
+      <div className="mx-auto max-w-3xl px-8 py-10">
+        <QuickStart />
+      </div>
+    );
   }
 
   const needsApiKey = !hasApiKey();
@@ -67,38 +77,24 @@ export default function Dashboard() {
         </div>
       )}
 
-      {prospects.length === 0 ? (
-        <div className="rounded-lg border border-border bg-surface-card">
-          <EmptyState
-            title="No prospects yet"
-            description="Start with a company name and industry. The picture gets richer as you learn more — before the first call, and after every one."
-            action={
-              <Button intent="primary" onClick={() => navigate('/prospect/new')}>
-                Add your first prospect
-              </Button>
-            }
-          />
-        </div>
-      ) : (
-        <ul className="grid gap-3 sm:grid-cols-2">
-          {prospects.map((p) => (
-            <li key={p.id}>
-              <Link
-                to={`/prospect/${p.id}`}
-                className="block rounded-lg border border-border bg-surface-card p-5 transition-colors hover:border-border-strong"
-              >
-                <h3 className="font-body font-semibold text-text-primary">
-                  {p.companyName || 'Untitled prospect'}
-                </h3>
-                <p className="mt-0.5 text-sm text-text-secondary">
-                  {[p.industry, p.contactRole].filter(Boolean).join(' · ') ||
-                    'No details yet'}
-                </p>
-              </Link>
-            </li>
-          ))}
-        </ul>
-      )}
+      <ul className="grid gap-3 sm:grid-cols-2">
+        {prospects.map((p) => (
+          <li key={p.id}>
+            <Link
+              to={`/prospect/${p.id}`}
+              className="block rounded-lg border border-border bg-surface-card p-5 transition-colors hover:border-border-strong"
+            >
+              <h3 className="font-body font-semibold text-text-primary">
+                {p.companyName || 'Untitled prospect'}
+              </h3>
+              <p className="mt-0.5 text-sm text-text-secondary">
+                {[p.industry, p.contactRole].filter(Boolean).join(' · ') ||
+                  'No details yet'}
+              </p>
+            </Link>
+          </li>
+        ))}
+      </ul>
     </div>
   );
 }

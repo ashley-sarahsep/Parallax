@@ -37,6 +37,9 @@ export default function Sidebar() {
         <NavLink to="/" end className={navClass}>
           Dashboard
         </NavLink>
+        <NavLink to="/welcome" className={navClass}>
+          Quick start
+        </NavLink>
         <NavLink to="/product" className={navClass}>
           Product setup
         </NavLink>

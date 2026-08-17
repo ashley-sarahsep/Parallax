@@ -9,6 +9,7 @@
 import { Routes, Route } from 'react-router-dom';
 import Shell from './components/layout/Shell';
 import Dashboard from './pages/Dashboard';
+import Welcome from './pages/Welcome';
 import Settings from './pages/Settings';
 import ProductSetup from './pages/ProductSetup';
 import ProspectNew from './pages/ProspectNew';
@@ -25,6 +26,7 @@ export default function App() {
     <Routes>
       <Route element={<Shell />}>
         <Route index element={<Dashboard />} />
+        <Route path="welcome" element={<Welcome />} />
 
         <Route path="product" element={<ProductSetup />} />
 
