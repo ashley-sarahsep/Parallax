@@ -45,6 +45,9 @@ const defaults = {
     limitations: [],
     rawDocuments: [],
     tone: 'professional',
+    // "My tone": the rep's own voice — written guidance plus writing samples
+    // the model emulates (style only). Only used when tone === 'my-tone'.
+    toneGuide: { instructions: '', samples: [] }, // samples: [{ name, content }]
     createdAt: now(),
     updatedAt: now(),
   }),

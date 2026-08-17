@@ -14,12 +14,14 @@ import Button from '../components/common/Button';
 import { TextInput } from '../components/common/inputs';
 import RepeatableSection from '../components/product/RepeatableSection';
 import DocumentImport from '../components/product/DocumentImport';
+import ToneGuide from '../components/product/ToneGuide';
 
 const TONES = [
   ['consultative', 'Consultative'],
   ['professional', 'Professional'],
   ['casual', 'Casual'],
   ['technical', 'Technical'],
+  ['my-tone', 'My tone'],
 ];
 
 // Field definitions for each structured section. Kept declarative so the
@@ -124,6 +126,7 @@ const SECTIONS = [
 const EMPTY_FORM = {
   name: '',
   tone: 'professional',
+  toneGuide: { instructions: '', samples: [] },
   valueProps: [],
   features: [],
   differentiators: [],
@@ -265,6 +268,11 @@ export default function ProductSetup() {
           </div>
         </div>
       </section>
+
+      {/* "My tone" voice editor — only when the rep chooses their own voice */}
+      {form.tone === 'my-tone' && (
+        <ToneGuide value={form.toneGuide} onChange={(toneGuide) => update({ toneGuide })} />
+      )}
 
       {/* Structured sections */}
       <div className="mt-4">

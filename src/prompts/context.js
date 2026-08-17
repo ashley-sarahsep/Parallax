@@ -14,6 +14,52 @@
 
 const has = (v) => (Array.isArray(v) ? v.length > 0 : String(v ?? '').trim() !== '');
 
+// Cap on writing-sample text sent per generation, to keep "My tone" from
+// ballooning token cost. Enough to establish voice without shipping whole docs.
+const TONE_SAMPLE_CHAR_CAP = 6000;
+
+/**
+ * Render the tone directive for the system prompt. For the preset tones this is
+ * a one-liner; for "My tone" it becomes a voice block carrying the rep's own
+ * guidance and (capped) writing samples, with strict rules: emulate HOW they
+ * write, never copy content, never let style override honesty.
+ */
+function toneBlock(product) {
+  if (product.tone === 'my-tone') {
+    const guide = product.toneGuide || {};
+    const instructions = String(guide.instructions || '').trim();
+    const samples = (guide.samples || [])
+      .map((s) => String(s.content || '').trim())
+      .filter(Boolean);
+
+    // If "My tone" is selected but nothing was provided, fall back gracefully.
+    if (!instructions && !samples.length) {
+      return "PREFERRED TONE: the rep's own voice (no guidance provided yet — write naturally and plainly).";
+    }
+
+    let sampleText = samples.join('\n\n---\n\n');
+    let truncated = false;
+    if (sampleText.length > TONE_SAMPLE_CHAR_CAP) {
+      sampleText = sampleText.slice(0, TONE_SAMPLE_CHAR_CAP);
+      truncated = true;
+    }
+
+    const parts = [
+      "VOICE — WRITE IN THE REP'S OWN VOICE:",
+      "Write these outputs in the rep's personal voice. Match their cadence, vocabulary, sentence length, and level of formality. Emulate HOW they write, not WHAT they wrote — never reuse phrases or content from the samples verbatim, and never invent facts to fit the style. If matching the voice would ever require overstating or being less honest, stay honest; voice never overrides the specificity and honesty principles above.",
+    ];
+    if (instructions) parts.push(`Their guidance on their voice:\n${instructions}`);
+    if (sampleText) {
+      parts.push(
+        `Writing samples to emulate (style only${truncated ? '; truncated' : ''}):\n"""\n${sampleText}\n"""`,
+      );
+    }
+    return parts.join('\n\n');
+  }
+
+  return has(product.tone) ? `PREFERRED TONE: ${product.tone}` : null;
+}
+
 /** A "Label: value" line, or nothing if the value is empty. */
 function line(label, value) {
   return has(value) ? `${label}: ${value}` : null;
@@ -32,7 +78,8 @@ export function productContextBlock(product) {
   const sections = [];
 
   if (has(product.name)) sections.push(`PRODUCT: ${product.name}`);
-  if (has(product.tone)) sections.push(`PREFERRED TONE: ${product.tone}`);
+  const tone = toneBlock(product);
+  if (tone) sections.push(tone);
 
   if (has(product.valueProps)) {
     sections.push(
