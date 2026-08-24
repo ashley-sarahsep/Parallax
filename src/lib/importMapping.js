@@ -13,6 +13,8 @@
  * conversation before the AI can help (spec Flow 2b).
  */
 
+import { PIPELINE_STAGES, URGENCY } from './prospectOptions';
+
 // Target fields the rep can map a column to. Order = display order.
 export const FIELD_OPTIONS = [
   ['companyName', 'Company name'],
@@ -28,6 +30,8 @@ export const FIELD_OPTIONS = [
   ['triggerEvent', 'Trigger event'],
   ['successCriteria', 'Success criteria'],
   ['timeline', 'Timeline'],
+  ['urgency', 'Urgency'],
+  ['pipelineStage', 'Pipeline stage'],
   ['competitors', 'Competitor'],
   ['freeformNotes', 'Notes'],
   ['skip', '— Skip —'],
@@ -39,16 +43,20 @@ export const FIELD_LABELS = Object.fromEntries(FIELD_OPTIONS);
 // Fields that accumulate multiple values into an array.
 const ARRAY_FIELDS = new Set(['currentTools', 'painPoints', 'competitors']);
 
-// Keyword → field guesses, checked in order (first match wins). Company is
-// checked before generic "name" so "Company Name" doesn't become contactName.
+// Keyword → field guesses, checked in order (first match wins). Ordering runs
+// specific-before-broad so qualifier words win over the noun they qualify:
+// "Org Size" must hit companySize before the \borg\b company rule, and
+// "POC Title" must hit contactRole before the poc/name contact rule.
 const HEURISTICS = [
   [/(website|domain|\burl\b|web ?site|homepage)/, 'website'],
+  [/(size|employees|headcount|staff|team ?size)/, 'companySize'],
   [/(company|account|organi[sz]ation|\borg\b|business)/, 'companyName'],
   [/(industry|vertical|sector|market)/, 'industry'],
-  [/(size|employees|headcount|staff|team size)/, 'companySize'],
+  [/(role|title|position|\bjob\b)/, 'contactRole'],
   [/(contact|poc|full ?name|first ?name|last ?name|\bname\b)/, 'contactName'],
-  [/(role|title|position|job)/, 'contactRole'],
   [/(function|department|\bdept\b|area)/, 'contactFunctionalArea'],
+  [/(pipeline|\bstage\b)/, 'pipelineStage'],
+  [/(urgency|priority)/, 'urgency'],
   [/(tools?|software|stack|current|systems?)/, 'currentTools'],
   [/(pain|problem|challenge|need|frustration)/, 'painPoints'],
   [/(trigger|reason|why|event)/, 'triggerEvent'],
@@ -57,6 +65,28 @@ const HEURISTICS = [
   [/(competitor|alternative|evaluating|vs\b|incumbent)/, 'competitors'],
   [/(notes?|comments?|description|detail|context)/, 'freeformNotes'],
 ];
+
+// Normalize a free-text stage/urgency cell to one of our enum values, or ''
+// (which lets the storage default stand). Case/spacing tolerant, with a few
+// common synonyms — we'd rather leave a value unset than guess it wrong.
+function normalizeStage(val) {
+  const s = val.toLowerCase().trim().replace(/[\s_]+/g, '-');
+  if (PIPELINE_STAGES.some(([v]) => v === s)) return s;
+  if (/won/.test(s)) return 'closed-won';
+  if (/lost/.test(s)) return 'closed-lost';
+  return '';
+}
+
+function normalizeUrgency(val) {
+  const u = val.toLowerCase().trim();
+  if (URGENCY.some(([v]) => v === u)) return u;
+  const synonyms = {
+    high: 'urgent', hot: 'urgent',
+    medium: 'evaluating', warm: 'evaluating',
+    low: 'exploring', cold: 'exploring',
+  };
+  return synonyms[u] || '';
+}
 
 /** Keyword-based mapping used when no API key is available or AI mapping fails. */
 export function heuristicMapping(headers) {
@@ -101,6 +131,13 @@ export function buildProspectFromRow(row, mapping, productId = null) {
       ];
     } else if (field === 'competitors') {
       data.competitors = [...(data.competitors || []), { name: val, notes: '' }];
+    } else if (field === 'pipelineStage') {
+      // Only set a recognized stage; otherwise leave the storage default.
+      const stage = normalizeStage(val);
+      if (stage) data.pipelineStage = stage;
+    } else if (field === 'urgency') {
+      const urgency = normalizeUrgency(val);
+      if (urgency) data.urgency = urgency;
     } else {
       // Scalar. If two columns map to the same field, join rather than clobber.
       data[field] = data[field] ? `${data[field]} | ${val}` : val;
