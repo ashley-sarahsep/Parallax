@@ -70,6 +70,22 @@ See `docs/envision-spec.md` Section 9.5 for full prompt templates.
 - **staging** — testing (merge from acceptance when features are complete)
 - **production** — deployed (merge from staging when tested)
 
+## Testing
+
+- **Offline test suite (Vitest + React Testing Library).** `npm test` runs the full
+  suite (`npm run test:watch` for watch mode). It covers everything testable
+  *without* an API key: spreadsheet/CSV/TSV/XLSX parsing, import column mapping
+  (heuristic fallback), storage/IndexedDB CRUD + cascade delete, document-format
+  validation, and component smoke tests. It runs in a few seconds.
+- Tests live in `src/__tests__/` mirroring the source; fixtures in
+  `src/__tests__/fixtures/`. Parsing tests use `// @vitest-environment node`
+  (SheetJS misreads an arrayBuffer under jsdom); everything else runs in jsdom.
+- **Run `npm test` after changes** and add coverage when you fix a bug, so it
+  can't regress. The rule from the test-automation spec: a rep should never hit
+  a parsing/import/storage bug during a live API-key session — if they do, that's
+  a gap in this suite. AI output quality (prompt behavior, tone, research) is
+  judged live with a real key and is out of scope for the offline suite.
+
 ## Coding Standards
 
 - Well-commented code explaining *why*, not just *what*

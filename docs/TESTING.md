@@ -122,6 +122,17 @@ Prospect profiles at several depths (import rows or hand-entered):
 - ⛔ 📦 Empty sample / "My tone" selected with nothing provided — graceful
   fallback to plain writing.
 
+## 3a. Automated offline suite (`npm test`)
+
+The 📦 layer is now an automated Vitest suite — run `npm test` (a few seconds).
+It covers spreadsheet/CSV/TSV/XLSX parsing, import column mapping (including the
+qualifier-collision regressions — Org Size, POC Title — and stage/urgency),
+storage/IndexedDB CRUD + cascade delete, document-format validation, and
+component smoke tests for every major screen. Tests live in `src/__tests__/`
+with fixtures in `src/__tests__/fixtures/`; the large-volume case is generated
+in-memory rather than committed. Add a test whenever you fix a 📦 bug so it
+can't come back. AI-output quality stays 🔑 (judged live) and is out of scope.
+
 ## 4. Running checks (for the code session)
 
 - Dev server: `npm run dev` (Vite, port 5173) from `/home/user/Envision`.

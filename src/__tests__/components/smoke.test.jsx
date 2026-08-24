@@ -1,0 +1,77 @@
+// Component smoke tests — every major screen renders without crashing, in the
+// states that matter (empty workspace, forms, not-found). These run in jsdom.
+import { describe, it, expect } from 'vitest';
+import { render, screen } from '@testing-library/react';
+import { MemoryRouter } from 'react-router-dom';
+import App from '../../App';
+import { AppProvider } from '../../context/AppContext';
+import { storage } from '../../services/storage';
+
+function renderApp(route = '/') {
+  return render(
+    <MemoryRouter initialEntries={[route]}>
+      <AppProvider>
+        <App />
+      </AppProvider>
+    </MemoryRouter>,
+  );
+}
+
+describe('screen smoke tests', () => {
+  it('empty dashboard leads with the quick-start guide', async () => {
+    renderApp('/');
+    expect(await screen.findByText(/Welcome to Envision/i)).toBeInTheDocument();
+  });
+
+  it('quick-start page renders', async () => {
+    renderApp('/welcome');
+    expect(await screen.findByText(/Welcome to Envision/i)).toBeInTheDocument();
+  });
+
+  it('product setup renders with the sales-framework picker', async () => {
+    renderApp('/product');
+    // Title also appears as a sidebar link, so target the page heading.
+    expect(await screen.findByRole('heading', { name: 'Product setup', level: 1 })).toBeInTheDocument();
+    expect(screen.getByText('How your team sells')).toBeInTheDocument();
+    // MEDDPICC is one of the qualification options.
+    expect(screen.getByRole('option', { name: 'MEDDPICC' })).toBeInTheDocument();
+  });
+
+  it('new prospect form renders', async () => {
+    renderApp('/prospect/new');
+    expect(await screen.findByRole('heading', { name: 'New prospect', level: 1 })).toBeInTheDocument();
+  });
+
+  it('import page renders with the upload affordance', async () => {
+    renderApp('/prospect/import');
+    expect(await screen.findByRole('heading', { name: 'Import prospects', level: 1 })).toBeInTheDocument();
+    expect(screen.getByText(/CSV, TSV, or XLSX/i)).toBeInTheDocument();
+  });
+
+  it('settings page renders the API key section', async () => {
+    renderApp('/settings');
+    expect(await screen.findByRole('heading', { name: 'Settings', level: 1 })).toBeInTheDocument();
+    expect(screen.getByText('Claude API key')).toBeInTheDocument();
+  });
+
+  it('an unknown route shows a useful not-found message', async () => {
+    renderApp('/does/not/exist');
+    expect(await screen.findByText(/doesn't exist/i)).toBeInTheDocument();
+  });
+
+  it('a nonexistent prospect id shows a graceful message, not a crash', async () => {
+    renderApp('/prospect/99999');
+    expect(await screen.findByText(/no longer exists/i)).toBeInTheDocument();
+  });
+});
+
+describe('dashboard with data', () => {
+  it('shows a seeded prospect and its stage badge', async () => {
+    await storage.prospects.create({ companyName: 'Helios Health', pipelineStage: 'discovery' });
+    renderApp('/');
+    // Appears in the main grid (and sidebar) once hydrated.
+    expect(await screen.findAllByText('Helios Health')).not.toHaveLength(0);
+    // The stage badge renders its label.
+    expect(screen.getAllByText('Discovery').length).toBeGreaterThan(0);
+  });
+});

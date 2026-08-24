@@ -1,0 +1,3 @@
+This is not a CSV file at all. It's just a paragraph of text that someone saved with a .csv extension for some reason. Maybe they thought CSV just meant "any data file" or maybe they renamed it by accident. Either way, there are no headers, no columns, no rows of data — just this block of prose. The import should catch this and show a clear error message rather than trying to parse it as tabular data and producing garbage.
+
+Here's another paragraph just to make sure it's clearly not structured data. No commas used as delimiters here. Just normal English sentences with normal punctuation.

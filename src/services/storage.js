@@ -152,9 +152,24 @@ function makeRepo(table) {
   };
 }
 
+const prospects = makeRepo('prospects');
+// Deleting a prospect must take its children with it — otherwise research,
+// outputs, and notes are orphaned in IndexedDB with no prospect to reach them.
+// We override the generic remove with a cascading one (the other tables have
+// no children, so they keep the plain repo delete).
+const removeProspect = prospects.remove;
+prospects.remove = async (id) => {
+  await Promise.all([
+    db.research.where({ prospectId: id }).delete(),
+    db.outputs.where({ prospectId: id }).delete(),
+    db.notes.where({ prospectId: id }).delete(),
+  ]);
+  return removeProspect(id);
+};
+
 export const storage = {
   products: makeRepo('products'),
-  prospects: makeRepo('prospects'),
+  prospects,
   research: makeRepo('research'),
   outputs: makeRepo('outputs'),
   notes: makeRepo('notes'),
