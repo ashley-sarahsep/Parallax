@@ -33,6 +33,7 @@ Build these flows in order. Each one builds on the previous.
 4. **Research enrichment** — When triggered, makes Claude API calls with web search to research the prospect's industry, company, and common pain points. Results appear as cards the rep can accept, edit, or dismiss.
 5. **Envisionment generation** — The core output. Streaming generation into a TipTap editor. Read view first, edit mode on click. Version history preserved.
 6. **Other outputs** — Demo talking points, follow-up one-pager, discovery deepeners. Same generation/editing pattern as the envisionment.
+7. **Sales framework integration** (spec §4.7) — Phase 1 is prompt-level only: preset pickers (qualification / discovery / messaging) in settings, injected into the system prompt so outputs adapt, with the discovery deepeners mapped to the active methodology. "Coming soon" placeholder for playbook upload. Field relabeling, qualification scoring, and playbook parsing are Phase 2.
 
 ## Architecture Decisions
 
@@ -50,6 +51,7 @@ The prompts are the heart of the product. The difference between "generic AI sal
 - Prospect context goes in the user prompt (specific to each generation)
 - The model should be explicitly instructed to flag assumptions — "I'm assuming X based on [reason]; confirm this with the prospect"
 - The model should write in the prospect's experiential frame, not the product's feature frame
+- **Envisionment voice is factual third-person** — a briefing *for the rep*, not a second-person letter to the prospect ("the operations team," not "your team"). It offers narrative possibilities over firm promises, hedges inferred context, and separates what's confirmed from what's inferred. (This reverses an earlier second-person direction; the spec §4.3/§9.5 and the amendments note at the top of the spec record why.) Talking points and the one-pager may still address the prospect directly — that reframe was scoped to the envisionment.
 - Specificity is the quality bar: if you could swap the company name and the output still works, it's too generic
 
 See `docs/envision-spec.md` Section 9.5 for full prompt templates.

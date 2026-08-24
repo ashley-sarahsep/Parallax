@@ -4,6 +4,15 @@
 
 This document is the foundational specification for **Envision**, a sales enablement tool designed to help B2B sales reps bridge the gap between what their product does and how a specific prospect would experience it in their own world. It is written to serve as a complete handoff to a development environment (Claude Code or equivalent), capturing not just the *what* of the product but the *why* behind every design decision — because the quality of the implementation depends on understanding the reasoning, not just the requirements.
 
+> **Amendments folded in during Phase 1 build (v5.1).** This revision adds the Sales Framework Integration feature (§4.7) and reconciles the spec with decisions made while building and testing Phase 1. Where an earlier passage conflicted with what was built, the built behavior wins and this document has been updated to match. The material changes:
+> - **Envisionment voice is now factual third-person, not second-person.** During testing the builder found the "your team / your Monday morning" address too presumptuous and too concrete. The envisionment is now written as a factual briefing *for the rep* — narrative possibilities over firm promises, with inferred context explicitly hedged. See §4.3 and §9.5.
+> - **The envisionment gained two sections** — "Questions worth asking" (discovery threads the picture suggests) and "Where the product connects" — and now separates confirmed context from inference. These inline questions are distinct from the standalone Discovery Deepeners (§4.6), which remain the dedicated gap-analysis output.
+> - **"My tone" output voice** — reps can supply written guidance plus writing samples and have outputs emulate their personal voice (style only, never at the cost of honesty). See §4.1 / output preferences and the `tone` / `toneGuide` fields in §9.3.
+> - **Prospect `website` field** — an identity anchor so research can confirm it has the right company and refuse to blend same-named businesses. See §4.2, §9.3, and the research notes in §9.5.
+> - **Welcome / Quick-start page** — a live checklist that orients new reps and checks itself off as the workspace fills in. See §9.4.
+> - **Pipeline-status indicators + dashboard filter** — a color per pipeline stage on prospect cards and in the sidebar, with a stage filter on the dashboard. A lightweight Phase-1 slice of the tracking in §4.8.
+> - **Research prefers concrete, sourced stats** and disambiguates same-named companies. See §4.2 and §9.5.
+
 ---
 
 ## Part 1: The Problem & Philosophy
@@ -125,6 +134,8 @@ The rep (or more likely, the enablement team or sales leader) uploads or inputs 
 
 **Input method:** Document upload (the tool should parse PDFs, docs, and markdown) and/or structured form entry. The product context should be saveable as a template — the rep sets it up once, and it persists across all prospects.
 
+**Output tone, including "My tone" (added Phase 1):** The product profile carries a preferred output tone (professional / casual / technical / consultative). It also supports **"My tone"** — the rep supplies written guidance about their voice plus a few writing samples, and outputs emulate *how* they write (cadence, vocabulary, formality). The model emulates style only: it never reuses phrases or content from the samples verbatim, never invents facts to fit the voice, and never lets voice override the honesty and specificity principles. Sample text is capped per generation to keep token cost bounded. This is "fake authentic" in the best sense — the rep's own voice, at scale, without dishonesty.
+
 **Why this matters:** The quality of every output downstream depends on how well the tool understands the product. If the product context is thin ("we're a CRM"), the envisionment will be generic. If it's rich ("we're a CRM that specifically helps post-sales teams track expansion opportunities by surfacing usage patterns that predict churn or upsell readiness, and our main differentiator vs. Salesforce is that we require zero admin configuration"), the envisionment can be genuinely specific.
 
 ### 4.2 Prospect Context Layer
@@ -166,27 +177,39 @@ This is a critical differentiator. When the rep inputs a company name and basic 
 
 **What it sounds like:**
 
-The envisionment is written in second person ("your team," "your workflow," "your Monday morning") and reads like a credible, specific description of a future state. It should feel like someone who deeply understands both the product and the prospect's world sat down and wrote a thoughtful, honest description of what changes and what doesn't.
+The envisionment is written as a **factual, third-person briefing for the rep** — it refers to the company and its people by name or role ("the operations team," "a CFO in this position," "[Company]'s reps"), not by addressing the prospect directly as "you." (This is a change from an earlier draft that used second person; see the amendments note at the top of this document.) It reads like someone who understands both the product and the prospect's world sat down and wrote a thoughtful, honest picture of what the prospect's situation likely looks like and how it could change — offering narrative *possibilities* rather than firm predictions.
+
+Two things distinguish this voice:
+
+- **Narrative ideas over false precision.** It sketches how things could plausibly look, not what will definitely happen. Instead of "onboarding takes three weeks," it says "onboarding is typically measured in weeks, and the exact path depends on how their data is structured today." It doesn't have to be concrete to be useful.
+- **Confirmed vs. inferred, kept honest.** Anything the rep actually provided (fields, notes, accepted research marked "confirmed") is stated plainly. Anything extrapolated from industry patterns, role, or "inferred" research is hedged — "likely," "teams in this position often," "this may look like" — and never asserted as fact about this specific company. No invented metrics, timelines, headcounts, or quotes; a missing specific becomes a question to ask, not a fabrication.
+
+The point of the envisionment is to shift the rep's perspective into the prospect's world and get their wheels turning — not to pretend a certainty the data can't support.
 
 **Example structure (not rigid — the AI should adapt to context):**
 
-1. **The Current State** (1–2 paragraphs) — a reflection of the prospect's world as it is today, written with enough specificity that the prospect reads it and thinks "yes, that's exactly right." This builds credibility and demonstrates understanding. It should include the friction, the workarounds, the time sinks, the pain points — described in the prospect's language, not the vendor's.
+1. **The Current State** (2–3 paragraphs) — the prospect's likely world today: the friction, workarounds, and time sinks a company like this tends to face, in their language. Leads with what's confirmed; frames the rest as informed hypotheses ("teams in this position often find…"), not settled fact.
 
-2. **The Transition** (1 paragraph) — an honest description of what the adoption path looks like. How long does implementation take? What does the team need to learn? What changes in their workflow during the transition? This section exists to build trust — if the envisionment acknowledges the real cost of change, the prospect is more likely to believe the described benefits.
+2. **Questions Worth Asking** (3–5 questions) — sharp, specific discovery questions the picture suggests, each tied to what it would confirm or uncover. These test the assumptions above and open the conversation up. They are *inline prompts within the envisionment* and are distinct from the standalone Discovery Deepeners (§4.6), which remain the dedicated, framework-aware gap-analysis output.
 
-3. **The Transformed State** (2–3 paragraphs) — the core of the envisionment. What does a day/week/month look like after adoption? This should be concretely specific: real workflows, real scenarios, real moments in the prospect's day that are different. Not "you'll save time" but "the report that used to take your analyst three hours every Thursday afternoon now auto-generates by Wednesday night, and your Thursday standup starts with discussion instead of data."
+3. **Where the Product Connects** (1–2 paragraphs) — honest bridges from the prospect's situation to what the product actually does. Concrete about the connection, restrained about the claim: "this is where [capability] would matter" rather than "this will solve X."
 
-4. **What Stays the Same** (1 paragraph) — an honest acknowledgment that the product doesn't change everything. The things the prospect already does well continue. The areas the product doesn't address are noted without trying to spin them. This is the credibility anchor.
+4. **The Transformed State** (2–3 paragraphs) — narrative ideas for how the work could look different after adoption. Plausible scenes (a recurring bottleneck that eases, a manual report that stops being manual) offered as possibilities and directions, with the specificity in the texture of the scenario rather than in invented numbers.
 
-5. **What This Means for [Specific Stakeholders]** (optional, 1 paragraph per stakeholder) — if the prospect has mentioned other stakeholders (the CEO who cares about revenue, the ops lead who cares about efficiency, the IT team who cares about security), the envisionment can include brief sections mapping the transformed state to each stakeholder's priorities.
+5. **The Transition** (1 paragraph) — honest about the path to get there, kept at the level of "typically" and "expect" rather than invented specifics. Acknowledging the real cost of change is what makes the rest credible.
+
+6. **What Stays the Same** (1 paragraph) — what the product doesn't change; what the team already does well that continues. The credibility anchor.
+
+7. **What This Means for [Specific Stakeholders]** (optional, 1 paragraph per stakeholder) — if stakeholders are known, brief sections connecting the picture to each stakeholder's priorities.
 
 **Tone and voice guidelines:**
 
-- Conversational but substantive — not marketing-speak, not academic
-- Confident but not pushy — "here's what this looks like" not "you need this"
-- Specific and concrete — always prefer a described scenario over an abstracted benefit
-- Honest about limitations — credibility > persuasion
-- Adaptive to context — a startup founder gets a different tone than an enterprise VP
+- Factual and third-person — a briefing about the prospect, not a letter to them
+- Narrative possibilities over firm promises — "here's what this could look like," not "you need this"
+- Hedged where inferred, plain where confirmed — credibility > persuasion
+- Concrete in scenario texture, not in invented figures
+- Adaptive to context — a startup founder's picture is shaped differently than an enterprise VP's
+- Where accepted research carries concrete stats, they're woven in with brief attribution
 
 ### 4.4 Demo Talking Points
 
@@ -235,7 +258,65 @@ For each gap, the tool generates:
 - *Why this matters* — what the rep will be able to do with the answer (how it will improve the envisionment or the sales approach)
 - *What to listen for* — signals in the prospect's response that indicate deeper concerns or opportunities
 
-### 4.7 Metrics & Pipeline Tracking
+### 4.7 Sales Framework Integration
+
+**What it is:** Envision adapts to how the team actually sells — whether that's a named framework, a customised version of one, or a homegrown methodology living in a Google Doc. Instead of forcing teams into Envision's structure, Envision learns theirs.
+
+**Why this matters:** Sales teams don't adopt tools that ignore how they already work. But more importantly, methodologies encode real wisdom about what information matters and when — and Envision should use that wisdom to produce better outputs. The discovery deepeners should ask SPIN questions if the team thinks in SPIN. The qualification view should show MEDDPICC gaps if the team qualifies in MEDDPICC. The envisionment should emphasise the current-to-future-state gap if the team sells the gap.
+
+The deeper reason: many of the best sales orgs have built their own methodology. They've taken pieces of MEDDPICC, blended in industry-specific qualification criteria, added their own discovery questions, and written it up in an internal playbook. A tool that offers "pick from these five frameworks" misses those teams entirely. The real feature is letting them upload their playbook and having Envision learn from it.
+
+**How it works — three paths to the same result:**
+
+**Path 1: Pick a preset.** For teams that run a standard named framework, select it and go. The presets are organised by what they control:
+
+*Qualification presets* (how do we know this deal is real?):
+- **MEDDPICC** — Metrics, Economic Buyer, Decision Criteria, Decision Process, Paper Process, Identify Pain, Champion, Competition. The dominant enterprise framework.
+- **BANT** — Budget, Authority, Need, Timeline. Simpler, widely used for initial qualification and high-velocity sales.
+- **NEAT** — Need, Economic Impact, Access to Authority, Timeline. Popular with mid-market SaaS teams.
+- **Sandler** — Pain, Budget, Decision. Emphasises qualifying out early and mutual respect. Aligns with Envision's honesty philosophy.
+- **SPICED** — Situation, Pain, Impact, Critical Event, Decision. Built for SaaS and PLG expansion motions.
+
+*Discovery presets* (how do we uncover what matters?):
+- **SPIN** — Situation, Problem, Implication, Need-Payoff. Structures questions in a progression that lets the prospect build the case for change themselves.
+- **Gap Selling** — Current State, Future State, Gap. Envision's philosophical twin — the envisionment IS the gap visualisation.
+
+*Messaging presets* (how do we position and communicate?):
+- **Challenger** — Teach, Tailor, Take Control. The envisionment includes a "teaching moment" — an insight the prospect hasn't considered.
+- **Command of the Message** (Force Management) — Required Capabilities, Positive Business Outcomes, Metrics. Structures the conversation around outcomes the buyer cares about.
+- **Value Selling** — Focuses on quantifying business impact and ROI. The envisionment connects specific capabilities to specific financial outcomes.
+
+Teams can pick one from each category, multiple, or none. The categories ensure the right framework shapes the right feature — MEDDPICC shapes qualification scoring, SPIN shapes deepeners, Challenger shapes the envisionment.
+
+**Path 2: Start from a preset, customise it.** Pick MEDDPICC as a base, then add a "Technical Validation" criterion that's specific to this team's sales process. Rename "Paper Process" to "Procurement Review" because that's what their org calls it. Remove "Competition" because they're in a market with no direct competitors. The preset gives them the scaffolding; they make it theirs.
+
+**Path 3: Upload your playbook.** The team drops in their sales methodology document — a PDF, doc, markdown, Notion export, whatever format they have. Claude reads it, extracts the structure, and presents it for review: "I found these qualification criteria, this discovery sequence, these stage definitions — does this look right?" The team confirms, adjusts, and saves.
+
+This is the same pattern as the product context document upload — the AI parses, the human reviews and confirms. Instead of "tell me about your product," it's "tell me how your team sells."
+
+This path serves three situations:
+1. Teams with a documented custom methodology — they upload it and Envision conforms to it
+2. Teams with a loosely defined process — the upload forces them to articulate what they do, and the AI's interpretation helps them see their own methodology more clearly
+3. Teams transitioning between methodologies — they can upload the new playbook and have Envision help reinforce the new approach
+
+**What the framework integration controls:**
+
+**Prospect fields and labels.** When a framework is active, the prospect context fields display the framework's language alongside or instead of the generic labels. A MEDDPICC user sees "Champion" where generic sees "Key stakeholder." A SPIN user sees discovery notes organised by Situation/Problem/Implication/Need-Payoff. The underlying data model stays the same — the framework is a lens on the same information, not a different data structure.
+
+**Discovery deepeners.** The biggest practical impact. Instead of generic "what's missing?" analysis, the deepeners map to the active methodology:
+- MEDDPICC: "You haven't identified the Economic Buyer — who has final budget authority?"
+- SPIN: "You've surfaced the problem but haven't explored implications — what happens if this doesn't get solved in the next quarter?"
+- Gap Selling: "The current state is clear but the future state is vague — what does success specifically look like to them?"
+- Challenger: "What industry insight could you lead with that this prospect hasn't considered?"
+- Custom playbook: deepeners map to whatever the uploaded methodology defines as the critical discovery areas
+
+**Qualification completeness.** A visual indicator on each prospect showing how complete their profile is against the active framework's criteria. A MEDDPICC prospect with no identified Champion and no Decision Process documented shows those as gaps. For custom methodologies, the qualification criteria come from whatever the playbook defines.
+
+**Envisionment narrative.** Subtle but meaningful adaptation. A Gap Selling envisionment emphasises the current-to-future-state transition explicitly. A Challenger envisionment includes a teaching moment — an insight about the prospect's industry or situation that the rep can lead with. A MEDDPICC-aligned envisionment connects the narrative to specific metrics and decision criteria. A custom methodology shapes the narrative according to whatever the playbook prioritises.
+
+**Phase note:** For Phase 1, framework integration works at the prompt level — the selected framework (preset, customised, or uploaded) is included in the system prompt so the AI adapts its output structure and language accordingly. The UI-level field adaptation, qualification scoring view, and playbook upload parsing come in Phase 2. The settings UI for Phase 1 should include the preset selection dropdowns and a "coming soon" indicator for playbook upload, so the feature is visible even before it's fully built.
+
+### 4.8 Metrics & Pipeline Tracking
 
 **What it is:** A lightweight tracking layer that lets reps measure the impact of using Envision and manage prospect-level progress.
 
@@ -368,7 +449,7 @@ App Shell
 **2. Envisionment Generation**
 - Trigger: Rep requests generation (manual, not automatic — the rep should control when outputs are generated)
 - Inputs: Product context + Prospect context (structured fields, notes, accepted research)
-- Prompt strategy: System prompt establishes the envisionment philosophy (narrative, specific, honest, second-person). User prompt provides all context. The prompt should instruct the model to ask itself "is this specific enough that it could only be about this one prospect?" as a quality check.
+- Prompt strategy: System prompt establishes the envisionment philosophy (narrative, specific, honest, factual third-person — see §4.3/§9.5). User prompt provides all context. The prompt should instruct the model to ask itself "is this specific enough that it could only be about this one prospect?" as a quality check, and to separate confirmed context from inference.
 - Output: Structured narrative following the envisionment format, but adaptive — the model should adjust structure based on context depth
 
 **3. Demo Talking Points Generation**
@@ -496,7 +577,8 @@ envision/
 ### 9.2 Route Structure
 
 ```
-/                           → Dashboard (prospect list + quick actions)
+/                           → Dashboard (prospect list, stage filter; quick-start when empty)
+/welcome                    → Welcome / quick-start checklist
 /product                    → Product context setup
 /prospect/new               → New prospect creation
 /prospect/import            → CSV/spreadsheet import
@@ -505,6 +587,7 @@ envision/
 /prospect/:id/talking-points → Generate/view talking points
 /prospect/:id/one-pager     → Generate/view one-pager
 /prospect/:id/deepeners     → Generate/view discovery deepeners
+/settings                   → API key, output preferences, sales frameworks
 ```
 
 Keep it flat. No deeply nested routes. The prospect detail page is the hub — everything for a prospect is accessible from there via tabs or action buttons.
@@ -516,7 +599,7 @@ Keep it flat. No deeply nested routes. The prospect detail page is the hub — e
 const db = new Dexie('envision');
 db.version(1).stores({
   products: '++id, name, createdAt',
-  prospects: '++id, productId, companyName, createdAt, updatedAt',
+  prospects: '++id, productId, companyName, pipelineStage, createdAt, updatedAt',
   research: '++id, prospectId, type, status, createdAt',
   outputs: '++id, prospectId, type, version, createdAt',
   notes: '++id, prospectId, createdAt'
@@ -533,7 +616,16 @@ db.version(1).stores({
   caseStudies: [{ industry: '', companySize: '', outcome: '', detail: '' }],
   limitations: [''],
   rawDocuments: [{ name: '', content: '', uploadedAt: '' }],
-  tone: 'professional', // or 'casual', 'technical', 'consultative'
+  tone: 'professional', // 'casual' | 'technical' | 'consultative' | 'my-tone'
+  // "My tone": the rep's own voice. Used only when tone === 'my-tone'.
+  // The model emulates HOW they write (style), never copies content, and
+  // never lets voice override the honesty/specificity principles.
+  toneGuide: { instructions: '', samples: [/* { name, content } */] },
+  frameworks: {           // §4.7 Sales Framework Integration (Phase 1: prompt-level)
+    qualification: '',    // e.g. 'meddpicc' | 'bant' | 'neat' | 'sandler' | 'spiced'
+    discovery: '',        // e.g. 'spin' | 'gap-selling'
+    messaging: '',        // e.g. 'challenger' | 'command-of-message' | 'value-selling'
+  },
   createdAt: timestamp,
   updatedAt: timestamp
 }
@@ -543,6 +635,7 @@ db.version(1).stores({
   id: auto,
   productId: ref,
   companyName: '',
+  website: '',           // domain — identity anchor for research disambiguation
   industry: '',
   industryDetail: '',   // specific vertical, not just "healthcare"
   companySize: '',       // range: '10-50', '50-200', '200-1000', '1000+'
@@ -591,6 +684,11 @@ db.version(1).stores({
 
 ### 9.4 Core User Flows (Build in This Order)
 
+**Flow 0: Welcome / Quick-start (added Phase 1)**
+New reps shouldn't have to guess the flow. A Welcome page (reachable anytime from the sidebar, and shown on the dashboard when the workspace is empty) presents a live quick-start checklist that checks itself off as the workspace fills in: (1) add your Claude API key, (2) set up your product — upload docs and let Envision extract, then review, (3) add prospects via CSV or by hand, (4) generate outputs. It describes only flows that actually exist and only lights up the "generate" step once there's a prospect to work with.
+
+**Dashboard prospect list (added Phase 1):** each prospect card carries a colored pipeline-status indicator (matched by a dot in the sidebar), and the dashboard offers a stage filter — "All" plus only the stages that have prospects, each with a live count — so a rep can look at just their discovery deals, just what's in negotiation, etc. This is a lightweight Phase-1 slice of the tracking described in §4.8; the aggregate metrics dashboard remains Phase 2.
+
 **Flow 1: Product Setup**
 The rep sets up their product context once. This is the foundation everything else builds on.
 
@@ -609,7 +707,7 @@ The rep uploads a CSV (or .xlsx) containing prospect data — typically exported
 The import flow:
 
 1. **Upload:** The rep drops a file or clicks to browse. Accept .csv, .tsv, and .xlsx formats.
-2. **AI-powered column mapping:** Send the column headers and the first 3-5 rows to Claude with a prompt like: "Here are the headers and sample data from a prospect spreadsheet. Map each column to the corresponding Envision prospect field (companyName, industry, companySize, contactName, contactRole, currentTools, painPoints, triggerEvent, etc.) or mark it as 'unmapped' if it doesn't correspond to anything. Return the mapping as JSON." Present the suggested mapping to the rep as a simple review screen — each CSV column paired with the Envision field it maps to, with dropdowns to change the mapping or mark a column as "skip."
+2. **AI-powered column mapping:** Send the column headers and the first 3-5 rows to Claude with a prompt like: "Here are the headers and sample data from a prospect spreadsheet. Map each column to the corresponding Envision prospect field (companyName, website, industry, companySize, contactName, contactRole, currentTools, painPoints, triggerEvent, etc.) or mark it as 'unmapped' if it doesn't correspond to anything. Return the mapping as JSON." Present the suggested mapping to the rep as a simple review screen — each CSV column paired with the Envision field it maps to, with dropdowns to change the mapping or mark a column as "skip."
 3. **Preview:** Show the first few prospects as they'd appear after import, so the rep can confirm the data looks right before committing.
 4. **Import:** Create prospect records in bulk. Each imported prospect gets the same minimum treatment as a manually created one — it shows up in the prospect list, ready for research enrichment and context building.
 5. **Post-import nudge:** After import, surface a message like "12 prospects imported. Most are missing pain points and discovery context — these will produce better envisionments after you add notes from your conversations."
@@ -627,6 +725,10 @@ When the rep triggers research, make 2-3 Claude API calls with web search enable
 Present results as individual cards, each with the finding summary, source attribution, and three actions: Accept (folds into prospect context), Edit (opens inline editor, then accepts), Dismiss (removes from view). Accepted findings populate into the prospect's `researchAccepted` field and are included in all future generation prompts.
 
 **Important interaction detail:** Research cards should stream in as they complete, not block on all three finishing. The rep can start reading and acting on the first result while the others load.
+
+**Identity disambiguation (added Phase 1):** A company name alone is ambiguous — many businesses share one. Before trusting any company-specific fact, the company-research prompt must confirm identity against the anchors it has (the prospect's `website`, vertical, and size) and must not blend details from same-named companies. When more than one plausible company matches and the model can't tell which is the prospect, it returns a single "confirm which company" finding listing the candidates with distinguishing details (website, HQ, size, focus) instead of guessing — the `website` field is the strongest anchor for avoiding this.
+
+**Prefer concrete, sourced stats (added Phase 1):** Research should favor specific, sourced numbers the rep can quote — a benchmark, market size, adoption rate, typical cost or time — over general observations, and never invent or approximate a figure to seem precise. Accepted stats then flow into the envisionment (woven in with brief attribution), so a rep who runs research walks into the conversation more informed even when the profile itself is thin.
 
 **Flow 4: Envisionment Generation**
 The core output. When the rep hits "Generate Envisionment" from a prospect's profile:
@@ -676,53 +778,66 @@ CRITICAL PRINCIPLES:
 - Honest, not aspirational. If the product doesn't solve something, say so.
   If adoption involves real friction, describe the transition honestly.
 - Flag your assumptions. If you don't have enough context to be specific, 
-  say "I'm assuming X based on [reason] — confirm this with the prospect" 
-  rather than presenting guesses as facts.
-- Write in second person ("your team," "your Monday morning").
+  say what you'd need to learn — or move it into a question to ask — rather 
+  than presenting guesses as facts. Separate what's confirmed (rep-provided) 
+  from what's inferred (industry pattern), and hedge the inferred.
+- Write in a factual, third-person register. Refer to the company and its 
+  people by name or role — NOT "you / your". It's a briefing about the 
+  prospect, not a letter to them. Favor narrative possibilities over false 
+  precision.
 - The prospect thinks about their day, their team's frustration, the report 
   their boss needs by Thursday, the last migration that went badly. They do 
   NOT think in features, workflows, or integrations. Write in their frame, 
   not the product's frame.
 ```
 
+> **Note:** an earlier draft of this system prompt instructed second person ("your team," "your Monday morning"). That was reversed during Phase 1 testing — see the amendments note at the top of this document and §4.3.
+
 **Envisionment Prompt:**
 
 ```
-Generate an Envisionment for this prospect — a narrative of what their 
-world looks like after adopting our product.
+Generate an Envisionment for this prospect — a grounded picture of their 
+world today and how it could change with our product. This is a briefing 
+for the rep: sharpen how they understand the prospect's reality, offer 
+narrative possibilities rather than firm predictions, and surface the 
+questions worth asking.
 
 PROSPECT CONTEXT:
 {prospect JSON — all fields, research findings, freeform notes}
 
-STRUCTURE (adapt based on context depth — more context = more specific 
-narrative, less context = more flagged assumptions):
+VOICE:
+- Factual, third-person. Refer to the company and its people by name or 
+  role ("the operations team," "[Company]'s reps") — do NOT address the 
+  prospect as "you" or describe "your Monday morning."
+- Narrative ideas over concrete claims. Avoid false precision: "onboarding 
+  is typically measured in weeks, and depends on how their data is 
+  structured today," not "onboarding takes three weeks."
 
-1. THE CURRENT STATE (1-2 paragraphs)
-Reflect the prospect's world as it is today. Be specific enough that the 
-prospect reads it and thinks "yes, that's exactly right." Include the 
-friction, workarounds, time sinks, and pain points — in THEIR language.
+HONESTY:
+- State rep-provided context plainly; hedge anything inferred ("likely," 
+  "teams in this position often") and never assert it as fact.
+- Invent nothing. A missing specific becomes a question, not a fabrication.
+- Weave in accepted research stats with brief attribution.
 
-2. THE TRANSITION (1 paragraph)
-Honest description of the adoption path. How long? What does the team need 
-to learn? What changes during migration? This builds trust.
+STRUCTURE (adapt to context depth — more context = sharper picture; less = 
+more hedged possibilities and more questions):
 
-3. THE TRANSFORMED STATE (2-3 paragraphs)
-The core. What does a day/week/month look like AFTER adoption? Concrete 
-scenarios, real moments, specific workflows that are different. Not "you'll 
-save time" but describe exactly which Thursday afternoon frees up and what 
-they'll do with it instead.
+1. THE CURRENT STATE (2-3 paragraphs) — the prospect's likely world today, 
+   confirmed first, the rest framed as informed hypotheses.
+2. QUESTIONS WORTH ASKING (3-5) — sharp discovery questions the picture 
+   suggests, each tied to what it would confirm or uncover.
+3. WHERE THE PRODUCT CONNECTS (1-2 paragraphs) — honest bridges from their 
+   situation to what the product does.
+4. THE TRANSFORMED STATE (2-3 paragraphs) — narrative ideas for how the 
+   work could look different, as possibilities not guarantees.
+5. THE TRANSITION (1 paragraph) — honest about the path, at the level of 
+   "typically" rather than invented specifics.
+6. WHAT STAYS THE SAME (1 paragraph) — the credibility anchor.
+7. FOR [STAKEHOLDER] (optional, if stakeholders are listed).
 
-4. WHAT STAYS THE SAME (1 paragraph)
-What the product doesn't change. What the prospect already does well that 
-continues. The credibility anchor.
-
-5. FOR [STAKEHOLDER] (optional, if stakeholders are listed)
-Brief sections mapping the transformed state to each stakeholder's 
-priorities.
-
-BEFORE YOU WRITE: Ask yourself — "Is this specific enough that it could 
-only be about this one prospect?" If no, make it more specific. If you 
-don't have enough context to be specific, flag what you'd need to know.
+BEFORE YOU FINISH: (1) Have you asserted anything as fact that you're 
+actually inferring? Hedge it or move it into "Questions worth asking." 
+(2) Have you slipped into "you"? Rewrite it in the factual third person.
 ```
 
 **Discovery Deepeners Prompt:**
