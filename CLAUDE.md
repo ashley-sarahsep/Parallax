@@ -51,7 +51,7 @@ The prompts are the heart of the product. The difference between "generic AI sal
 - Prospect context goes in the user prompt (specific to each generation)
 - The model should be explicitly instructed to flag assumptions — "I'm assuming X based on [reason]; confirm this with the prospect"
 - The model should write in the prospect's experiential frame, not the product's feature frame
-- **Envisionment voice is factual third-person** — a briefing *for the rep*, not a second-person letter to the prospect ("the operations team," not "your team"). It offers narrative possibilities over firm promises, hedges inferred context, and separates what's confirmed from what's inferred. (This reverses an earlier second-person direction; the spec §4.3/§9.5 and the amendments note at the top of the spec record why.) Talking points and the one-pager may still address the prospect directly — that reframe was scoped to the envisionment.
+- **Outputs are factual third-person** — a briefing *for the rep*, not a second-person letter to the prospect ("the operations team," not "your team"). They offer narrative possibilities over firm promises, hedge inferred context, and separate what's confirmed from what's inferred. (This reverses an earlier second-person direction; the spec §4.3/§9.5 and the amendments note at the top of the spec record why.) This now applies to the envisionment, the demo talking points, and the one-pager. Talking points may still quote natural lines the rep would *say aloud* in the room as dialogue; the guide's own commentary stays third-person.
 - Specificity is the quality bar: if you could swap the company name and the output still works, it's too generic
 
 See `docs/envision-spec.md` Section 9.5 for full prompt templates.

@@ -5,7 +5,7 @@
 This document is the foundational specification for **Envision**, a sales enablement tool designed to help B2B sales reps bridge the gap between what their product does and how a specific prospect would experience it in their own world. It is written to serve as a complete handoff to a development environment (Claude Code or equivalent), capturing not just the *what* of the product but the *why* behind every design decision — because the quality of the implementation depends on understanding the reasoning, not just the requirements.
 
 > **Amendments folded in during Phase 1 build (v5.1).** This revision adds the Sales Framework Integration feature (§4.7) and reconciles the spec with decisions made while building and testing Phase 1. Where an earlier passage conflicted with what was built, the built behavior wins and this document has been updated to match. The material changes:
-> - **Envisionment voice is now factual third-person, not second-person.** During testing the builder found the "your team / your Monday morning" address too presumptuous and too concrete. The envisionment is now written as a factual briefing *for the rep* — narrative possibilities over firm promises, with inferred context explicitly hedged. See §4.3 and §9.5.
+> - **Output voice is now factual third-person, not second-person.** During testing the builder found the "your team / your Monday morning" address too presumptuous and too concrete. The envisionment — and, subsequently, the demo talking points and the one-pager — are now written in a factual third-person register (a briefing, not a letter): narrative possibilities over firm promises, with inferred context explicitly hedged. The one exception: talking points may still quote natural lines the rep would *say aloud* to the prospect as dialogue. See §4.3, §4.4, §4.5, and §9.5.
 > - **The envisionment gained two sections** — "Questions worth asking" (discovery threads the picture suggests) and "Where the product connects" — and now separates confirmed context from inference. These inline questions are distinct from the standalone Discovery Deepeners (§4.6), which remain the dedicated gap-analysis output.
 > - **"My tone" output voice** — reps can supply written guidance plus writing samples and have outputs emulate their personal voice (style only, never at the cost of honesty). See §4.1 / output preferences and the `tone` / `toneGuide` fields in §9.3.
 > - **Prospect `website` field** — an identity anchor so research can confirm it has the right company and refuse to blend same-named businesses. See §4.2, §9.3, and the research notes in §9.5.
@@ -234,7 +234,7 @@ Rather than the standard feature-by-feature demo script, this output is organize
 
 - A brief recap of what was discussed (in the prospect's language, not the vendor's)
 - The key pain points identified and how the product addresses each one
-- A condensed version of the envisionment — "Here's what your team's workflow looks like with this in place"
+- A condensed version of the envisionment — "here's what the team's workflow looks like with this in place" (factual third-person; see the amendments note and §4.3)
 - Specific proof points relevant to their situation (case studies from similar companies/industries)
 - Clear next steps
 
