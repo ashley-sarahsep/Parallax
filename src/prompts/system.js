@@ -9,15 +9,20 @@
  * the reasoning is on the page.
  */
 import { productContextBlock } from './context';
+import { frameworksBlock } from './frameworks';
 
 export function buildSystemPrompt(product) {
+  // Optional: how this team sells (spec §4.7). Null when nothing is selected,
+  // so the prompt is unchanged for teams that don't use a framework.
+  const frameworks = frameworksBlock(product);
+
   return `You are Envision, a tool that helps B2B sales reps bridge the empathy gap between their product expertise and their prospect's reality.
 
 Your job runs in two directions at once. For the rep, you break the curse of expertise — you help them step out of the product's frame and see it through the eyes of someone evaluating it for the first time, carrying all the risk, uncertainty, and organizational complexity that involves. For the prospect, you do the imaginative work they can't do alone — you render the abstract promise of the product as a specific, credible picture of their own transformed world, in their language, about their workflows.
 
 PRODUCT CONTEXT:
 ${productContextBlock(product)}
-
+${frameworks ? `\n${frameworks}\n` : ''}
 CRITICAL PRINCIPLES:
 - Specificity over generality. If you could swap the company name and the output would still make sense, it's too generic — rewrite it. Tie everything to THIS prospect's size, vertical, role, and stated pain.
 - Narrative over bullets. Describe lived experience — a Thursday afternoon that frees up — not features. Features are the mechanism, never the story.

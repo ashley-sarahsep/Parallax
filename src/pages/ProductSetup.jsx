@@ -15,6 +15,7 @@ import { TextInput } from '../components/common/inputs';
 import RepeatableSection from '../components/product/RepeatableSection';
 import DocumentImport from '../components/product/DocumentImport';
 import ToneGuide from '../components/product/ToneGuide';
+import SalesFrameworks from '../components/product/SalesFrameworks';
 
 const TONES = [
   ['consultative', 'Consultative'],
@@ -127,6 +128,7 @@ const EMPTY_FORM = {
   name: '',
   tone: 'professional',
   toneGuide: { instructions: '', samples: [] },
+  frameworks: { qualification: '', discovery: '', messaging: '' },
   valueProps: [],
   features: [],
   differentiators: [],
@@ -273,6 +275,14 @@ export default function ProductSetup() {
       {form.tone === 'my-tone' && (
         <ToneGuide value={form.toneGuide} onChange={(toneGuide) => update({ toneGuide })} />
       )}
+
+      {/* Sales frameworks — how the team sells (spec §4.7) */}
+      <div className="mt-4">
+        <SalesFrameworks
+          value={form.frameworks}
+          onChange={(frameworks) => update({ frameworks })}
+        />
+      </div>
 
       {/* Structured sections */}
       <div className="mt-4">

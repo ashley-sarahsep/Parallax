@@ -314,7 +314,9 @@ This path serves three situations:
 
 **Envisionment narrative.** Subtle but meaningful adaptation. A Gap Selling envisionment emphasises the current-to-future-state transition explicitly. A Challenger envisionment includes a teaching moment — an insight about the prospect's industry or situation that the rep can lead with. A MEDDPICC-aligned envisionment connects the narrative to specific metrics and decision criteria. A custom methodology shapes the narrative according to whatever the playbook prioritises.
 
-**Phase note:** For Phase 1, framework integration works at the prompt level — the selected framework (preset, customised, or uploaded) is included in the system prompt so the AI adapts its output structure and language accordingly. The UI-level field adaptation, qualification scoring view, and playbook upload parsing come in Phase 2. The settings UI for Phase 1 should include the preset selection dropdowns and a "coming soon" indicator for playbook upload, so the feature is visible even before it's fully built.
+**Phase note:** For Phase 1, framework integration works at the prompt level — the selected framework (preset, customised, or uploaded) is included in the system prompt so the AI adapts its output structure and language accordingly. The UI-level field adaptation, qualification scoring view, and playbook upload parsing come in Phase 2. The Phase 1 UI includes the preset selection dropdowns (one per category — qualification / discovery / messaging) and a "coming soon" indicator for playbook upload, so the feature is visible even before it's fully built.
+
+**Phase-1 build placement (as built):** the preset pickers live in **Product Setup** ("How your team sells"), alongside output tone, because the selection is stable across prospects and feeds the same system prompt as the rest of the product/methodology context. They're stored on the product profile (`frameworks: { qualification, discovery, messaging }`) and injected via a dedicated block appended to the system prompt (`prompts/frameworks.js`), so all outputs adapt and the deepeners map to the active discovery/qualification methodology. Framework guidance never overrides Envision's honesty and specificity principles.
 
 ### 4.8 Metrics & Pipeline Tracking
 
@@ -579,7 +581,7 @@ envision/
 ```
 /                           → Dashboard (prospect list, stage filter; quick-start when empty)
 /welcome                    → Welcome / quick-start checklist
-/product                    → Product context setup
+/product                    → Product context setup (incl. tone + sales frameworks)
 /prospect/new               → New prospect creation
 /prospect/import            → CSV/spreadsheet import
 /prospect/:id               → Prospect detail (tabbed: context | outputs | notes)
@@ -587,7 +589,7 @@ envision/
 /prospect/:id/talking-points → Generate/view talking points
 /prospect/:id/one-pager     → Generate/view one-pager
 /prospect/:id/deepeners     → Generate/view discovery deepeners
-/settings                   → API key, output preferences, sales frameworks
+/settings                   → API key, output preferences
 ```
 
 Keep it flat. No deeply nested routes. The prospect detail page is the hub — everything for a prospect is accessible from there via tabs or action buttons.

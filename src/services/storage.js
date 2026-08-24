@@ -48,6 +48,9 @@ const defaults = {
     // "My tone": the rep's own voice — written guidance plus writing samples
     // the model emulates (style only). Only used when tone === 'my-tone'.
     toneGuide: { instructions: '', samples: [] }, // samples: [{ name, content }]
+    // Sales frameworks the team sells with (spec §4.7, Phase 1 = prompt-level).
+    // Empty strings mean "no framework"; each category is independent.
+    frameworks: { qualification: '', discovery: '', messaging: '' },
     createdAt: now(),
     updatedAt: now(),
   }),
