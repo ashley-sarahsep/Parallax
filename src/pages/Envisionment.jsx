@@ -12,6 +12,7 @@ export default function Envisionment() {
       title="Envisionment"
       description="A narrative of this prospect's transformed world — in their language, honest about the transition, specific enough that it could only be about them. It streams in; you can edit every word after."
       buildUserPrompt={(p) => buildEnvisionmentPrompt(p)}
+      researchAware
     />
   );
 }

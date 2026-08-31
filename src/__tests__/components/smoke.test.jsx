@@ -72,6 +72,22 @@ describe('output pages', () => {
     expect(await screen.findByText(/Generate demo script/i)).toBeInTheDocument();
   });
 
+  it('envisionment page nudges the rep to run research when none is accepted', async () => {
+    const p = await storage.prospects.create({ companyName: 'Lakeside' });
+    renderApp(`/prospect/${p.id}/envision`);
+    expect(await screen.findByRole('link', { name: /Run research/i })).toBeInTheDocument();
+  });
+
+  it('envisionment page confirms accepted research is feeding the output', async () => {
+    const p = await storage.prospects.create({
+      companyName: 'Lakeside',
+      researchAccepted: { a: { id: 'a', title: 'x', summary: 'y' } },
+    });
+    renderApp(`/prospect/${p.id}/envision`);
+    expect(await screen.findByText(/accepted research finding/i)).toBeInTheDocument();
+    expect(screen.queryByRole('link', { name: /Run research/i })).not.toBeInTheDocument();
+  });
+
   it('demo script page gates until talking points exist', async () => {
     const p = await storage.prospects.create({ companyName: 'Lakeside' });
     renderApp(`/prospect/${p.id}/script`);

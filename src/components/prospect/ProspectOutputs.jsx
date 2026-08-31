@@ -12,7 +12,7 @@ const OUTPUTS = [
     slug: 'envision',
     name: 'Envisionment',
     description:
-      "The core output — a narrative of the prospect's transformed world, in their language.",
+      "The core output — a narrative of the prospect's transformed world, in their language. Richer if you run Research (Context tab) first.",
   },
   {
     slug: 'talking-points',

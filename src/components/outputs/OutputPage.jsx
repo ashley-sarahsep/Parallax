@@ -42,6 +42,7 @@ export default function OutputPage({
   buildUserPrompt,
   dependsOn = null, // null | 'envisionment' | 'talking-points'
   relatedLink = null, // { to, label } — an optional pointer to a related output
+  researchAware = false, // show whether research enrichment is feeding this output
   maxTokens = 4000,
 }) {
   const { id } = useParams();
@@ -111,6 +112,36 @@ export default function OutputPage({
           </Link>
         )}
       </div>
+
+      {/* Enrichment guidance — makes it clear that research is a separate step
+          the rep runs first, and that its accepted findings feed this output. */}
+      {researchAware &&
+        (Object.keys(prospect.researchAccepted || {}).length === 0 ? (
+          <div className="mb-5 flex flex-wrap items-center justify-between gap-2 rounded-md border border-border bg-accent-soft px-4 py-3 text-sm">
+            <span className="text-text-primary">
+              For a richer result, run <strong>Research</strong> first — accepted
+              findings feed into this. You can generate now and regenerate later.
+            </span>
+            <Link
+              to={`/prospect/${prospect.id}`}
+              className="shrink-0 font-medium text-accent-strong"
+            >
+              Run research →
+            </Link>
+          </div>
+        ) : (
+          <p className="mb-5 text-sm text-text-secondary">
+            Drawing on{' '}
+            <strong className="text-text-primary">
+              {Object.keys(prospect.researchAccepted).length}
+            </strong>{' '}
+            accepted research finding
+            {Object.keys(prospect.researchAccepted).length === 1 ? '' : 's'}.{' '}
+            <Link to={`/prospect/${prospect.id}`} className="font-medium text-accent-strong">
+              Manage
+            </Link>
+          </p>
+        ))}
 
       <OutputWorkspace
         prospect={prospect}
