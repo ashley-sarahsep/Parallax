@@ -45,4 +45,72 @@
     margin-top: 1.6em;
     margin-bottom: 0.5em;
   }
+
+  /* Scannable format (spec: Output Format Redesign). Headers do real work, so
+     they get a clear visual scale; lists, rules, and callouts give the eye
+     structure to skim. */
+  .prose-reading h2 {
+    font-size: 1.15rem;
+    padding-bottom: 0.3em;
+    border-bottom: 1px solid var(--border-default);
+  }
+  .prose-reading h3 {
+    font-size: 1rem;
+    color: var(--text-secondary);
+    margin-top: 1.2em;
+  }
+  .prose-reading h1 {
+    font-size: 1.4rem;
+  }
+
+  /* Bold is the scanning layer — the facts, names, and figures a rep skims for. */
+  .prose-reading strong {
+    font-weight: 650;
+    color: var(--text-primary);
+  }
+
+  /* Inferred / hedged context reads visually softer than confirmed fact. */
+  .prose-reading em {
+    color: var(--text-secondary);
+  }
+
+  .prose-reading ul,
+  .prose-reading ol {
+    margin: 0 0 1.1em 1.25em;
+    padding: 0;
+  }
+  .prose-reading li {
+    margin-bottom: 0.4em;
+    padding-left: 0.15em;
+  }
+
+  /* Section separators between connection blocks. */
+  .prose-reading hr {
+    border: 0;
+    border-top: 1px solid var(--border-default);
+    margin: 1.6em 0;
+  }
+
+  /* The signature "envision it" snippet — the vivid before/after moment. Given
+     a prominent callout treatment so it's the thing both rep types see, whether
+     scanning or reading deeply. */
+  .prose-reading blockquote {
+    margin: 1.1em 0;
+    padding: 0.75em 1em;
+    border-left: 3px solid var(--accent);
+    background: var(--accent-soft);
+    border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+    font-style: normal;
+  }
+  .prose-reading blockquote p:last-child {
+    margin-bottom: 0;
+  }
+
+  .prose-reading code {
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 0.9em;
+    background: var(--surface-bg);
+    padding: 0.1em 0.35em;
+    border-radius: 4px;
+  }
 }

@@ -1,61 +1,66 @@
 /**
- * Envisionment prompt (the core output). Goes in the USER prompt — it's specific
- * to this one prospect. The structure is a scaffold, not a straitjacket: the
- * model adapts it to how much context it has, and hedges harder when context is
- * thin (spec §9.5).
+ * Envisionment prompt (the core output). Goes in the USER prompt — specific to
+ * this one prospect.
  *
- * Voice (per builder direction): a factual, third-person briefing FOR THE REP —
- * not a second-person letter to the prospect. It offers narrative ideas and
- * plausibilities rather than concrete promises, separates what's known from
- * what's inferred, and hands the rep questions to ask rather than conclusions to
- * assert. The point is to shift the rep's perspective into the prospect's world
- * and get their wheels turning — not to pretend certainty the data can't support.
+ * Format (spec: Output Format Redesign): a scannable *working document*, not an
+ * essay. A rep opens it 3 minutes before a call and needs to find the specific
+ * thing they need fast — so headers do real work, the first line of each section
+ * is the takeaway, facts are bolded as a scanning layer, and the signature
+ * "envision it" snippets are prominent. The depth, the perspective-shift, and
+ * the honesty stay; the wall of text goes.
  *
- * Output is Markdown (## section headings) so it renders cleanly into the
- * reading view and the editor.
+ * Voice stays factual third-person (a briefing for the rep, not a letter to the
+ * prospect) with confirmed context stated plainly and inferred context hedged.
+ *
+ * Output is Markdown so it renders into the reading view / editor. Conventions
+ * the reading styles rely on: "## " section headers, "### " sub-headers,
+ * "> " blockquotes for the ENVISION IT snippets, "---" between connection
+ * blocks, **bold** for the facts a scanner needs, *italics* for inferred notes.
  */
 import { prospectContextBlock } from './context';
 
 export function buildEnvisionmentPrompt(prospect) {
-  return `Generate an Envisionment for this prospect — a grounded picture of their world today and how it could change with our product. This is a briefing for the sales rep: it should sharpen how they understand the prospect's reality, offer narrative possibilities rather than firm predictions, and surface the questions worth asking.
+  return `Generate an Envisionment for this prospect — a scannable working brief that helps a rep step into the prospect's world and walk into the next call sharper. This is read in 3 minutes before a call and glanced at during it, so format for scanning, not for reading like an essay.
 
 PROSPECT CONTEXT:
 ${prospectContextBlock(prospect)}
 
-VOICE — read this carefully:
-- Write in a factual, third-person register. Refer to the company and its people by name or role ("the operations team", "${prospect.companyName || 'the company'}'s reps", "a CFO in this position") — do NOT address the prospect as "you" or describe "your Monday morning". It's a brief about them, not a letter to them.
-- Favor narrative ideas over concrete claims. Sketch how things could plausibly look, not what will definitely happen. Avoid false precision: instead of "onboarding takes three weeks", write "onboarding is typically measured in weeks, and the exact path depends on how their data is structured today". It doesn't have to be concrete to be useful.
+FORMAT RULES (follow these exactly):
+- Scannable over readable. Short paragraphs (2–3 sentences max), fragments where they read faster ("800+ invoices/month. Manual entry into Sage 300. Team of 3."). No walls of text.
+- Headers do real work — name the actual content ("Card reconciliation across 8 properties"), never generic labels. The first line of each section is the takeaway.
+- Bold the facts, not the sentence structure. Bold names, numbers, systems, and the critical terms a scanning rep needs — so reading only the **bold** reconstructs the gist. Never bold topic-sentence openers or transitions.
+- Confirmed vs inferred, visually distinct. State rep-provided/confirmed context plainly. Write anything inferred from research, role, or industry pattern in *italics* and hedge it ("*likely…*", "*teams like this often…*") — never as fact.
+- Voice: factual third-person about the prospect ("the AP team", "Robert's world") — not "you/your". Invent nothing: no fake metrics, names, or quotes.
 
-HONESTY — separate what's known from what's inferred:
-- Anything the rep actually provided (the fields, notes, and accepted research marked "confirmed") can be stated plainly.
-- Anything extrapolated from industry patterns, the contact's role, or "inferred" research must be hedged — "likely", "often", "many teams at this stage", "this may look like" — and never stated as established fact about this specific company.
-- Do not invent specifics. No made-up metrics, timelines, headcounts, or quotes. If a specific would strengthen the picture but you don't have it, move it into "Questions worth asking" rather than fabricating it.
-- Where accepted research carries concrete stats or facts, weave them in and attribute them briefly ("industry benchmarks suggest…", "per the accepted finding").
+STRUCTURE (use "## " headers exactly as named; adapt depth to how much context there is):
 
-STRUCTURE (adapt to the depth of context — more context means a sharper picture; less context means more clearly hedged possibilities and more questions). Use Markdown "## " headings:
+## At a glance
+The 10-second anchor — structured lines, not prose. Company; then contact · role · size · any key structural facts. Then short labeled lines: WHY NOW, STAGE, URGENCY, EVALUATED (competitors). Keep it tight.
 
-## The current state
-2–3 paragraphs on the prospect's likely world today — the friction, workarounds, and time sinks a company like this tends to face, in their language. Lead with what's confirmed; frame the rest as informed hypotheses ("teams in this position often find…"), not settled fact. The goal is to give their reality shape and get the rep thinking — not to assert a reality that can't be verified.
+## Their world right now
+The empathy section — 3–5 short snapshots (1–3 sentences each) of what the prospect's reality actually *feels* like: the friction, the workarounds, the political dynamics, the human reality behind the data. Capture what a CRM field can't — the tensions and unspoken pressures. Vivid enough that the rep could say it back to the prospect and hear "yes, exactly." Lead each snapshot with a bolded anchor phrase.
 
-## Questions worth asking
-3–5 sharp, specific questions the rep could bring to the prospect — ones that test the assumptions above and open the conversation up. Tie each to what it would confirm or uncover. These are the discovery threads this picture suggests.
+## What we don't know yet
+The gaps — often more important than what's confirmed. Two labeled groups:
+- **❓ Open questions** — 2–4 specific questions the rep can ask, each on its own, followed by an indented "→" line on *why the answer matters* (how it changes the approach).
+- **⚠ Assumptions to verify** — anything being taken on faith (especially product-fit assumptions), each with a "→" line on what it affects and why it must be checked.
 
-## Where the product connects
-1–2 paragraphs mapping the prospect's situation to what the product actually does — the honest bridges between their world and its capabilities. Concrete about the connection, restrained about the claim: "this is where [capability] would matter" rather than "this will solve X".
+## How it connects
+The product-to-prospect mapping. One block per major pain, separated by "---". Each block:
+- **PAIN:** the specific pain, in their terms
+- **CONNECTS TO:** the capability/feature that maps to it
+- an **ENVISION IT** snippet as a blockquote ("> ") — 2–3 sentences picturing one concrete moment in their work life that's *different* after adoption. Not a feature description, not marketing — a vivid, credible before/after. This is the signature element; make it land.
+- **FIT:** an honest assessment (strong / partial / rollout-challenge / etc.)
+- **PROOF:** a relevant case study from the product context if one fits — with its real caveats; if none fits, say so plainly
+- **⚠ GAP:** any unconfirmed dependency to flag
 
-## The transformed state
-2–3 paragraphs — narrative ideas for how the work could look different after adoption. Paint plausible scenes (a recurring bottleneck that eases, a manual report that stops being manual) as possibilities and directions, not guarantees. Keep the specificity in the texture of the scenario, not in invented numbers.
+## Landmines & dynamics
+Short, direct warnings — the things that make a rep step wrong. Political context, who to pitch what, honesty traps (e.g. an integration not to bluff about), a skeptical stakeholder to handle directly. Lead each with a bolded phrase.
 
-## The transition
-1 paragraph, honest about the path to get there — the general shape of adoption and what changes during it, kept at the level of "typically" and "expect" rather than invented specifics. Acknowledging the real cost of change is what makes the rest credible.
+## If this works
+3–4 concrete snapshots of the transformed state (not a narrative essay) — specific moments the rep could paint for the prospect. Include one on what *doesn't* change (the credibility anchor).
 
-## What stays the same
-1 paragraph. What the product doesn't change; what the team already does well that continues. The credibility anchor.
+Before finishing: (1) Could a rep read only the headers, the at-a-glance, and the ENVISION IT snippets and walk into the call? (2) Is every inferred claim italic/hedged, not stated as fact? (3) Did you address the prospect as "you"? Rewrite it in third person.
 
-## What this means for [stakeholder]
-Optional — only if stakeholders are known. A short paragraph per stakeholder connecting the picture to what they specifically care about.
-
-BEFORE YOU FINISH, check two things: (1) Have you asserted anything as fact that you're actually inferring? If so, hedge it or move it into "Questions worth asking". (2) Have you slipped into addressing the prospect as "you"? If so, rewrite it in the factual third person.
-
-Write only the envisionment itself — no preamble, no meta-commentary about the task.`;
+Write only the envisionment — no preamble, no meta-commentary.`;
 }

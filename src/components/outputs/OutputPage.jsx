@@ -1,13 +1,16 @@
 /**
  * OutputPage — the shared page shell for every generated output (envisionment,
- * talking points, one-pager, deepeners). Loads the product (system prompt) and
- * prospect (user prompt), handles the back link, and — for outputs that depend
- * on the envisionment — loads the latest envisionment and passes it as context,
- * gating generation until one exists.
+ * talking points, one-pager, deepeners, demo script). Loads the product (system
+ * prompt) and prospect (user prompt), handles the back link, and — for outputs
+ * that build on another output — loads the latest of that source and passes it
+ * as context, gating generation until one exists.
  *
- * The deliberate asymmetry (CLAUDE.md) lives in one prop: `needsEnvisionment`.
- * Talking points and the one-pager set it true (stay consistent with the
- * narrative); deepeners leave it false (they find what's missing).
+ * The deliberate asymmetry (CLAUDE.md) lives in `dependsOn`:
+ *   - talking points / one-pager depend on the "envisionment" (stay consistent
+ *     with the narrative);
+ *   - the demo script depends on the "talking-points" (it's the spoken form of
+ *     them);
+ *   - the envisionment and deepeners depend on nothing.
  */
 import { Link, useParams } from 'react-router-dom';
 import { useProduct } from '../../hooks/useProduct';
@@ -16,21 +19,40 @@ import { useOutputs } from '../../hooks/useOutputs';
 import { htmlToText } from '../../lib/html';
 import OutputWorkspace from './OutputWorkspace';
 
+// How each dependency feeds the prompt and where the rep goes to create it.
+const DEPENDENCIES = {
+  envisionment: {
+    extraKey: 'envisionment',
+    label: 'envisionment',
+    route: 'envision',
+    snapshotKey: 'fromEnvisionmentVersion',
+  },
+  'talking-points': {
+    extraKey: 'talkingPoints',
+    label: 'talking points',
+    route: 'talking-points',
+    snapshotKey: 'fromTalkingPointsVersion',
+  },
+};
+
 export default function OutputPage({
   type,
   title,
   description,
   buildUserPrompt,
-  needsEnvisionment = false,
+  dependsOn = null, // null | 'envisionment' | 'talking-points'
+  relatedLink = null, // { to, label } — an optional pointer to a related output
   maxTokens = 4000,
 }) {
   const { id } = useParams();
   const { product, loading: productLoading } = useProduct();
   const { prospect, loading, notFound } = useProspect(id);
-  // Only meaningful when this output depends on the envisionment.
-  const { outputs: envs, loading: envsLoading } = useOutputs(id, 'envisionment');
+  // Load the source output when this one depends on it. Called unconditionally
+  // (a harmless self-query when there's no dependency) to respect hook rules.
+  const cfg = dependsOn ? DEPENDENCIES[dependsOn] : null;
+  const { outputs: sources, loading: sourcesLoading } = useOutputs(id, dependsOn || type);
 
-  if (loading || productLoading || (needsEnvisionment && envsLoading)) {
+  if (loading || productLoading || (cfg && sourcesLoading)) {
     return <div className="px-8 py-10 text-sm text-text-muted">Loading…</div>;
   }
   if (notFound || !prospect) {
@@ -44,25 +66,28 @@ export default function OutputPage({
     );
   }
 
-  // For dependent outputs, pull the latest envisionment as plain-text context.
+  // For dependent outputs, pull the latest source as plain-text context.
   let extra = {};
   let disabledReason = null;
-  if (needsEnvisionment) {
-    const latest = envs[0];
+  if (cfg) {
+    const latest = sources[0];
     if (latest) {
       const html = latest.isEdited ? latest.editedContent : latest.content;
       extra = {
-        envisionment: htmlToText(html),
-        snapshot: { fromEnvisionmentVersion: latest.version },
+        [cfg.extraKey]: htmlToText(html),
+        snapshot: { [cfg.snapshotKey]: latest.version },
       };
     } else {
       disabledReason = (
         <>
-          Generate an{' '}
-          <Link to={`/prospect/${prospect.id}/envision`} className="font-medium text-accent-strong">
-            envisionment
+          Generate the{' '}
+          <Link
+            to={`/prospect/${prospect.id}/${cfg.route}`}
+            className="font-medium text-accent-strong"
+          >
+            {cfg.label}
           </Link>{' '}
-          first — this builds on it to stay consistent with the narrative.
+          first — this builds on {cfg.label === 'talking points' ? 'them' : 'it'}.
         </>
       );
     }
@@ -70,13 +95,21 @@ export default function OutputPage({
 
   return (
     <div className="mx-auto max-w-3xl px-8 py-10">
-      <div className="mb-6">
+      <div className="mb-6 flex items-center justify-between gap-4">
         <Link
           to={`/prospect/${prospect.id}`}
           className="text-sm text-text-secondary hover:text-text-primary"
         >
           ← {prospect.companyName || 'Prospect'}
         </Link>
+        {relatedLink && (
+          <Link
+            to={`/prospect/${prospect.id}/${relatedLink.to}`}
+            className="text-sm font-medium text-accent-strong"
+          >
+            {relatedLink.label} →
+          </Link>
+        )}
       </div>
 
       <OutputWorkspace

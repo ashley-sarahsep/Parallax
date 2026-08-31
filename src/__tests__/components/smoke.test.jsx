@@ -65,6 +65,21 @@ describe('screen smoke tests', () => {
   });
 });
 
+describe('output pages', () => {
+  it('talking points page offers a "Generate demo script" link', async () => {
+    const p = await storage.prospects.create({ companyName: 'Lakeside' });
+    renderApp(`/prospect/${p.id}/talking-points`);
+    expect(await screen.findByText(/Generate demo script/i)).toBeInTheDocument();
+  });
+
+  it('demo script page gates until talking points exist', async () => {
+    const p = await storage.prospects.create({ companyName: 'Lakeside' });
+    renderApp(`/prospect/${p.id}/script`);
+    // The gate links to the talking-points page to create them first.
+    expect(await screen.findByRole('link', { name: 'talking points' })).toBeInTheDocument();
+  });
+});
+
 describe('dashboard with data', () => {
   it('shows a seeded prospect and its stage badge', async () => {
     await storage.prospects.create({ companyName: 'Helios Health', pipelineStage: 'discovery' });

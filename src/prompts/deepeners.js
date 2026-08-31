@@ -1,31 +1,37 @@
 /**
- * Discovery deepeners (spec §4.6, §9.5). Questions to ask in the NEXT
- * conversation, drawn from the gaps in what's currently known.
+ * Discovery deepeners (spec §4.6, §9.5 + Output Format Redesign). Questions to
+ * ask in the NEXT conversation, drawn from the gaps in what's currently known.
  *
  * Generated WITHOUT the envisionment as context — deliberately (CLAUDE.md).
  * Their job is to find what's missing, not to riff on what's already been
  * generated; seeing the envisionment would bias them toward confirming it.
+ *
+ * Format (redesign): already the most scannable output. Two changes — a
+ * "context you already have" summary up top so the rep sees what's confirmed at
+ * a glance, and questions grouped by PRIORITY (impact on the deal), not just by
+ * framework category. Each question keeps a one-line "why" and "listen for".
  */
 import { prospectContextBlock } from './context';
 
 export function buildDeepenersPrompt(prospect) {
-  return `Analyse the prospect context below and identify what's MISSING — the gaps in understanding that, if filled, would make the envisionment and the whole sales approach significantly more specific and useful.
+  return `Analyse the prospect context below and identify what's MISSING — the gaps that, if filled, would most improve the deal brief and the sales approach. Format for fast scanning.
 
 PROSPECT CONTEXT:
 ${prospectContextBlock(prospect)}
 
-Categorise each gap as one of:
-- MISSING — important context that hasn't been gathered at all
-- ASSUMED — context the tool is working from that hasn't been confirmed by the prospect
-- SURFACE — something known only shallowly, where going deeper would sharpen everything
+Use Markdown. Structure:
 
-Prioritise by impact on output quality — lead with the gaps that would most improve the work if filled.
+## What you already have
+A 3–6 line snapshot of what's confirmed about this prospect (company, contact, the pain/context already captured) — so the rep sees at a glance what's known before focusing on what's missing. Bold the key facts. Keep it tight.
 
-Use Markdown. For each gap, a "## " heading that is the suggested question itself — worded conversationally, the way a rep would naturally ask it in a call, not interrogatively. Then, underneath:
+## Questions to ask next
+The questions, grouped by PRIORITY, not framework category — lead with the ones that would most change the deal brief if answered. Use "### P1 — most important", "### P2", "### P3" subheaders.
 
-- **Category:** MISSING / ASSUMED / SURFACE
-- **Why it matters:** what the rep will be able to do with the answer — how it improves the envisionment or the approach.
-- **What to listen for:** the signals in the prospect's response that point to deeper concerns or opportunities.
+Under each priority, list the questions. For EACH question, a "#### " heading that is the question itself, worded conversationally (the way a rep naturally asks it, not interrogatively), then two lines:
+- **Why it matters:** one line — what the rep can do with the answer.
+- **Listen for:** one line — the signals in the response that point to deeper concerns or opportunities.
+
+Also tag each question's gap type inline in the Why line where useful — MISSING (never gathered), ASSUMED (working from it unconfirmed), or SURFACE (known only shallowly).
 
 Aim for the 4–6 questions that matter most. Write only the deepeners — no preamble.`;
 }

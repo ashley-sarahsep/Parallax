@@ -12,7 +12,7 @@ export default function OnePager() {
       title="Follow-up one-pager"
       description="A clean, shareable summary the internal champion can forward — so the value survives being re-explained to stakeholders who weren't on the call."
       buildUserPrompt={(p, extra) => buildOnePagerPrompt(p, extra)}
-      needsEnvisionment
+      dependsOn="envisionment"
     />
   );
 }

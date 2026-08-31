@@ -12,6 +12,7 @@ This document is the foundational specification for **Envision**, a sales enable
 > - **Welcome / Quick-start page** — a live checklist that orients new reps and checks itself off as the workspace fills in. See §9.4.
 > - **Pipeline-status indicators + dashboard filter** — a color per pipeline stage on prospect cards and in the sidebar, with a stage filter on the dashboard. A lightweight Phase-1 slice of the tracking in §4.8.
 > - **Research prefers concrete, sourced stats** and disambiguates same-named companies. See §4.2 and §9.5.
+> - **Output Format Redesign (v5.2).** All outputs are now scannable *working documents*, not essays — headers that do real work, takeaway-first sections, bolded facts as a scanning layer, prominent action items, and the envisionment's signature "ENVISION IT" snippets as callouts. The envisionment restructured into six scannable sections (At a glance / Their world right now / What we don't know yet / How it connects / Landmines & dynamics / If this works). New output: **Demo Script** (`type: 'script'`, route `/prospect/:id/script`) — the spoken form of the demo, generated *from* the talking points via a link on the talking-points page. The **one-pager was set back to prospect-facing** (what we heard → what changes → what stays the same → open questions → next steps), the deliberate exception to the rep-facing third-person voice. The name **Envisionment is kept** (the redesign's own §Output 1: "keep the name — it IS the product"), overriding that doc's later rename-to-Deal-Brief note.
 
 ---
 

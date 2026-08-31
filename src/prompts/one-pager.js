@@ -1,43 +1,55 @@
 /**
- * Follow-up one-pager (spec §4.5). A shareable document that helps the internal
- * champion re-sell the value to stakeholders who weren't on the call — giving
- * them structure so they don't fall back on generic language.
+ * Follow-up one-pager (spec §4.5 + Output Format Redesign).
  *
- * Generated WITH the envisionment as context, so the condensed version in the
- * one-pager stays consistent with the fuller narrative (CLAUDE.md asymmetry).
+ * This is the ONE output designed to be seen by the prospect — the champion
+ * forwards it to stakeholders who weren't on the call. So it gets a different
+ * treatment from the rep-facing outputs: prospect-facing language (it may
+ * address the reader directly), the prospect's own words reflected back, no
+ * internal notes / competitive positioning / objection branches, and clean
+ * markdown that survives being copied into an email or exported to PDF.
+ *
+ * (This is the deliberate exception to the third-person voice the rep-facing
+ * outputs use — see CLAUDE.md. It's a document for the buyer, not a briefing
+ * for the rep.)
+ *
+ * Generated WITH the envisionment as context so the "what changes" section
+ * stays consistent with the fuller narrative.
  */
 import { prospectContextBlock } from './context';
 
 export function buildOnePagerPrompt(prospect, { envisionment } = {}) {
   const envBlock = envisionment
-    ? `\nTHE ENVISIONMENT (condense this into the "what your workflow looks like" section; stay consistent with it):\n${envisionment}\n`
+    ? `\nTHE ENVISIONMENT (condense the transformed-state picture from this; stay consistent with it):\n${envisionment}\n`
     : '';
 
-  return `Generate a follow-up one-pager for this prospect — a clean, skimmable document the internal champion can forward to stakeholders who weren't on the call. Its job is to help them explain the value in their own words. Keep it tight; this is a one-pager, not a report.
+  return `Generate a follow-up one-pager for this prospect — a clean, skimmable document the internal champion can forward to stakeholders who weren't on the call, to help them explain the value in their own words. Keep it tight; this is a one-pager, not a report.
 
 PROSPECT CONTEXT:
 ${prospectContextBlock(prospect)}
 ${envBlock}
-VOICE:
-- Write in a factual, third-person register. Refer to the company and its people by name or role ("the operations team," "${prospect.companyName || 'the company'}") rather than addressing the reader as "you / your team." It reads as a briefing a champion can circulate, not a letter.
-- Narrative possibilities over firm promises, and hedge what's inferred — state rep-provided context plainly, frame extrapolation as likely, and invent nothing.
+FORMAT & VOICE RULES:
+- This document is seen by the PROSPECT. Write in clean, professional, prospect-facing language — you may address the reader directly. No internal notes, no competitive positioning, no "if they raise…" branches, no landmines.
+- Reflect the prospect's own words back. If they used a specific phrase for a problem, use it (naturally, in quotes where it fits) so they recognize themselves in it.
+- Short and skimmable: headers, short paragraphs, lists where they read faster. Bold the key outcomes.
+- Export-friendly: plain Markdown only — headers, bold, lists. Nothing that only renders inside an editor.
+- Honest about open questions — name what still needs to be verified rather than papering over it.
 
-Use Markdown "## " headings. Structure:
+Use "## " headers. Structure:
 
-## What was discussed
-A brief recap in the prospect's language, not the vendor's — what they said matters.
+## What we heard
+A brief recap in their language — the problems and priorities they described. Short.
 
-## The problems this addresses
-The key pain points identified, each with a sentence on how the product addresses it. Honest — if something is only partially addressed, say so.
+## What changes
+The concrete picture of their workflow with this in place — a condensed version of the transformed state, tied to the problems above. Specific, not utopian.
 
-## What the workflow looks like with this in place
-A condensed version of the envisionment — a short, concrete picture of the transformed day/week for the team, framed as a plausible picture rather than a guarantee. If an envisionment is provided above, distill it faithfully.
+## What stays the same
+What this doesn't disrupt — the systems and ways of working that continue. The credibility anchor.
 
-## Proof
-Proof points relevant to THIS prospect's industry and size, drawn only from the product's real case studies. If there are none that fit, say what kind of proof would fit rather than inventing any.
+## Open questions
+The honest short list of what to confirm next (e.g. an integration path to verify). Framed as shared next-step diligence, not doubt.
 
 ## Next steps
 Clear, low-friction next steps.
 
-Write for a reader who wasn't on the call. Be specific but concise. Flag any assumptions. Write only the one-pager — no preamble.`;
+Write for a reader who wasn't on the call. Specific but concise. Write only the one-pager — no preamble.`;
 }

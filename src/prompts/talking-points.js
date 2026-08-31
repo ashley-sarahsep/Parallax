@@ -1,10 +1,14 @@
 /**
- * Demo talking points (spec §4.4). Organized around the prospect's pain points
- * and workflows, not a feature-by-feature script.
+ * Demo talking points (spec §4.4 + Output Format Redesign). A scannable demo
+ * guide organized around the prospect's pain points — not a feature tour.
  *
  * Generated WITH the envisionment as context (the deliberate asymmetry in
- * CLAUDE.md): talking points should reinforce the same narrative the rep has
- * already shown the prospect, so the demo and the envisionment tell one story.
+ * CLAUDE.md): the demo should reinforce the same narrative the rep has already
+ * shown the prospect. A rep glances at this during the call, so it's formatted
+ * for scanning: short lines, bolded facts, findable branches.
+ *
+ * Voice stays factual third-person about the prospect; lines the rep would
+ * actually say out loud in the room may be quoted as natural dialogue.
  */
 import { prospectContextBlock } from './context';
 
@@ -13,28 +17,33 @@ export function buildTalkingPointsPrompt(prospect, { envisionment } = {}) {
     ? `\nTHE ENVISIONMENT ALREADY SHARED WITH THIS PROSPECT (keep the demo consistent with this narrative):\n${envisionment}\n`
     : '';
 
-  return `Generate demo talking points for this prospect — a guide for the rep on walking through the product in the prospect's terms, organized around their pain points and workflows rather than a feature tour.
+  return `Generate demo talking points for this prospect — a scannable guide for walking through the product in the prospect's terms, organized around their pain points rather than a feature tour. A rep glances at this during the call, so format for scanning.
 
 PROSPECT CONTEXT:
 ${prospectContextBlock(prospect)}
 ${envBlock}
-VOICE:
-- This is a briefing for the rep. Write its descriptions of the prospect in a factual, third-person register ("the operations team," "[Company]'s analysts") — not "you / your team." Suggested lines the rep would actually say out loud in the room may be written as natural dialogue and quoted as such; the guide's own commentary stays third-person.
-- Hedge what's inferred. State rep-provided context plainly; frame anything extrapolated from industry, role, or research as likely ("teams like this often…") and never as confirmed fact. Invent nothing.
+FORMAT RULES:
+- Scannable: short lines and fragments, not paragraphs. Bold the facts, names, and systems a rep needs to catch at a glance.
+- Voice: factual third-person about the prospect in the guide's own commentary. Lines the rep would say out loud may be quoted as natural dialogue.
+- Hedge what's inferred (*italics*); state confirmed context plainly. Invent nothing.
 
-Use Markdown "## " headings. Structure:
+Use "## " headers. Structure:
 
 ## Opening frame
-How to set up the demo in the prospect's world — a sentence or two naming their specific pain and promising to show exactly how it changes. Draw on the envisionment's framing if one is provided.
+1–2 tight lines naming the prospect's specific pain and promising to show exactly how it changes. Draw on the envisionment's framing if provided.
 
-## For each key pain point
-One subsection ("### ...") per major pain point. In each: which feature(s) to show, how to describe them in the prospect's language (not the product's), what to emphasize and what to skip for this buyer, and a question to ask after showing it.
+## Pain by pain
+One "### " subsection per major pain (name the pain in the header). In each, short labeled lines:
+- **Show:** which feature(s) to demo
+- **Say:** how to describe it in their language (a natural line the rep can say)
+- **Skip:** what not to dwell on for this buyer
+- **Ask:** the question to land after showing it
 
 ## If they raise…
-Branching guidance for the objections and concerns this specific prospect is likely to raise — "if they ask about X, show Y; if they seem worried about Z, address it by…". Ground these in the product's honest objection responses and this prospect's stakeholders and competitive situation.
+Findable branches for this prospect's likely objections — "**If** they ask about X → show Y / say Z". Ground them in the product's honest objection responses and this prospect's stakeholders and competitors. One line each.
 
 ## Closing frame
-How to tie the demo back to the envisionment — reinforcing the picture of the prospect's world with the product in it.
+1–2 lines tying the demo back to the envisionment — the picture of their world with the product in it.
 
-Be specific to this prospect throughout. Where something about their setup is being assumed, flag it so the rep can confirm rather than assert it in the room. Write only the talking points — no preamble.`;
+Flag any assumption about their setup (*italics*) so the rep confirms rather than asserts it in the room. Write only the talking points — no preamble.`;
 }

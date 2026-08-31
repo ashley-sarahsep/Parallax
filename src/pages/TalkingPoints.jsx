@@ -12,7 +12,8 @@ export default function TalkingPoints() {
       title="Demo talking points"
       description="A demo guide organized around this prospect's pain points — which features to show, how to describe them in their language, and how to handle the objections they're likely to raise."
       buildUserPrompt={(p, extra) => buildTalkingPointsPrompt(p, extra)}
-      needsEnvisionment
+      dependsOn="envisionment"
+      relatedLink={{ to: 'script', label: 'Generate demo script' }}
     />
   );
 }
