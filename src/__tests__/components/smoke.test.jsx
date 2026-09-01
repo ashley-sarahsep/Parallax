@@ -20,12 +20,12 @@ function renderApp(route = '/') {
 describe('screen smoke tests', () => {
   it('empty dashboard leads with the quick-start guide', async () => {
     renderApp('/');
-    expect(await screen.findByText(/Welcome to Parallax/i)).toBeInTheDocument();
+    expect(await screen.findByText(/Get set up/i)).toBeInTheDocument();
   });
 
   it('quick-start page renders', async () => {
     renderApp('/welcome');
-    expect(await screen.findByText(/Welcome to Parallax/i)).toBeInTheDocument();
+    expect(await screen.findByText(/Get set up/i)).toBeInTheDocument();
   });
 
   it('product setup renders with the sales-framework picker', async () => {

@@ -252,21 +252,24 @@ export default function ProductSetup() {
           <span className="mb-1 block text-xs font-medium uppercase tracking-wide text-text-muted">
             Output tone
           </span>
-          <div className="inline-flex flex-wrap gap-1 rounded-md border border-border bg-surface-card p-1">
-            {TONES.map(([value, label]) => (
-              <button
-                key={value}
-                type="button"
-                onClick={() => update({ tone: value })}
-                className={`rounded px-3 py-1.5 text-sm font-medium transition-colors ${
-                  form.tone === value
-                    ? 'bg-accent-soft text-accent-strong'
-                    : 'text-text-secondary hover:text-text-primary'
-                }`}
-              >
-                {label}
-              </button>
-            ))}
+          <div className="space-y-1.5">
+            {TONES.map(([value, label]) => {
+              const selected = form.tone === value;
+              return (
+                <button
+                  key={value}
+                  type="button"
+                  onClick={() => update({ tone: value })}
+                  className={`block w-full rounded-md border px-3 py-2 text-left text-sm transition-colors ${
+                    selected
+                      ? 'border-[1.5px] border-accent bg-accent-soft font-semibold text-text-primary'
+                      : 'border-border text-text-secondary hover:border-border-strong'
+                  }`}
+                >
+                  {label}
+                </button>
+              );
+            })}
           </div>
         </div>
       </section>
