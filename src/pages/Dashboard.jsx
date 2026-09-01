@@ -1,29 +1,48 @@
 /**
- * Dashboard — the landing view. Not a metrics dashboard (metrics are Phase 2);
- * this is the rep's list of prospects and the way into a new one. When there's
- * nothing yet, it orients rather than sitting blank.
+ * Dashboard — the landing view (Claude Design layout). Not a metrics dashboard;
+ * it's the rep's pipeline at a glance. One time-sensitive prospect gets a
+ * featured "Up next" treatment; the rest render as compact rows under a
+ * text-tab stage filter. Empty workspace leads with the quick-start guide.
  */
 import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { useApp } from '../context/AppContext';
 import { hasApiKey } from '../services/ai';
-import { PIPELINE_STAGES, stageLabel } from '../lib/prospectOptions';
+import { PIPELINE_STAGES, stageLabel, URGENCY } from '../lib/prospectOptions';
 import Button from '../components/common/Button';
 import StageBadge from '../components/prospect/StageBadge';
 import QuickStart from '../components/QuickStart';
 
+const URGENCY_LABEL = Object.fromEntries(URGENCY);
+const URGENCY_RANK = { urgent: 0, deciding: 1, evaluating: 2, exploring: 3 };
+const CLOSED = new Set(['closed-won', 'closed-lost']);
+
+/** A short, human one-liner for the featured card — the most telling thing we have. */
+function summaryLine(p) {
+  if (p.triggerEvent) return p.triggerEvent;
+  if (p.painPoints?.[0]?.description) return p.painPoints[0].description;
+  if (p.freeformNotes) return p.freeformNotes.split(/(?<=[.!?])\s/)[0];
+  return [p.industry, p.contactRole].filter(Boolean).join(' · ');
+}
+
+/** Pick the most time-sensitive open prospect to feature. */
+function pickFeatured(prospects) {
+  const open = prospects.filter((p) => !CLOSED.has(p.pipelineStage || 'research'));
+  const pool = open.length ? open : prospects;
+  return [...pool].sort(
+    (a, b) => (URGENCY_RANK[a.urgency] ?? 9) - (URGENCY_RANK[b.urgency] ?? 9),
+  )[0];
+}
+
 export default function Dashboard() {
   const { prospects, products, hydrated } = useApp();
   const navigate = useNavigate();
-  // Which pipeline stage the list is filtered to; '' means "all".
   const [stageFilter, setStageFilter] = useState('');
 
   if (!hydrated) {
     return <div className="px-8 py-10 text-sm text-text-muted">Loading…</div>;
   }
 
-  // First-run / empty workspace: lead with the quick-start guide so the rep
-  // never has to guess what to do next.
   if (prospects.length === 0) {
     return (
       <div className="mx-auto max-w-3xl px-8 py-10">
@@ -35,8 +54,6 @@ export default function Dashboard() {
   const needsApiKey = !hasApiKey();
   const needsProduct = products.length === 0;
 
-  // Count prospects per stage so the filter only offers stages that exist and
-  // can show a running tally next to each.
   const stageCounts = prospects.reduce((acc, p) => {
     const s = p.pipelineStage || 'research';
     acc[s] = (acc[s] || 0) + 1;
@@ -44,32 +61,28 @@ export default function Dashboard() {
   }, {});
   const activeStages = PIPELINE_STAGES.filter(([value]) => stageCounts[value]);
 
+  // Feature the most urgent prospect only in the unfiltered "All" view.
+  const featured = stageFilter === '' ? pickFeatured(prospects) : null;
   const visible = stageFilter
     ? prospects.filter((p) => (p.pipelineStage || 'research') === stageFilter)
     : prospects;
+  const rows = featured ? visible.filter((p) => p.id !== featured.id) : visible;
 
   return (
-    <div className="mx-auto max-w-4xl px-8 py-10">
-      <header className="mb-8 flex items-end justify-between">
-        <div>
-          <h1 className="font-body text-2xl font-semibold tracking-tight">
-            Your prospects
-          </h1>
-          <p className="mt-1 text-sm text-text-secondary">
-            Each prospect is a living picture of one buyer's world.
-          </p>
-        </div>
+    <div className="mx-auto max-w-4xl px-12 py-10">
+      <header className="mb-8 flex items-end justify-between gap-4">
+        <h1 className="font-body text-2xl font-bold tracking-tight">Prospects</h1>
         <div className="flex items-center gap-2">
           <Button intent="secondary" onClick={() => navigate('/prospect/import')}>
             Import
           </Button>
           <Button intent="primary" onClick={() => navigate('/prospect/new')}>
-            New prospect
+            + New prospect
           </Button>
         </div>
       </header>
 
-      {/* Gentle setup nudges — shown only while something foundational is missing. */}
+      {/* Gentle setup nudges — only while something foundational is missing. */}
       {(needsApiKey || needsProduct) && (
         <div className="mb-8 space-y-2">
           {needsApiKey && (
@@ -95,21 +108,44 @@ export default function Dashboard() {
         </div>
       )}
 
-      {/* Stage filter — only shown once there's more than one stage in play,
-          so it never clutters a small pipeline. "All" plus the stages that
-          actually have prospects, each with a live count. */}
+      {/* "Up next" — the one featured, asymmetric card. */}
+      {featured && (
+        <div className="mb-9">
+          <p className="mb-2 text-xs font-bold uppercase tracking-[0.08em] text-text-muted">
+            Up next
+          </p>
+          <Link
+            to={`/prospect/${featured.id}`}
+            className="grid grid-cols-[1fr_auto] items-start gap-6 rounded-lg border border-border bg-surface-card px-8 py-7 transition-colors hover:border-border-strong"
+          >
+            <div className="min-w-0">
+              <div className="flex items-center gap-3">
+                <h2 className="font-body text-xl font-bold text-text-primary">
+                  {featured.companyName || 'Untitled prospect'}
+                </h2>
+                <StageBadge stage={featured.pipelineStage} />
+              </div>
+              <p className="mt-2 font-reading text-[15px] leading-relaxed text-text-secondary">
+                {summaryLine(featured)}
+              </p>
+            </div>
+            <div className="shrink-0 text-right">
+              <p className="text-xs text-text-muted">Urgency</p>
+              <p className="mt-0.5 text-lg font-semibold text-accent-strong">
+                {URGENCY_LABEL[featured.urgency] || 'Exploring'}
+              </p>
+            </div>
+          </Link>
+        </div>
+      )}
+
+      {/* Stage filter — text tabs with counts, not chips. */}
       {activeStages.length > 1 && (
-        <div className="mb-5 flex flex-wrap items-center gap-2">
-          <FilterChip
-            label="All"
-            count={prospects.length}
-            active={stageFilter === ''}
-            onClick={() => setStageFilter('')}
-          />
+        <div className="mb-2 flex flex-wrap items-center gap-x-6 gap-y-1 border-b border-border text-sm">
+          <TabFilter label="All" count={prospects.length} active={stageFilter === ''} onClick={() => setStageFilter('')} />
           {activeStages.map(([value]) => (
-            <FilterChip
+            <TabFilter
               key={value}
-              stage={value}
               label={stageLabel(value)}
               count={stageCounts[value]}
               active={stageFilter === value}
@@ -119,35 +155,34 @@ export default function Dashboard() {
         </div>
       )}
 
-      {visible.length === 0 ? (
-        <p className="rounded-lg border border-dashed border-border px-4 py-8 text-center text-sm text-text-muted">
-          No prospects in {stageLabel(stageFilter)}.{' '}
-          <button
-            type="button"
-            className="font-medium text-accent-strong"
-            onClick={() => setStageFilter('')}
-          >
-            Show all
-          </button>
+      {/* Compact rows, not cards. */}
+      {rows.length === 0 ? (
+        <p className="py-10 text-center text-sm text-text-muted">
+          {featured ? 'Nothing else here yet.' : `No prospects in ${stageLabel(stageFilter)}.`}
         </p>
       ) : (
-        <ul className="grid gap-3 sm:grid-cols-2">
-          {visible.map((p) => (
+        <ul>
+          {rows.map((p) => (
             <li key={p.id}>
               <Link
                 to={`/prospect/${p.id}`}
-                className="block rounded-lg border border-border bg-surface-card p-5 transition-colors hover:border-border-strong"
+                className="grid grid-cols-[1fr_180px_140px_90px] items-center gap-4 border-b border-border py-3.5 transition-colors hover:bg-surface-card"
               >
-                <div className="flex items-start justify-between gap-3">
-                  <h3 className="font-body font-semibold text-text-primary">
+                <span className="flex min-w-0 items-center gap-2.5">
+                  <StageBadge stage={p.pipelineStage} variant="dot" />
+                  <span className="truncate font-medium text-text-primary">
                     {p.companyName || 'Untitled prospect'}
-                  </h3>
-                  <StageBadge stage={p.pipelineStage} className="mt-0.5" />
-                </div>
-                <p className="mt-0.5 text-sm text-text-secondary">
-                  {[p.industry, p.contactRole].filter(Boolean).join(' · ') ||
-                    'No details yet'}
-                </p>
+                  </span>
+                </span>
+                <span className="truncate text-sm text-text-secondary">
+                  {[p.industry, p.companySize].filter(Boolean).join(' · ')}
+                </span>
+                <span>
+                  <StageBadge stage={p.pipelineStage} />
+                </span>
+                <span className="text-right text-sm font-medium text-accent-strong">
+                  Open →
+                </span>
               </Link>
             </li>
           ))}
@@ -157,24 +192,19 @@ export default function Dashboard() {
   );
 }
 
-/**
- * FilterChip — a single toggle in the stage filter row. When given a `stage`
- * it shows that stage's colour dot; the plain "All" chip omits it.
- */
-function FilterChip({ stage, label, count, active, onClick }) {
+/** A single underlined text tab in the stage filter rail. */
+function TabFilter({ label, count, active, onClick }) {
   return (
     <button
       type="button"
       onClick={onClick}
-      className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1 text-xs font-medium transition-colors ${
+      className={`-mb-px border-b-2 pb-2 pt-1 transition-colors ${
         active
-          ? 'border-accent bg-accent-soft text-accent-strong'
-          : 'border-border bg-surface-card text-text-secondary hover:border-border-strong'
+          ? 'border-text-primary font-semibold text-text-primary'
+          : 'border-transparent text-text-secondary hover:text-text-primary'
       }`}
     >
-      {stage && <StageBadge stage={stage} variant="dot" />}
-      {label}
-      <span className="text-text-muted">{count}</span>
+      {label} <span className="ml-0.5 text-text-muted">{count}</span>
     </button>
   );
 }

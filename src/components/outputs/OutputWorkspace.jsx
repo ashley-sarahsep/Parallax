@@ -19,6 +19,7 @@ import Editor from '../editor/Editor';
 import EmptyState from '../common/EmptyState';
 import { buildSystemPrompt } from '../../prompts/system';
 import { mdToHtml } from '../../lib/markdown';
+import { htmlToText } from '../../lib/html';
 import { hasApiKey } from '../../services/ai';
 import { useGenerate } from '../../hooks/useGenerate';
 import { useOutputs } from '../../hooks/useOutputs';
@@ -125,6 +126,13 @@ export default function OutputWorkspace({
         <div className="flex items-center gap-2">
           {current && !streaming && !editing && (
             <>
+              <Button
+                intent="ghost"
+                size="sm"
+                onClick={() => navigator.clipboard?.writeText(htmlToText(displayHtml))}
+              >
+                Copy
+              </Button>
               <Button intent="ghost" size="sm" onClick={startEdit}>
                 Edit
               </Button>
@@ -194,7 +202,25 @@ export default function OutputWorkspace({
 
       {/* Settled version — reading view or editor */}
       {!streaming && current && (
-        <article className="rounded-lg border border-border bg-surface-card p-8">
+        <article className="rounded-lg border border-border bg-surface-card px-10 py-9">
+          {/* Editorial masthead — eyebrow, serif title, a short offset accent
+              rule (echoing the "shift" concept), then a meta line. */}
+          {!editing && (
+            <header className="mb-8">
+              <p className="font-body text-xs font-bold uppercase tracking-[0.08em] text-accent-strong">
+                {title}
+              </p>
+              <h1 className="mt-1 font-reading text-3xl font-semibold text-text-primary">
+                {prospect.companyName || 'Prospect'}
+              </h1>
+              <div className="mt-3 h-0.5 w-16 bg-accent" />
+              <p className="mt-3 text-xs text-text-muted">
+                {['Generated ' + formatWhen(current.createdAt), prospect.industry, prospect.companySize]
+                  .filter(Boolean)
+                  .join(' · ')}
+              </p>
+            </header>
+          )}
           {editing ? (
             <Editor key={`${current.id}:edit`} content={displayHtml} editable onChange={setDraftHtml} />
           ) : (
