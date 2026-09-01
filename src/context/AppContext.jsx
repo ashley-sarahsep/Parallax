@@ -8,6 +8,7 @@
  */
 import { createContext, useContext, useEffect, useMemo, useReducer } from 'react';
 import { storage } from '../services/storage';
+import { maybeSeedDemo } from '../demo/seed';
 import { appReducer, initialState } from './reducers';
 
 const AppContext = createContext(null);
@@ -26,7 +27,16 @@ export function AppProvider({ children }) {
   }
 
   useEffect(() => {
-    refresh();
+    // In demo mode, populate the sample workspace before the first load so a
+    // shared link shows a fully populated app; a no-op otherwise.
+    (async () => {
+      try {
+        await maybeSeedDemo();
+      } catch {
+        /* seeding is best-effort; fall through to a normal (possibly empty) load */
+      }
+      await refresh();
+    })();
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
