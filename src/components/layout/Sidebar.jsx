@@ -9,6 +9,7 @@
 import { NavLink } from 'react-router-dom';
 import { useApp } from '../../context/AppContext';
 import StageBadge from '../prospect/StageBadge';
+import Wordmark from '../Wordmark';
 
 const navItemBase =
   'block rounded-md px-3 py-2 text-sm font-medium transition-colors';
@@ -25,11 +26,11 @@ export default function Sidebar() {
   const { prospects, hydrated } = useApp();
 
   return (
-    <aside className="flex h-full w-64 shrink-0 flex-col border-r border-border bg-surface-card">
+    <aside className="flex h-full w-[236px] shrink-0 flex-col border-r border-border bg-surface-bg">
       {/* Wordmark */}
       <div className="px-5 py-5">
-        <NavLink to="/" className="font-body text-lg font-semibold tracking-tight">
-          Parallax
+        <NavLink to="/" aria-label="Parallax — home">
+          <Wordmark className="text-lg" />
         </NavLink>
       </div>
 

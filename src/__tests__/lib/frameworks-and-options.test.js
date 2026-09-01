@@ -9,12 +9,12 @@ describe('prospectOptions — stages', () => {
     expect(stageLabel('nonsense')).toBe('Research');
   });
 
-  it('gives every stage a color triple and falls back safely', () => {
+  it('gives every stage a bg/fg colour pair and falls back safely', () => {
     for (const [value] of PIPELINE_STAGES) {
       const c = stageColor(value);
-      expect(c).toHaveProperty('dot');
-      expect(c).toHaveProperty('soft');
-      expect(c).toHaveProperty('text');
+      expect(c).toHaveProperty('bg');
+      expect(c).toHaveProperty('fg');
+      expect(c.bg).toMatch(/^var\(--stage-/);
     }
     expect(stageColor('bogus')).toEqual(stageColor('research'));
   });

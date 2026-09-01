@@ -1,0 +1,86 @@
+:root {
+  /* Surfaces */
+  --bg: #F5F6F2;
+  --card: #FFFFFF;
+
+  /* Text */
+  --text-primary: #1C201A;
+  --text-secondary: #656B5C;
+  --text-muted: #999D8C;
+
+  /* Borders */
+  --border-default: #E3E4D7;
+  --border-strong: #D0D2C0;
+
+  /* Accent — canopy green (the one confident accent) */
+  --accent: #3E6B45;
+  --accent-strong: #2C4F32;
+  --accent-soft: #E8EFE1;
+
+  /* Sunlight — sparing highlight, optional/rare use only (not used in current screens) */
+  --sunlight: #E3A83E;
+  --sunlight-soft: #FBF0D9;
+
+  /* Dusk — warnings & errors only */
+  --error: #A34A2A;
+  --error-soft: #FBEEE6;
+  --error-border: #EAC7B2;
+  --warning: #B8790B;
+  --warning-soft: #FCF0DC;
+  --warning-border: #EFD9A6;
+
+  /* Type */
+  --font-ui: 'Inter', system-ui, sans-serif;
+  --font-reading: 'Source Serif 4', serif;
+
+  --text-display: 700 32px/1.2 var(--font-ui);
+  --text-h1: 700 24px/1.3 var(--font-ui);
+  --text-h2: 600 18px/1.4 var(--font-ui);
+  --text-body: 400 15px/1.6 var(--font-ui);
+  --text-label: 600 13px/1.4 var(--font-ui);
+  --text-eyebrow: 700 11px/1.4 var(--font-ui); /* letter-spacing: 0.08em; uppercase */
+  --text-reading-body: 400 17px/1.7 var(--font-reading);
+  --text-reading-lede: 600 19px/1.65 var(--font-reading);
+  --text-reading-inferred: italic 400 17px/1.7 var(--font-reading); /* color: var(--text-secondary) */
+
+  /* Spacing scale */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 48px;
+  --space-8: 64px;
+
+  /* Radii */
+  --radius-control: 6px;
+  --radius-card: 10px;
+  --radius-pill: 999px;
+
+  /* Shadows — used sparingly, no heavy drop shadows */
+  --shadow-sm: 0 1px 2px rgba(28, 32, 26, 0.04);
+  --shadow-md: 0 4px 12px rgba(28, 32, 26, 0.06);
+
+  /* Reading measure */
+  --reading-width: 680px;
+}
+
+/* Stage pipeline colors — same lightness/chroma, hue rotates across 7 stages,
+   loosely following the arc of a day (dawn gold -> canopy green -> dusk violet) */
+:root {
+  --stage-new-lead-bg: oklch(93% 0.035 85);
+  --stage-new-lead-fg: oklch(38% 0.09 85);
+  --stage-researching-bg: oklch(93% 0.035 55);
+  --stage-researching-fg: oklch(38% 0.09 55);
+  --stage-qualified-bg: oklch(93% 0.035 140);
+  --stage-qualified-fg: oklch(38% 0.09 140);
+  --stage-demo-scheduled-bg: oklch(93% 0.035 190);
+  --stage-demo-scheduled-fg: oklch(38% 0.09 190);
+  --stage-proposal-bg: oklch(93% 0.035 235);
+  --stage-proposal-fg: oklch(38% 0.09 235);
+  --stage-negotiation-bg: oklch(93% 0.035 300);
+  --stage-negotiation-fg: oklch(38% 0.09 300);
+  --stage-closed-won-bg: oklch(93% 0.035 150);
+  --stage-closed-won-fg: oklch(30% 0.07 150);
+}

@@ -91,19 +91,26 @@
     margin: 1.6em 0;
   }
 
-  /* The signature "picture this" snippet — the vivid before/after moment. Given
-     a prominent callout treatment so it's the thing both rep types see, whether
-     scanning or reading deeply. */
+  /* The signature "PICTURE THIS" snippet — the one moment on the page allowed to
+     feel special. A soft two-tone sage gradient band, no left-border rule, so it
+     reads as crafted rather than a standard callout (Reading View spec). */
   .prose-reading blockquote {
-    margin: 1.1em 0;
-    padding: 0.75em 1em;
-    border-left: 3px solid var(--accent);
-    background: var(--accent-soft);
-    border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+    margin: 1.5em 0;
+    padding: 1.5em 1.75em;
+    background: linear-gradient(135deg, var(--accent-soft) 0%, var(--surface-bg) 100%);
+    border: 1px solid var(--border-default);
+    border-radius: var(--radius-lg);
     font-style: normal;
+  }
+  .prose-reading blockquote p {
+    margin-bottom: 0.6em;
   }
   .prose-reading blockquote p:last-child {
     margin-bottom: 0;
+  }
+  /* The "PICTURE THIS:" lead-in reads as a warm dark-green eyebrow. */
+  .prose-reading blockquote strong:first-child {
+    color: var(--accent-strong);
   }
 
   .prose-reading code {

@@ -1,40 +1,61 @@
 /**
  * Design tokens — the single source of truth for Parallax's visual identity.
  *
- * Everything visual resolves through these custom properties, so the app can be
- * re-skinned later (Phase 2/3 with Claude Design) by editing this one file. The
- * spec (§9.7) ships "clean defaults, not final branding." Per the builder
- * context, when a choice is open we go warmer and more restrained rather than
- * default blue/purple — hence the warm off-white surfaces and a muted clay
- * accent instead of the placeholder blue. Swap the accent freely; nothing in
- * the components hardcodes a color.
+ * Values are the Claude Design handoff ("canopy green" identity). Tailwind reads
+ * these specific variable names (see tailwind.config.js), so the whole app
+ * re-skins by editing this one file. Handoff-native names (--bg, --card, the
+ * type scale, stage spectrum) are added alongside for components that want them.
  */
 :root {
-  /* Surfaces — warm off-white, not stark white */
-  --surface-bg: #faf8f5;
+  /* Surfaces — warm paper, not stark white */
+  --surface-bg: #f5f6f2;
   --surface-card: #ffffff;
   --surface-elevated: #ffffff;
+  --bg: #f5f6f2; /* handoff alias */
+  --card: #ffffff;
 
   /* Text */
-  --text-primary: #1c1a17;
-  --text-secondary: #6b655d;
-  --text-muted: #9a938a;
+  --text-primary: #1c201a;
+  --text-secondary: #656b5c;
+  --text-muted: #999d8c;
 
   /* Borders */
-  --border-default: #e9e4dc;
-  --border-strong: #d6cfc4;
+  --border-default: #e3e4d7;
+  --border-strong: #d0d2c0;
 
-  /* Accent — a restrained clay/terracotta, used sparingly.
-     Warm rather than corporate blue; signals craft over dashboard. */
-  --accent: #b0533a;
-  --accent-strong: #954127;
-  --accent-soft: #f7ede8;
+  /* Accent — canopy green: the single confident accent, used sparingly for
+     primary actions, active states, links, and the "confirmed" marker. */
+  --accent: #3e6b45;
+  --accent-strong: #2c4f32;
+  --accent-soft: #e8efe1;
+
+  /* Sunlight — a rare, sparing highlight (e.g. a future "just generated" glow). */
+  --sunlight: #e3a83e;
+  --sunlight-soft: #fbf0d9;
+
+  /* Dusk — warnings & errors ONLY (the old clay warmth, repurposed as sunset). */
+  --error: #a34a2a;
+  --error-soft: #fbeee6;
+  --error-border: #eac7b2;
+  --warning: #b8790b;
+  --warning-soft: #fcf0dc;
+  --warning-border: #efd9a6;
 
   /* Typography */
   --font-body: 'Inter', system-ui, -apple-system, sans-serif;
   --font-reading: 'Source Serif 4', Georgia, 'Times New Roman', serif;
 
-  /* Spacing rhythm */
+  /* Type scale (from the handoff) — for direct use where a component wants it. */
+  --text-display: 700 32px/1.2 var(--font-body);
+  --text-h1: 700 24px/1.3 var(--font-body);
+  --text-h2: 600 18px/1.4 var(--font-body);
+  --text-body: 400 15px/1.6 var(--font-body);
+  --text-label: 600 13px/1.4 var(--font-body);
+  --text-eyebrow: 700 11px/1.4 var(--font-body);
+  --text-reading-body: 400 17px/1.7 var(--font-reading);
+  --text-reading-lede: 600 19px/1.65 var(--font-reading);
+
+  /* Spacing rhythm (kept on the app's xs–2xl names; matches the 4→48 scale) */
   --space-xs: 4px;
   --space-sm: 8px;
   --space-md: 16px;
@@ -42,11 +63,34 @@
   --space-xl: 32px;
   --space-2xl: 48px;
 
-  /* Radius */
+  /* Radii — 6px controls, 8px mid, 10px cards; badges/chips use full pill. */
   --radius-sm: 6px;
   --radius-md: 8px;
-  --radius-lg: 12px;
+  --radius-lg: 10px;
+  --radius-pill: 999px;
+
+  /* Shadows — near-none; only on the rare elevated surface. */
+  --shadow-sm: 0 1px 2px rgba(28, 32, 26, 0.04);
+  --shadow-md: 0 4px 12px rgba(28, 32, 26, 0.06);
 
   /* Reading measure for generated narrative content */
   --reading-width: 680px;
+
+  /* Pipeline stage spectrum — same OKLCH lightness/chroma, hue rotates across
+     the funnel (dawn gold → canopy green → dusk violet); closed-lost is a muted
+     neutral. bg = soft pill fill, fg = text + dot. */
+  --stage-research-bg: oklch(93% 0.035 85);
+  --stage-research-fg: oklch(40% 0.09 85);
+  --stage-discovery-bg: oklch(93% 0.035 55);
+  --stage-discovery-fg: oklch(40% 0.09 55);
+  --stage-demo-bg: oklch(93% 0.035 190);
+  --stage-demo-fg: oklch(40% 0.09 190);
+  --stage-proposal-bg: oklch(93% 0.035 235);
+  --stage-proposal-fg: oklch(40% 0.09 235);
+  --stage-negotiation-bg: oklch(93% 0.035 300);
+  --stage-negotiation-fg: oklch(40% 0.09 300);
+  --stage-closed-won-bg: oklch(93% 0.035 150);
+  --stage-closed-won-fg: oklch(32% 0.08 150);
+  --stage-closed-lost-bg: oklch(92% 0.012 70);
+  --stage-closed-lost-fg: oklch(46% 0.02 70);
 }
