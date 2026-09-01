@@ -1,16 +1,16 @@
 /**
- * OutputPage — the shared page shell for every generated output (envisionment,
- * talking points, one-pager, deepeners, demo script). Loads the product (system
- * prompt) and prospect (user prompt), handles the back link, and — for outputs
- * that build on another output — loads the latest of that source and passes it
- * as context, gating generation until one exists.
+ * OutputPage — the shared page shell for every generated output (prospect brief,
+ * talking points, one-pager, discovery questions, demo script). Loads the
+ * product (system prompt) and prospect (user prompt), handles the back link,
+ * and — for outputs that build on another output — loads the latest of that
+ * source and passes it as context, gating generation until one exists.
  *
  * The deliberate asymmetry (CLAUDE.md) lives in `dependsOn`:
- *   - talking points / one-pager depend on the "envisionment" (stay consistent
- *     with the narrative);
+ *   - talking points / one-pager depend on the "prospect-brief" (stay
+ *     consistent with the narrative);
  *   - the demo script depends on the "talking-points" (it's the spoken form of
  *     them);
- *   - the envisionment and deepeners depend on nothing.
+ *   - the prospect brief and discovery questions depend on nothing.
  */
 import { Link, useParams } from 'react-router-dom';
 import { useProduct } from '../../hooks/useProduct';
@@ -21,11 +21,11 @@ import OutputWorkspace from './OutputWorkspace';
 
 // How each dependency feeds the prompt and where the rep goes to create it.
 const DEPENDENCIES = {
-  envisionment: {
-    extraKey: 'envisionment',
-    label: 'envisionment',
-    route: 'envision',
-    snapshotKey: 'fromEnvisionmentVersion',
+  'prospect-brief': {
+    extraKey: 'brief',
+    label: 'prospect brief',
+    route: 'brief',
+    snapshotKey: 'fromBriefVersion',
   },
   'talking-points': {
     extraKey: 'talkingPoints',
@@ -40,7 +40,7 @@ export default function OutputPage({
   title,
   description,
   buildUserPrompt,
-  dependsOn = null, // null | 'envisionment' | 'talking-points'
+  dependsOn = null, // null | 'prospect-brief' | 'talking-points'
   relatedLink = null, // { to, label } — an optional pointer to a related output
   researchAware = false, // show whether research enrichment is feeding this output
   maxTokens = 4000,

@@ -22,7 +22,7 @@
   }
 
   /* The reading surface for generated outputs: serif, generous line-height,
-     constrained measure. Applied to envisionments and other narrative content
+     constrained measure. Applied to prospect briefs and other narrative content
      so they read like a considered document, not app chrome. */
   .prose-reading {
     font-family: var(--font-reading);
@@ -91,7 +91,7 @@
     margin: 1.6em 0;
   }
 
-  /* The signature "envision it" snippet — the vivid before/after moment. Given
+  /* The signature "picture this" snippet — the vivid before/after moment. Given
      a prominent callout treatment so it's the thing both rep types see, whether
      scanning or reading deeply. */
   .prose-reading blockquote {

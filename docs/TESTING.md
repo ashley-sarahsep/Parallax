@@ -1,6 +1,6 @@
-# Envision — Testing Guide
+# Parallax — Testing Guide
 
-One home for how we test Envision: the key constraint, what's changed from the
+One home for how we test Parallax: the key constraint, what's changed from the
 spec, what materials we need (with edge cases), and how the code session runs
 checks. Share the relevant sections with whichever Claude session needs them.
 
@@ -17,8 +17,8 @@ not change it. So:
   preview → bulk create), data-model correctness, UI rendering, navigation,
   empty/error states (Playwright screenshots), the build, and the exact prompt
   text sent for each output. Plus diagnosing and fixing bugs, and pushing.
-- **Ashley tests live (🔑):** envisionment / talking-points / one-pager /
-  deepeners generation, research enrichment, product-doc extraction, "My tone"
+- **Ashley tests live (🔑):** prospect brief / talking-points / one-pager /
+  discovery questions generation, research enrichment, product-doc extraction, "My tone"
   fidelity, and whether framework selection visibly changes output. Requires the
   key, and research also needs **web search enabled** on the Anthropic account.
 - Use the stable acceptance preview alias (`envision-git-acceptance-*.vercel.app`)
@@ -26,7 +26,7 @@ not change it. So:
 
 ## 2. What's built, and how it differs from the original spec
 
-The repo `docs/envision-spec.md` is already reconciled to current reality; this is
+The repo `docs/parallax-spec.md` is already reconciled to current reality; this is
 the delta for anyone working from an earlier spec copy, focused on test data.
 
 **Prospect data model**
@@ -52,13 +52,13 @@ the delta for anyone working from an earlier spec copy, focused on test data.
 - `painPoints[].priority`: `high | medium | low`
 
 **Behavior changes**
-- **Output voice is factual third-person** (envisionment, talking points,
+- **Output voice is factual third-person** (prospect brief, talking points,
   one-pager): a briefing about the prospect ("the operations team," not "your
   team"), narrative possibilities over firm promises, inferred context hedged.
   Carve-out: talking points may quote lines the rep would *say aloud* as dialogue.
-- The envisionment **separates confirmed from inferred** context and hedges the
+- The prospect brief **separates confirmed from inferred** context and hedges the
   inferred; it added "Questions worth asking" and "Where the product connects."
-- **Discovery deepeners are framework-shaped** when a framework is selected.
+- **Discovery questions are framework-shaped** when a framework is selected.
 - **CSV/spreadsheet import** (Flow 2b) with AI column mapping exists.
 
 ## 3. Testing materials we need
@@ -111,7 +111,7 @@ Prospect profiles at several depths (import rows or hand-entered):
 - 🧭 🔑 Clear non-fit prospect — honest "this may not fit," no manufactured value.
 - 🧭 🔑 No product context set up — outputs note missing product specifics.
 - ⚠️ 🔑 Contradictory notes ("urgent" but "no budget, just curious").
-- ✅ 🔑 One prospect for the **framework effect**: generate deepeners with the
+- ✅ 🔑 One prospect for the **framework effect**: generate discovery questions with the
   product's framework set to MEDDPICC, then SPIN, then none — questions should
   visibly change.
 
@@ -147,11 +147,11 @@ can't come back. AI-output quality stays 🔑 (judged live) and is out of scope.
 
 ## 5. Watch-list / known tension
 
-- The envisionment's "Questions worth asking" overlaps conceptually with the
-  (framework-shaped) Discovery Deepeners. When generating both, check they don't
-  feel redundant; if they do, bias the envisionment's questions toward
-  *confirming the picture* and keep deepeners as the *methodology-driven gap hunt*.
-- `docs/envision-test-data.md` already has 15 base prospects (good/partial/
+- The prospect brief's "Questions worth asking" overlaps conceptually with the
+  (framework-shaped) Discovery Discovery questions. When generating both, check they don't
+  feel redundant; if they do, bias the prospect brief's questions toward
+  *confirming the picture* and keep discovery questions as the *methodology-driven gap hunt*.
+- `docs/parallax-test-data.md` already has 15 base prospects (good/partial/
   non-fit/incomplete/edge). New material should complement them and add the
   website/domain, same-name ambiguity, pipeline-stage variety, and the
   error/edge files above.

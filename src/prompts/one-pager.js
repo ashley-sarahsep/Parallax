@@ -12,21 +12,21 @@
  * outputs use — see CLAUDE.md. It's a document for the buyer, not a briefing
  * for the rep.)
  *
- * Generated WITH the envisionment as context so the "what changes" section
+ * Generated WITH the prospect brief as context so the "what changes" section
  * stays consistent with the fuller narrative.
  */
 import { prospectContextBlock } from './context';
 
-export function buildOnePagerPrompt(prospect, { envisionment } = {}) {
-  const envBlock = envisionment
-    ? `\nTHE ENVISIONMENT (condense the transformed-state picture from this; stay consistent with it):\n${envisionment}\n`
+export function buildOnePagerPrompt(prospect, { brief } = {}) {
+  const briefBlock = brief
+    ? `\nTHE PROSPECT BRIEF (condense the transformed-state picture from this; stay consistent with it):\n${brief}\n`
     : '';
 
   return `Generate a follow-up one-pager for this prospect — a clean, skimmable document the internal champion can forward to stakeholders who weren't on the call, to help them explain the value in their own words. Keep it tight; this is a one-pager, not a report.
 
 PROSPECT CONTEXT:
 ${prospectContextBlock(prospect)}
-${envBlock}
+${briefBlock}
 FORMAT & VOICE RULES:
 - This document is seen by the PROSPECT. Write in clean, professional, prospect-facing language — you may address the reader directly. No internal notes, no competitive positioning, no "if they raise…" branches, no landmines.
 - Reflect the prospect's own words back. If they used a specific phrase for a problem, use it (naturally, in quotes where it fits) so they recognize themselves in it.

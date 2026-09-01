@@ -4,7 +4,7 @@
  * The builder's "unseen quality" principle: a blank screen when there's nothing
  * yet is a missed chance to orient the user. Every empty state names what this
  * space is for and offers the one action that fills it. Copy should be direct
- * and unfussy (see docs/envision-builder-context.md — Voice).
+ * and unfussy (see docs/parallax-builder-context.md — Voice).
  */
 export default function EmptyState({ title, description, action, icon = null }) {
   return (

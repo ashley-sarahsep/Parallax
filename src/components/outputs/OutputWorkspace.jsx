@@ -1,8 +1,8 @@
 /**
  * OutputWorkspace — the shared engine behind every generated output.
  *
- * Handles the whole lifecycle the spec lays out for the envisionment (Flow 4),
- * and reused for talking points / one-pager / deepeners in step 6:
+ * Handles the whole lifecycle the spec lays out for the prospect brief (Flow 4),
+ * and reused for talking points / one-pager / discovery questions in step 6:
  *   - deliberate, manual generation (never automatic)
  *   - streaming into a progressive reading view; editor read-only until done
  *   - reading view first, "Edit" switches to a TipTap editor
@@ -11,7 +11,7 @@
  *
  * The system prompt (product context) is constant; each output supplies its own
  * user prompt via buildUserPrompt. `extra` carries cross-output context (e.g. the
- * envisionment, for outputs that should stay consistent with it).
+ * prospect brief, for outputs that should stay consistent with it).
  */
 import { useEffect, useMemo, useState } from 'react';
 import Button from '../common/Button';
@@ -39,7 +39,7 @@ export default function OutputWorkspace({
   buildUserPrompt,
   extra = {},
   maxTokens = 4000,
-  disabledReason = null, // e.g. "Generate an envisionment first" for dependent outputs
+  disabledReason = null, // e.g. "Generate an prospect brief first" for dependent outputs
 }) {
   const { outputs, loading, createVersion, saveEdit } = useOutputs(prospect.id, type);
   const { streaming, text, error, generate, reset } = useGenerate();

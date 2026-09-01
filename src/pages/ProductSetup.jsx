@@ -1,6 +1,6 @@
 /**
  * ProductSetup (build order step 2) — where the rep describes their product
- * once. This is the foundation every envisionment draws on: the richer and more
+ * once. This is the foundation every prospect brief draws on: the richer and more
  * concrete it is, the more specific every downstream output can be (spec §4.1).
  *
  * The screen is a single scrollable form of repeatable sections, plus a
@@ -49,7 +49,7 @@ const SECTIONS = [
     key: 'features',
     title: 'Features & benefits',
     guidance:
-      'What the product actually does, and what that means for the person using it. The raw material the envisionment draws on.',
+      'What the product actually does, and what that means for the person using it. The raw material the prospect brief draws on.',
     addLabel: 'Add feature',
     newEntry: () => ({ name: '', benefit: '', category: '' }),
     fields: [
@@ -107,7 +107,7 @@ const SECTIONS = [
     key: 'caseStudies',
     title: 'Case studies & proof points',
     guidance:
-      'Real customers, real outcomes, tied to a company type. These ground the envisionment in something that actually happened.',
+      'Real customers, real outcomes, tied to a company type. These ground the prospect brief in something that actually happened.',
     addLabel: 'Add proof point',
     newEntry: () => ({ industry: '', companySize: '', outcome: '', detail: '' }),
     fields: [
@@ -225,7 +225,7 @@ export default function ProductSetup() {
           <h1 className="font-body text-2xl font-semibold tracking-tight">Product setup</h1>
           <p className="mt-1 text-sm leading-relaxed text-text-secondary">
             Describe your product once. The more concrete this is, the more
-            specific every prospect's envisionment can be. Set it and forget it —
+            specific every prospect's prospect brief can be. Set it and forget it —
             it carries across all your prospects.
           </p>
         </div>
@@ -307,7 +307,7 @@ export default function ProductSetup() {
             </h2>
             <p className="mt-1 text-sm leading-relaxed text-text-secondary">
               What the product doesn't do, or does less well. This is what keeps
-              the envisionment from overpromising — and prospects can tell.
+              the prospect brief from overpromising — and prospects can tell.
             </p>
           </div>
           <div className="space-y-2">

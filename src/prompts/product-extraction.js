@@ -2,7 +2,7 @@
  * Prompt for extracting structured product context from an uploaded document.
  *
  * This is a parsing task, not a generation task — the model's job is to pull
- * what's actually in the document into Envision's product shape, and to leave
+ * what's actually in the document into Parallax's product shape, and to leave
  * fields empty rather than invent them. Honesty over completeness (builder
  * context — Quality Standards): a thin-but-true extraction the rep can build on
  * beats a padded one they have to fact-check.
@@ -11,7 +11,7 @@
  * page, not buried in code.
  */
 export function buildProductExtractionPrompt() {
-  return `You are helping a B2B sales rep set up Envision, a tool that describes a product's value in a prospect's own terms. The rep has uploaded a product document (a one-pager, deck, website copy, or sales sheet). Pull the concrete product information out of it and structure it.
+  return `You are helping a B2B sales rep set up Parallax, a tool that describes a product's value in a prospect's own terms. The rep has uploaded a product document (a one-pager, deck, website copy, or sales sheet). Pull the concrete product information out of it and structure it.
 
 Return ONLY a JSON object — no prose before or after, no markdown fences — with exactly this shape:
 

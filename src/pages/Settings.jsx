@@ -5,7 +5,7 @@
  * once saved, is never shown back in full — we display a masked confirmation
  * instead. The rep can test the key before trusting it, so a bad key surfaces
  * here rather than mid-generation. Honest, specific feedback over a generic
- * "saved" toast (see docs/envision-builder-context.md — Quality Standards).
+ * "saved" toast (see docs/parallax-builder-context.md — Quality Standards).
  */
 import { useState } from 'react';
 import Button from '../components/common/Button';
@@ -51,14 +51,14 @@ export default function Settings() {
       <header className="mb-8">
         <h1 className="font-body text-2xl font-semibold tracking-tight">Settings</h1>
         <p className="mt-1 text-sm text-text-secondary">
-          Everything Envision needs to run. For now, that's your Claude API key.
+          Everything Parallax needs to run. For now, that's your Claude API key.
         </p>
       </header>
 
       <section className="rounded-lg border border-border bg-surface-card p-6">
         <h2 className="font-body text-base font-semibold">Claude API key</h2>
         <p className="mt-1 text-sm leading-relaxed text-text-secondary">
-          Envision talks to Claude directly from your browser using your own key.
+          Parallax talks to Claude directly from your browser using your own key.
           It's stored only on this device and sent only to Anthropic. You can get
           a key from the Anthropic Console.
         </p>

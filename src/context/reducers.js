@@ -1,6 +1,6 @@
 /**
  * App-level reducer. Deliberately small: React Context + useReducer is enough
- * for Envision's state shape (spec §9.1), so there's no Redux. This holds the
+ * for Parallax's state shape (spec §9.1), so there's no Redux. This holds the
  * lightweight collections the shell needs (products + prospects for the
  * sidebar) and a hydration flag. Per-record editing state lives in the feature
  * hooks, not here.

@@ -2,7 +2,7 @@
  * DocumentImport — the "I already have a doc" shortcut for product setup.
  *
  * The rep drops a PDF/markdown/text file (or pastes copy), Claude extracts what's
- * actually in it into Envision's product shape, and — critically — the rep
+ * actually in it into Parallax's product shape, and — critically — the rep
  * reviews what was found before anything lands in the form. Nothing is auto-
  * accepted (spec §4.2 / the "rep stays in the loop" principle): we show a count
  * per section and an honest note when a section came back empty, then the rep
@@ -76,7 +76,7 @@ export default function DocumentImport({ onMerge }) {
         Start from a document
       </h2>
       <p className="mt-1 text-sm leading-relaxed text-text-secondary">
-        Have a one-pager, deck, or sales sheet? Drop it in and Envision will pull
+        Have a one-pager, deck, or sales sheet? Drop it in and Parallax will pull
         out the pieces for you to review. You can always fill the form in by hand.
       </p>
 
@@ -139,8 +139,8 @@ export default function DocumentImport({ onMerge }) {
         <div className="mt-5 rounded-md border border-border bg-surface-bg/60 p-4">
           <p className="text-sm font-medium text-text-primary">
             {countFound(extracted) > 0
-              ? 'Here’s what Envision found. Review, then add it to the form to edit.'
-              : 'Envision couldn’t find structured product info in that document.'}
+              ? 'Here’s what Parallax found. Review, then add it to the form to edit.'
+              : 'Parallax couldn’t find structured product info in that document.'}
           </p>
           <ul className="mt-3 space-y-1">
             {REVIEW_SECTIONS.map(([key, label]) => {

@@ -48,7 +48,7 @@ describe('storage — prospects', () => {
   it('cascade-deletes a prospect and its research / outputs / notes', async () => {
     const p = await storage.prospects.create({ companyName: 'Acme' });
     await storage.research.create({ prospectId: p.id, type: 'industry' });
-    await storage.outputs.create({ prospectId: p.id, type: 'envisionment' });
+    await storage.outputs.create({ prospectId: p.id, type: 'prospect-brief' });
     await storage.notes.create({ prospectId: p.id, content: 'note' });
 
     await storage.prospects.remove(p.id);
@@ -63,8 +63,8 @@ describe('storage — prospects', () => {
   it('does not delete another prospect’s children on cascade', async () => {
     const keep = await storage.prospects.create({ companyName: 'Keep' });
     const drop = await storage.prospects.create({ companyName: 'Drop' });
-    await storage.outputs.create({ prospectId: keep.id, type: 'envisionment' });
-    await storage.outputs.create({ prospectId: drop.id, type: 'envisionment' });
+    await storage.outputs.create({ prospectId: keep.id, type: 'prospect-brief' });
+    await storage.outputs.create({ prospectId: drop.id, type: 'prospect-brief' });
 
     await storage.prospects.remove(drop.id);
 
@@ -76,8 +76,8 @@ describe('storage — prospects', () => {
 describe('storage — outputs versioning & research status', () => {
   it('stores multiple output versions for the same prospect+type', async () => {
     const p = await storage.prospects.create({ companyName: 'Acme' });
-    await storage.outputs.create({ prospectId: p.id, type: 'envisionment', version: 1 });
-    await storage.outputs.create({ prospectId: p.id, type: 'envisionment', version: 2 });
+    await storage.outputs.create({ prospectId: p.id, type: 'prospect-brief', version: 1 });
+    await storage.outputs.create({ prospectId: p.id, type: 'prospect-brief', version: 2 });
     const all = await storage.outputs.list({ prospectId: p.id });
     expect(all.map((o) => o.version).sort()).toEqual([1, 2]);
   });

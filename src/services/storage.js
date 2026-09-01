@@ -1,5 +1,5 @@
 /**
- * storage.js — the single data-access boundary for Envision.
+ * storage.js — the single data-access boundary for Parallax.
  *
  * Every read/write goes through the small, uniform interface exported at the
  * bottom of this file (list / get / create / update / remove, plus a couple of
@@ -8,7 +8,7 @@
  * Phase 2 swaps this file's internals for Supabase/Firebase without any caller
  * needing to change. Keep the interface stable; change the implementation.
  *
- * See docs/envision-spec.md §9.3 for the data model this mirrors.
+ * See docs/parallax-spec.md §9.3 for the data model this mirrors.
  */
 import Dexie from 'dexie';
 
@@ -91,7 +91,7 @@ const defaults = {
   }),
   outputs: () => ({
     prospectId: null,
-    type: 'envisionment',
+    type: 'prospect-brief',
     version: 1,
     content: '',
     editedContent: '',

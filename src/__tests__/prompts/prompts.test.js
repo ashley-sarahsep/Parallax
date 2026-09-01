@@ -1,18 +1,18 @@
 import { describe, it, expect } from 'vitest';
-import { buildEnvisionmentPrompt } from '../../prompts/envisionment';
+import { buildBriefPrompt } from '../../prompts/brief';
 import { buildTalkingPointsPrompt } from '../../prompts/talking-points';
 import { buildOnePagerPrompt } from '../../prompts/one-pager';
-import { buildDeepenersPrompt } from '../../prompts/deepeners';
+import { buildQuestionsPrompt } from '../../prompts/questions';
 import { buildScriptPrompt } from '../../prompts/script';
 
 const prospect = { companyName: 'Lakeside Hospitality', industry: 'Hospitality' };
 
-describe('envisionment prompt (scannable redesign)', () => {
-  const p = buildEnvisionmentPrompt(prospect);
-  it('asks for the new scannable sections and ENVISION IT snippets', () => {
+describe('prospect brief prompt (scannable redesign)', () => {
+  const p = buildBriefPrompt(prospect);
+  it('asks for the new scannable sections and PICTURE THIS snippets', () => {
     expect(p).toContain('## At a glance');
     expect(p).toContain('## How it connects');
-    expect(p).toContain('ENVISION IT');
+    expect(p).toContain('PICTURE THIS');
     expect(p).toMatch(/scannable/i);
   });
   it('keeps the third-person / confirmed-vs-inferred rules', () => {
@@ -22,23 +22,23 @@ describe('envisionment prompt (scannable redesign)', () => {
 });
 
 describe('one-pager prompt (prospect-facing exception)', () => {
-  const p = buildOnePagerPrompt(prospect, { envisionment: 'ENV' });
-  it('is prospect-facing and embeds the source envisionment', () => {
+  const p = buildOnePagerPrompt(prospect, { brief: 'BRIEFTEXT' });
+  it('is prospect-facing and embeds the source brief', () => {
     expect(p).toMatch(/prospect-facing/i);
     expect(p).toContain('## What we heard');
-    expect(p).toContain('ENV');
+    expect(p).toContain('BRIEFTEXT');
   });
 });
 
 describe('talking points prompt', () => {
-  it('embeds the envisionment context when provided', () => {
-    expect(buildTalkingPointsPrompt(prospect, { envisionment: 'ENVTEXT' })).toContain('ENVTEXT');
+  it('embeds the prospect brief context when provided', () => {
+    expect(buildTalkingPointsPrompt(prospect, { brief: 'BRIEFTEXT' })).toContain('BRIEFTEXT');
   });
 });
 
-describe('deepeners prompt', () => {
+describe('discovery questions prompt', () => {
   it('asks for a "what you already have" summary and priority grouping', () => {
-    const p = buildDeepenersPrompt(prospect);
+    const p = buildQuestionsPrompt(prospect);
     expect(p).toContain('## What you already have');
     expect(p).toMatch(/P1/);
   });

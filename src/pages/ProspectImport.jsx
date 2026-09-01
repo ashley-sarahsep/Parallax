@@ -4,7 +4,7 @@
  * Flow: upload → Claude suggests a column mapping (keyword fallback with no key)
  * → the rep reviews/adjusts the mapping and sees a live preview → bulk import.
  * Deliberately does NOT auto-run research or generate anything: imported rows
- * are usually thin, and a confident envisionment from thin data would violate
+ * are usually thin, and a confident prospect brief from thin data would violate
  * the whole specificity principle. Instead we import and clearly flag which
  * prospects still need a conversation before the AI is useful.
  */
@@ -113,7 +113,7 @@ export default function ProspectImport() {
         <h1 className="mt-2 font-body text-2xl font-semibold tracking-tight">Import prospects</h1>
         <p className="mt-1 text-sm leading-relaxed text-text-secondary">
           Upload a CSV, TSV, or Excel export — a CRM dump, a lead list, your own
-          tracking sheet. Envision maps the columns for you; you confirm before
+          tracking sheet. Parallax maps the columns for you; you confirm before
           anything's imported.
         </p>
       </header>
@@ -151,7 +151,7 @@ export default function ProspectImport() {
             <p className="text-sm text-text-secondary">
               <span className="font-medium text-text-primary">{fileName}</span> ·{' '}
               {parsed.rows.length} rows ·{' '}
-              {mapSource === 'ai' ? 'columns mapped by Envision' : 'columns matched by name'}
+              {mapSource === 'ai' ? 'columns mapped by Parallax' : 'columns matched by name'}
             </p>
             <Button intent="ghost" size="sm" onClick={() => { setStage('upload'); setError(null); }}>
               Choose a different file
@@ -252,7 +252,7 @@ export default function ProspectImport() {
           {result.needContext > 0 && (
             <p className="mt-2 text-sm leading-relaxed text-text-secondary">
               {result.needContext} of them are thin on pain points and discovery context —
-              they'll produce much better envisionments once you add notes from your
+              they'll produce much better prospect briefs once you add notes from your
               conversations. Imported data is a starting point, not the whole picture.
             </p>
           )}

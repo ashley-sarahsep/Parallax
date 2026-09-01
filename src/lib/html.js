@@ -1,6 +1,6 @@
 /**
  * htmlToText — flatten stored output HTML back to readable plain text, so a
- * generated envisionment can be fed into a later prompt (talking points,
+ * generated prospect brief can be fed into a later prompt (talking points,
  * one-pager) as context. Block elements become line breaks; tags are dropped.
  * Browser-only (uses the DOM), which is fine — all generation happens client-side.
  */

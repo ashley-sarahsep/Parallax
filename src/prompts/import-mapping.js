@@ -1,7 +1,7 @@
 /**
  * Column-mapping prompt for CSV/spreadsheet import (spec Flow 2b).
  *
- * Claude reads the headers and a few sample rows and guesses which Envision
+ * Claude reads the headers and a few sample rows and guesses which Parallax
  * field each column corresponds to — the ten-second version of a tedious manual
  * mapping. It's only a suggestion; the rep reviews and adjusts every mapping
  * before anything is imported.
@@ -13,9 +13,9 @@ export function buildColumnMappingPrompt(headers, sampleRows) {
     .map(([v, label]) => `  "${v}" — ${label}`)
     .join('\n');
 
-  return `You are helping import a prospect spreadsheet into Envision, a B2B sales tool. Map each spreadsheet column to the Envision prospect field it best corresponds to, or to "skip" if it doesn't correspond to anything useful.
+  return `You are helping import a prospect spreadsheet into Parallax, a B2B sales tool. Map each spreadsheet column to the Parallax prospect field it best corresponds to, or to "skip" if it doesn't correspond to anything useful.
 
-ENVISION FIELDS:
+PARALLAX FIELDS:
 ${fieldList}
   "skip" — this column doesn't map to anything
 

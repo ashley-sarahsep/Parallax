@@ -1,18 +1,18 @@
-# Envision — Product Specification & Statement of Work
+# Parallax — Product Specification & Statement of Work
 
 ## Document Purpose
 
-This document is the foundational specification for **Envision**, a sales enablement tool designed to help B2B sales reps bridge the gap between what their product does and how a specific prospect would experience it in their own world. It is written to serve as a complete handoff to a development environment (Claude Code or equivalent), capturing not just the *what* of the product but the *why* behind every design decision — because the quality of the implementation depends on understanding the reasoning, not just the requirements.
+This document is the foundational specification for **Parallax**, a sales enablement tool designed to help B2B sales reps bridge the gap between what their product does and how a specific prospect would experience it in their own world. It is written to serve as a complete handoff to a development environment (Claude Code or equivalent), capturing not just the *what* of the product but the *why* behind every design decision — because the quality of the implementation depends on understanding the reasoning, not just the requirements.
 
 > **Amendments folded in during Phase 1 build (v5.1).** This revision adds the Sales Framework Integration feature (§4.7) and reconciles the spec with decisions made while building and testing Phase 1. Where an earlier passage conflicted with what was built, the built behavior wins and this document has been updated to match. The material changes:
-> - **Output voice is now factual third-person, not second-person.** During testing the builder found the "your team / your Monday morning" address too presumptuous and too concrete. The envisionment — and, subsequently, the demo talking points and the one-pager — are now written in a factual third-person register (a briefing, not a letter): narrative possibilities over firm promises, with inferred context explicitly hedged. The one exception: talking points may still quote natural lines the rep would *say aloud* to the prospect as dialogue. See §4.3, §4.4, §4.5, and §9.5.
-> - **The envisionment gained two sections** — "Questions worth asking" (discovery threads the picture suggests) and "Where the product connects" — and now separates confirmed context from inference. These inline questions are distinct from the standalone Discovery Deepeners (§4.6), which remain the dedicated gap-analysis output.
+> - **Output voice is now factual third-person, not second-person.** During testing the builder found the "your team / your Monday morning" address too presumptuous and too concrete. The prospect brief — and, subsequently, the demo talking points and the one-pager — are now written in a factual third-person register (a briefing, not a letter): narrative possibilities over firm promises, with inferred context explicitly hedged. The one exception: talking points may still quote natural lines the rep would *say aloud* to the prospect as dialogue. See §4.3, §4.4, §4.5, and §9.5.
+> - **The prospect brief gained two sections** — "Questions worth asking" (discovery threads the picture suggests) and "Where the product connects" — and now separates confirmed context from inference. These inline questions are distinct from the standalone Discovery Discovery questions (§4.6), which remain the dedicated gap-analysis output.
 > - **"My tone" output voice** — reps can supply written guidance plus writing samples and have outputs emulate their personal voice (style only, never at the cost of honesty). See §4.1 / output preferences and the `tone` / `toneGuide` fields in §9.3.
 > - **Prospect `website` field** — an identity anchor so research can confirm it has the right company and refuse to blend same-named businesses. See §4.2, §9.3, and the research notes in §9.5.
 > - **Welcome / Quick-start page** — a live checklist that orients new reps and checks itself off as the workspace fills in. See §9.4.
 > - **Pipeline-status indicators + dashboard filter** — a color per pipeline stage on prospect cards and in the sidebar, with a stage filter on the dashboard. A lightweight Phase-1 slice of the tracking in §4.8.
 > - **Research prefers concrete, sourced stats** and disambiguates same-named companies. See §4.2 and §9.5.
-> - **Output Format Redesign (v5.2).** All outputs are now scannable *working documents*, not essays — headers that do real work, takeaway-first sections, bolded facts as a scanning layer, prominent action items, and the envisionment's signature "ENVISION IT" snippets as callouts. The envisionment restructured into six scannable sections (At a glance / Their world right now / What we don't know yet / How it connects / Landmines & dynamics / If this works). New output: **Demo Script** (`type: 'script'`, route `/prospect/:id/script`) — the spoken form of the demo, generated *from* the talking points via a link on the talking-points page. The **one-pager was set back to prospect-facing** (what we heard → what changes → what stays the same → open questions → next steps), the deliberate exception to the rep-facing third-person voice. The name **Envisionment is kept** (the redesign's own §Output 1: "keep the name — it IS the product"), overriding that doc's later rename-to-Deal-Brief note.
+> - **Output Format Redesign (v5.2).** All outputs are now scannable *working documents*, not essays — headers that do real work, takeaway-first sections, bolded facts as a scanning layer, prominent action items, and the prospect brief's signature "PICTURE THIS" snippets as callouts. The prospect brief restructured into six scannable sections (At a glance / Their world right now / What we don't know yet / How it connects / Landmines & dynamics / If this works). New output: **Demo Script** (`type: 'script'`, route `/prospect/:id/script`) — the spoken form of the demo, generated *from* the talking points via a link on the talking-points page. The **one-pager was set back to prospect-facing** (what we heard → what changes → what stays the same → open questions → next steps), the deliberate exception to the rep-facing third-person voice. The name **Prospect Brief is kept** (the redesign's own §Output 1: "keep the name — it IS the product"), overriding that doc's later rename-to-Deal-Brief note.
 
 ---
 
@@ -30,7 +30,7 @@ On the rep's side, they can't imagine backward. They're so steeped in the produc
 
 This is an imagination and empathy problem, not an information problem. The rep has the product knowledge. The prospect has the context about their own world. But the translation between those two — the act of mapping one onto the other in a way that feels real and specific rather than generic and aspirational — requires someone to stand in the middle and look both directions at once.
 
-Most sales enablement tooling addresses only the rep's side of this equation: better battlecards, better objection handling, better call coaching. These tools make the rep more fluent in the product's language, but they don't help the rep step *out of* the product's language and into the prospect's world. Envision addresses the space between — the interpretive gap itself.
+Most sales enablement tooling addresses only the rep's side of this equation: better battlecards, better objection handling, better call coaching. These tools make the rep more fluent in the product's language, but they don't help the rep step *out of* the product's language and into the prospect's world. Parallax addresses the space between — the interpretive gap itself.
 
 ### The Hermeneutical Insight
 
@@ -40,15 +40,15 @@ The prospect is actively trying to construct meaning from what they're being sho
 
 But the rep is also trapped in an interpretive frame — the product's frame. They understand the product so deeply that they've internalized its assumptions. They think in features because the product is structured as features. They talk about "workflows" and "integrations" because that's the product's ontology. They've forgotten that the prospect doesn't think in these categories — the prospect thinks about their Monday morning, their team's frustration, the report their boss needs by Thursday, the last software migration that went badly. The rep needs to be pulled *out* of their expertise and into the prospect's lived experience before they can communicate effectively.
 
-Envision serves both translations simultaneously. For the rep, it forces a perspective shift — by requiring them to input and engage with the prospect's actual context (their industry pressures, their team dynamics, their specific pain points, their real workflows), and then showing them what the product looks like *from that vantage point*, it breaks the curse of expertise and helps the rep genuinely understand what it feels like to be on the other side of the conversation. For the prospect, it does the imaginative work they can't do alone — taking the abstract promise of the product and rendering it as a specific, credible narrative of their own transformed experience, in their language, about their world.
+Parallax serves both translations simultaneously. For the rep, it forces a perspective shift — by requiring them to input and engage with the prospect's actual context (their industry pressures, their team dynamics, their specific pain points, their real workflows), and then showing them what the product looks like *from that vantage point*, it breaks the curse of expertise and helps the rep genuinely understand what it feels like to be on the other side of the conversation. For the prospect, it does the imaginative work they can't do alone — taking the abstract promise of the product and rendering it as a specific, credible narrative of their own transformed experience, in their language, about their world.
 
-The envisionment isn't just a document to send to the prospect. It's a mirror for the rep — showing them their own product through someone else's eyes — and a window for the prospect — showing them a future state they couldn't construct on their own. The tool's value is proportional to how well it serves both directions at once.
+The prospect brief isn't just a document to send to the prospect. It's a mirror for the rep — showing them their own product through someone else's eyes — and a window for the prospect — showing them a future state they couldn't construct on their own. The tool's value is proportional to how well it serves both directions at once.
 
 ### What This Is Not
 
-Envision is **not** a content generator that spits out generic marketing copy with the prospect's company name mail-merged in. That's the failure mode we're explicitly designing against. The value of the tool is proportional to how *specific and situated* its outputs are — how much they reflect genuine understanding of the prospect's world rather than pattern-matching on their industry vertical.
+Parallax is **not** a content generator that spits out generic marketing copy with the prospect's company name mail-merged in. That's the failure mode we're explicitly designing against. The value of the tool is proportional to how *specific and situated* its outputs are — how much they reflect genuine understanding of the prospect's world rather than pattern-matching on their industry vertical.
 
-Envision is also **not** a replacement for the rep's judgment. Its outputs are starting points, not gospel. The rep knows things the tool doesn't — the prospect's body language on the last call, the political dynamics they hinted at, the unstated concern behind the stated objection. The tool provides a structured, grounded foundation; the rep builds on it with their own emotional intelligence and contextual awareness.
+Parallax is also **not** a replacement for the rep's judgment. Its outputs are starting points, not gospel. The rep knows things the tool doesn't — the prospect's body language on the last call, the political dynamics they hinted at, the unstated concern behind the stated objection. The tool provides a structured, grounded foundation; the rep builds on it with their own emotional intelligence and contextual awareness.
 
 ---
 
@@ -56,13 +56,13 @@ Envision is also **not** a replacement for the rep's judgment. Its outputs are s
 
 ### One-Line Description
 
-Envision helps sales reps step into their prospect's shoes and show them what their world looks like with the product in it — bridging the empathy gap between product expertise and prospect reality.
+Parallax helps sales reps step into their prospect's shoes and show them what their world looks like with the product in it — bridging the empathy gap between product expertise and prospect reality.
 
 ### Core Value Loop
 
 1. **Rep inputs context** about a prospect (structured fields + freeform notes from discovery) — this step itself is part of the value, because it requires the rep to think deliberately about the prospect's world rather than defaulting to their product-centric mental model
 2. **Tool enriches context** by researching the prospect's industry, common pain points for companies of their size, competitive landscape, and relevant trends — deepening the rep's understanding of the world they're selling *into*, not just the product they're selling
-3. **Tool generates a suite of outputs** — the Envisionment narrative, demo talking points, a follow-up one-pager, and discovery deepeners — all grounded in the intersection of product capabilities and prospect reality. These serve the rep (as a perspective-shifting mirror) and the prospect (as a concrete vision of their transformed state) simultaneously
+3. **Tool generates a suite of outputs** — the Prospect Brief narrative, demo talking points, a follow-up one-pager, and discovery questions — all grounded in the intersection of product capabilities and prospect reality. These serve the rep (as a perspective-shifting mirror) and the prospect (as a concrete vision of their transformed state) simultaneously
 4. **Rep refines and uses** these outputs throughout the sales cycle, adding new context as conversations progress — the act of editing and refining deepens the rep's empathy with the prospect's situation
 5. **Tool tracks engagement metrics** so the rep (and their team) can measure what's working
 
@@ -71,22 +71,22 @@ Envision helps sales reps step into their prospect's shoes and show them what th
 These principles should guide every implementation decision:
 
 **1. Specificity Over Generality**
-Every output should read as if it were written for exactly one prospect. If you could swap the company name and the output would still make sense, it's too generic. The envisionment for a 50-person fintech startup should feel fundamentally different from one for a 2,000-person healthcare enterprise — not just in surface details, but in the *shape* of the narrative, the problems it centers, and the resolution it describes.
+Every output should read as if it were written for exactly one prospect. If you could swap the company name and the output would still make sense, it's too generic. The prospect brief for a 50-person fintech startup should feel fundamentally different from one for a 2,000-person healthcare enterprise — not just in surface details, but in the *shape* of the narrative, the problems it centers, and the resolution it describes.
 
 **2. Narrative Over Bullets**
-The core Envisionment output is a *story*, not a feature-mapping matrix. Humans make decisions through narrative — we understand our own experience as a story unfolding over time, and we evaluate future states by mentally simulating them as stories. "Your team will save 4 hours per week" is a statistic. "On Monday morning, instead of spending the first two hours reconciling three spreadsheets before the team standup, your ops lead opens a single dashboard that's already pulled everything together — and the standup starts with decisions instead of data gathering" is a story someone can see themselves in.
+The core Prospect Brief output is a *story*, not a feature-mapping matrix. Humans make decisions through narrative — we understand our own experience as a story unfolding over time, and we evaluate future states by mentally simulating them as stories. "Your team will save 4 hours per week" is a statistic. "On Monday morning, instead of spending the first two hours reconciling three spreadsheets before the team standup, your ops lead opens a single dashboard that's already pulled everything together — and the standup starts with decisions instead of data gathering" is a story someone can see themselves in.
 
 **3. Honest, Not Aspirational**
-The envisionment should be credible, not utopian. If the product doesn't solve a particular pain point, the narrative shouldn't pretend it does. If the adoption path involves real friction (migration, training, workflow changes), the narrative should acknowledge that honestly and describe what the transition looks like, not just the end state. Prospects can smell overselling, and credibility is the foundation of the whole exercise. An envisionment that says "here's what gets better, here's what stays the same, and here's what the transition actually involves" is more persuasive than one that promises everything changes overnight.
+The prospect brief should be credible, not utopian. If the product doesn't solve a particular pain point, the narrative shouldn't pretend it does. If the adoption path involves real friction (migration, training, workflow changes), the narrative should acknowledge that honestly and describe what the transition looks like, not just the end state. Prospects can smell overselling, and credibility is the foundation of the whole exercise. An prospect brief that says "here's what gets better, here's what stays the same, and here's what the transition actually involves" is more persuasive than one that promises everything changes overnight.
 
 **4. The Rep Stays in the Loop**
 Every output is editable, refinable, and overridable. The tool should make it easy for the rep to adjust tone, add context, remove sections, and reshape the narrative based on what they know that the tool doesn't. The UI should treat its outputs as *drafts*, not deliverables — with clear affordances for editing, annotating, and iterating.
 
 **5. Context Compounds Over Time**
-A prospect profile should get richer across interactions, not reset every time. The tool should accumulate context — notes from calls, new pain points discovered, stakeholder concerns that emerged, competitive threats that surfaced — and use that compounding context to make each successive output more specific and more useful. The envisionment generated before the first call should be noticeably less specific than the one generated after the third.
+A prospect profile should get richer across interactions, not reset every time. The tool should accumulate context — notes from calls, new pain points discovered, stakeholder concerns that emerged, competitive threats that surfaced — and use that compounding context to make each successive output more specific and more useful. The prospect brief generated before the first call should be noticeably less specific than the one generated after the third.
 
 **6. Nuance Is the Feature**
-Sales are not binary. Prospects have mixed feelings, competing priorities, internal politics, and concerns they won't say out loud. The tool's outputs should reflect this complexity rather than flattening it. Demo talking points should include "if they raise X, here's how to address it" branches. The envisionment should acknowledge tradeoffs. Discovery deepeners should surface the questions that get at the unstated concerns, not just confirm what's already known.
+Sales are not binary. Prospects have mixed feelings, competing priorities, internal politics, and concerns they won't say out loud. The tool's outputs should reflect this complexity rather than flattening it. Demo talking points should include "if they raise X, here's how to address it" branches. The prospect brief should acknowledge tradeoffs. Discovery questions should surface the questions that get at the unstated concerns, not just confirm what's already known.
 
 ---
 
@@ -96,23 +96,23 @@ Sales are not binary. Prospects have mixed feelings, competing priorities, inter
 
 **Who they are:** An account executive, sales development rep, or solutions consultant at a B2B SaaS company. They carry a quota, run discovery calls, deliver demos, and manage a pipeline of 15–40 active opportunities at any given time. They're smart but time-constrained — they know they should personalize every touchpoint, but they rarely have the time to do it well.
 
-**What their day looks like without Envision:**
+**What their day looks like without Parallax:**
 - Before a discovery call: quickly scan the prospect's LinkedIn, website, maybe a recent press release. Wing the rest.
 - After a discovery call: type up notes in the CRM, maybe draft a follow-up email recapping what they heard. The follow-up is generic because personalizing it would take 45 minutes they don't have.
 - Before a demo: pull up the standard demo script. Maybe adjust two slides. Hope the prospect connects the dots between the generic demo and their specific situation.
 - After a demo: send a templated follow-up with case studies from the prospect's industry. Hope something resonates.
 - When the deal stalls: not sure why. The prospect seemed interested but went quiet. The rep doesn't have a framework for diagnosing where the imagination gap is.
 
-**What their day looks like with Envision:**
-- Before a discovery call: input what they know (company, size, industry, role of the contact, what triggered the conversation). Envision enriches this with industry research, common pain points, and relevant context. The rep walks into the call with better questions.
-- After a discovery call: add notes from the call — pain points that came up, current tools, what matters most. Envision generates a personalized follow-up that recaps the conversation in the prospect's own language and offers a first glimpse of the transformed state.
-- Before a demo: Envision generates demo talking points that walk through the product in the prospect's context, not the standard script. The rep knows which features to emphasize and which to skip.
-- After a demo: Envision generates a one-pager that the prospect can share internally — written in a way that helps the internal champion explain the value to stakeholders who weren't on the call.
-- When the deal stalls: the rep can review the prospect profile, see what context might be missing, and generate new discovery deepeners to re-engage with genuine curiosity rather than just "checking in."
+**What their day looks like with Parallax:**
+- Before a discovery call: input what they know (company, size, industry, role of the contact, what triggered the conversation). Parallax enriches this with industry research, common pain points, and relevant context. The rep walks into the call with better questions.
+- After a discovery call: add notes from the call — pain points that came up, current tools, what matters most. Parallax generates a personalized follow-up that recaps the conversation in the prospect's own language and offers a first glimpse of the transformed state.
+- Before a demo: Parallax generates demo talking points that walk through the product in the prospect's context, not the standard script. The rep knows which features to emphasize and which to skip.
+- After a demo: Parallax generates a one-pager that the prospect can share internally — written in a way that helps the internal champion explain the value to stakeholders who weren't on the call.
+- When the deal stalls: the rep can review the prospect profile, see what context might be missing, and generate new discovery questions to re-engage with genuine curiosity rather than just "checking in."
 
 ### Secondary User (Future Phase): The Prospect
 
-In a future version, the prospect themselves could interact with a version of the envisionment — answering a few questions about their situation and receiving a personalized narrative directly. This is the "self-serve" mode. For V1, the rep is the sole user; the prospect only sees the outputs the rep chooses to share.
+In a future version, the prospect themselves could interact with a version of the prospect brief — answering a few questions about their situation and receiving a personalized narrative directly. This is the "self-serve" mode. For V1, the rep is the sole user; the prospect only sees the outputs the rep chooses to share.
 
 ---
 
@@ -127,17 +127,17 @@ In a future version, the prospect themselves could interact with a version of th
 The rep (or more likely, the enablement team or sales leader) uploads or inputs the product's core information:
 
 - **Value propositions** — not the marketing tagline, but the actual things the product does for customers, described in concrete terms. "We help ops teams reduce manual reconciliation" is useful. "We accelerate digital transformation" is not.
-- **Feature-to-benefit mapping** — what the product actually does (features) and what that means for the user (benefits), organized by use case or persona. This is the raw material the envisionment engine draws from.
+- **Feature-to-benefit mapping** — what the product actually does (features) and what that means for the user (benefits), organized by use case or persona. This is the raw material the prospect brief engine draws from.
 - **Differentiators** — what this product does that competitors don't, or does meaningfully better. These should be honest — if the competitor is stronger in area X but weaker in area Y, say so, because credibility matters.
 - **Common objections and honest responses** — not spin, but genuine answers. "Yes, migration takes 2–3 weeks, here's what it involves and why customers say it's worth it."
-- **Case studies / proof points** — real examples of customers in specific industries/sizes who experienced specific outcomes. These ground the envisionment in reality.
-- **Limitations and boundaries** — what the product *doesn't* do, or does less well. This prevents the envisionment from overpromising.
+- **Case studies / proof points** — real examples of customers in specific industries/sizes who experienced specific outcomes. These ground the prospect brief in reality.
+- **Limitations and boundaries** — what the product *doesn't* do, or does less well. This prevents the prospect brief from overpromising.
 
 **Input method:** Document upload (the tool should parse PDFs, docs, and markdown) and/or structured form entry. The product context should be saveable as a template — the rep sets it up once, and it persists across all prospects.
 
 **Output tone, including "My tone" (added Phase 1):** The product profile carries a preferred output tone (professional / casual / technical / consultative). It also supports **"My tone"** — the rep supplies written guidance about their voice plus a few writing samples, and outputs emulate *how* they write (cadence, vocabulary, formality). The model emulates style only: it never reuses phrases or content from the samples verbatim, never invents facts to fit the voice, and never lets voice override the honesty and specificity principles. Sample text is capped per generation to keep token cost bounded. This is "fake authentic" in the best sense — the rep's own voice, at scale, without dishonesty.
 
-**Why this matters:** The quality of every output downstream depends on how well the tool understands the product. If the product context is thin ("we're a CRM"), the envisionment will be generic. If it's rich ("we're a CRM that specifically helps post-sales teams track expansion opportunities by surfacing usage patterns that predict churn or upsell readiness, and our main differentiator vs. Salesforce is that we require zero admin configuration"), the envisionment can be genuinely specific.
+**Why this matters:** The quality of every output downstream depends on how well the tool understands the product. If the product context is thin ("we're a CRM"), the prospect brief will be generic. If it's rich ("we're a CRM that specifically helps post-sales teams track expansion opportunities by surfacing usage patterns that predict churn or upsell readiness, and our main differentiator vs. Salesforce is that we require zero admin configuration"), the prospect brief can be genuinely specific.
 
 ### 4.2 Prospect Context Layer
 
@@ -168,30 +168,30 @@ This is a critical differentiator. When the rep inputs a company name and basic 
 - **Common pain points for similar companies** — based on industry + size + role, what are the typical challenges someone like this prospect is dealing with? This helps the rep prepare better questions even before the first call.
 - **Competitive landscape context** — who else serves this prospect's type of company, what the switching dynamics look like.
 
-**Implementation note:** The research enrichment layer should use web search (Claude API with web search tool) to gather current, relevant information. Results should be presented as *suggested context* that the rep can review, edit, accept, or dismiss — not automatically folded into the envisionment without the rep seeing it. The rep should always know what inputs are driving the outputs.
+**Implementation note:** The research enrichment layer should use web search (Claude API with web search tool) to gather current, relevant information. Results should be presented as *suggested context* that the rep can review, edit, accept, or dismiss — not automatically folded into the prospect brief without the rep seeing it. The rep should always know what inputs are driving the outputs.
 
 **Context Evolution:** The prospect profile is a living document. After each interaction, the rep adds new notes, updates pain points, marks which concerns have been addressed, and adjusts the picture. The tool should make this easy — a simple "add to this prospect" flow that doesn't require re-entering everything.
 
-### 4.3 The Envisionment Engine (Core Output)
+### 4.3 The Prospect Brief Engine (Core Output)
 
 **What it is:** The primary output of the tool — a personalized narrative of what the prospect's world looks like after adopting the product.
 
 **What it sounds like:**
 
-The envisionment is written as a **factual, third-person briefing for the rep** — it refers to the company and its people by name or role ("the operations team," "a CFO in this position," "[Company]'s reps"), not by addressing the prospect directly as "you." (This is a change from an earlier draft that used second person; see the amendments note at the top of this document.) It reads like someone who understands both the product and the prospect's world sat down and wrote a thoughtful, honest picture of what the prospect's situation likely looks like and how it could change — offering narrative *possibilities* rather than firm predictions.
+The prospect brief is written as a **factual, third-person briefing for the rep** — it refers to the company and its people by name or role ("the operations team," "a CFO in this position," "[Company]'s reps"), not by addressing the prospect directly as "you." (This is a change from an earlier draft that used second person; see the amendments note at the top of this document.) It reads like someone who understands both the product and the prospect's world sat down and wrote a thoughtful, honest picture of what the prospect's situation likely looks like and how it could change — offering narrative *possibilities* rather than firm predictions.
 
 Two things distinguish this voice:
 
 - **Narrative ideas over false precision.** It sketches how things could plausibly look, not what will definitely happen. Instead of "onboarding takes three weeks," it says "onboarding is typically measured in weeks, and the exact path depends on how their data is structured today." It doesn't have to be concrete to be useful.
 - **Confirmed vs. inferred, kept honest.** Anything the rep actually provided (fields, notes, accepted research marked "confirmed") is stated plainly. Anything extrapolated from industry patterns, role, or "inferred" research is hedged — "likely," "teams in this position often," "this may look like" — and never asserted as fact about this specific company. No invented metrics, timelines, headcounts, or quotes; a missing specific becomes a question to ask, not a fabrication.
 
-The point of the envisionment is to shift the rep's perspective into the prospect's world and get their wheels turning — not to pretend a certainty the data can't support.
+The point of the prospect brief is to shift the rep's perspective into the prospect's world and get their wheels turning — not to pretend a certainty the data can't support.
 
 **Example structure (not rigid — the AI should adapt to context):**
 
 1. **The Current State** (2–3 paragraphs) — the prospect's likely world today: the friction, workarounds, and time sinks a company like this tends to face, in their language. Leads with what's confirmed; frames the rest as informed hypotheses ("teams in this position often find…"), not settled fact.
 
-2. **Questions Worth Asking** (3–5 questions) — sharp, specific discovery questions the picture suggests, each tied to what it would confirm or uncover. These test the assumptions above and open the conversation up. They are *inline prompts within the envisionment* and are distinct from the standalone Discovery Deepeners (§4.6), which remain the dedicated, framework-aware gap-analysis output.
+2. **Questions Worth Asking** (3–5 questions) — sharp, specific discovery questions the picture suggests, each tied to what it would confirm or uncover. These test the assumptions above and open the conversation up. They are *inline prompts within the prospect brief* and are distinct from the standalone Discovery Discovery questions (§4.6), which remain the dedicated, framework-aware gap-analysis output.
 
 3. **Where the Product Connects** (1–2 paragraphs) — honest bridges from the prospect's situation to what the product actually does. Concrete about the connection, restrained about the claim: "this is where [capability] would matter" rather than "this will solve X."
 
@@ -223,7 +223,7 @@ Rather than the standard feature-by-feature demo script, this output is organize
 - **Opening frame** — how to set up the demo in terms of the prospect's world ("Based on our conversation, it sounds like [specific pain point] is a major time sink for your team. Let me show you specifically how that changes.")
 - **For each key pain point:** which feature(s) to show, how to describe them in the prospect's language, what to emphasize and what to skip, and what questions to ask after showing each section
 - **Branching guidance** — "If they ask about X, show Y. If they seem concerned about Z, address it by..."
-- **Closing frame** — how to tie the demo back to the envisionment narrative, reinforcing the "here's what your world looks like with this in it" message
+- **Closing frame** — how to tie the demo back to the prospect brief narrative, reinforcing the "here's what your world looks like with this in it" message
 
 ### 4.5 Follow-Up One-Pager
 
@@ -235,13 +235,13 @@ Rather than the standard feature-by-feature demo script, this output is organize
 
 - A brief recap of what was discussed (in the prospect's language, not the vendor's)
 - The key pain points identified and how the product addresses each one
-- A condensed version of the envisionment — "here's what the team's workflow looks like with this in place" (factual third-person; see the amendments note and §4.3)
+- A condensed version of the prospect brief — "here's what the team's workflow looks like with this in place" (factual third-person; see the amendments note and §4.3)
 - Specific proof points relevant to their situation (case studies from similar companies/industries)
 - Clear next steps
 
 **Format:** Designed to be shareable — clean, skimmable, not too long. Something the champion can forward to their VP with "this is what I've been looking at, here's why I think it's worth exploring."
 
-### 4.6 Discovery Deepeners
+### 4.6 Discovery Discovery questions
 
 **What it is:** AI-generated questions the rep should ask in the *next* conversation, based on gaps in what's currently known about the prospect.
 
@@ -251,21 +251,21 @@ The tool analyzes the prospect context and identifies:
 
 - **What's missing** — important context that hasn't been gathered yet (e.g., the prospect mentioned pain points but not what success looks like to them; the prospect's role is known but the decision-making process isn't)
 - **What's assumed** — context the tool is working from that hasn't been directly confirmed by the prospect
-- **What's surface-level** — areas where deeper understanding would significantly improve the envisionment (e.g., "they said they're frustrated with their current tool, but we don't know specifically what about it frustrates them")
+- **What's surface-level** — areas where deeper understanding would significantly improve the prospect brief (e.g., "they said they're frustrated with their current tool, but we don't know specifically what about it frustrates them")
 
 For each gap, the tool generates:
 
 - A *suggested question* — worded in a way that's natural and conversational, not interrogative
-- *Why this matters* — what the rep will be able to do with the answer (how it will improve the envisionment or the sales approach)
+- *Why this matters* — what the rep will be able to do with the answer (how it will improve the prospect brief or the sales approach)
 - *What to listen for* — signals in the prospect's response that indicate deeper concerns or opportunities
 
 ### 4.7 Sales Framework Integration
 
-**What it is:** Envision adapts to how the team actually sells — whether that's a named framework, a customised version of one, or a homegrown methodology living in a Google Doc. Instead of forcing teams into Envision's structure, Envision learns theirs.
+**What it is:** Parallax adapts to how the team actually sells — whether that's a named framework, a customised version of one, or a homegrown methodology living in a Google Doc. Instead of forcing teams into Parallax's structure, Parallax learns theirs.
 
-**Why this matters:** Sales teams don't adopt tools that ignore how they already work. But more importantly, methodologies encode real wisdom about what information matters and when — and Envision should use that wisdom to produce better outputs. The discovery deepeners should ask SPIN questions if the team thinks in SPIN. The qualification view should show MEDDPICC gaps if the team qualifies in MEDDPICC. The envisionment should emphasise the current-to-future-state gap if the team sells the gap.
+**Why this matters:** Sales teams don't adopt tools that ignore how they already work. But more importantly, methodologies encode real wisdom about what information matters and when — and Parallax should use that wisdom to produce better outputs. The discovery questions should ask SPIN questions if the team thinks in SPIN. The qualification view should show MEDDPICC gaps if the team qualifies in MEDDPICC. The prospect brief should emphasise the current-to-future-state gap if the team sells the gap.
 
-The deeper reason: many of the best sales orgs have built their own methodology. They've taken pieces of MEDDPICC, blended in industry-specific qualification criteria, added their own discovery questions, and written it up in an internal playbook. A tool that offers "pick from these five frameworks" misses those teams entirely. The real feature is letting them upload their playbook and having Envision learn from it.
+The deeper reason: many of the best sales orgs have built their own methodology. They've taken pieces of MEDDPICC, blended in industry-specific qualification criteria, added their own discovery questions, and written it up in an internal playbook. A tool that offers "pick from these five frameworks" misses those teams entirely. The real feature is letting them upload their playbook and having Parallax learn from it.
 
 **How it works — three paths to the same result:**
 
@@ -275,19 +275,19 @@ The deeper reason: many of the best sales orgs have built their own methodology.
 - **MEDDPICC** — Metrics, Economic Buyer, Decision Criteria, Decision Process, Paper Process, Identify Pain, Champion, Competition. The dominant enterprise framework.
 - **BANT** — Budget, Authority, Need, Timeline. Simpler, widely used for initial qualification and high-velocity sales.
 - **NEAT** — Need, Economic Impact, Access to Authority, Timeline. Popular with mid-market SaaS teams.
-- **Sandler** — Pain, Budget, Decision. Emphasises qualifying out early and mutual respect. Aligns with Envision's honesty philosophy.
+- **Sandler** — Pain, Budget, Decision. Emphasises qualifying out early and mutual respect. Aligns with Parallax's honesty philosophy.
 - **SPICED** — Situation, Pain, Impact, Critical Event, Decision. Built for SaaS and PLG expansion motions.
 
 *Discovery presets* (how do we uncover what matters?):
 - **SPIN** — Situation, Problem, Implication, Need-Payoff. Structures questions in a progression that lets the prospect build the case for change themselves.
-- **Gap Selling** — Current State, Future State, Gap. Envision's philosophical twin — the envisionment IS the gap visualisation.
+- **Gap Selling** — Current State, Future State, Gap. Parallax's philosophical twin — the prospect brief IS the gap visualisation.
 
 *Messaging presets* (how do we position and communicate?):
-- **Challenger** — Teach, Tailor, Take Control. The envisionment includes a "teaching moment" — an insight the prospect hasn't considered.
+- **Challenger** — Teach, Tailor, Take Control. The prospect brief includes a "teaching moment" — an insight the prospect hasn't considered.
 - **Command of the Message** (Force Management) — Required Capabilities, Positive Business Outcomes, Metrics. Structures the conversation around outcomes the buyer cares about.
-- **Value Selling** — Focuses on quantifying business impact and ROI. The envisionment connects specific capabilities to specific financial outcomes.
+- **Value Selling** — Focuses on quantifying business impact and ROI. The prospect brief connects specific capabilities to specific financial outcomes.
 
-Teams can pick one from each category, multiple, or none. The categories ensure the right framework shapes the right feature — MEDDPICC shapes qualification scoring, SPIN shapes deepeners, Challenger shapes the envisionment.
+Teams can pick one from each category, multiple, or none. The categories ensure the right framework shapes the right feature — MEDDPICC shapes qualification scoring, SPIN shapes discovery questions, Challenger shapes the prospect brief.
 
 **Path 2: Start from a preset, customise it.** Pick MEDDPICC as a base, then add a "Technical Validation" criterion that's specific to this team's sales process. Rename "Paper Process" to "Procurement Review" because that's what their org calls it. Remove "Competition" because they're in a market with no direct competitors. The preset gives them the scaffolding; they make it theirs.
 
@@ -296,32 +296,32 @@ Teams can pick one from each category, multiple, or none. The categories ensure 
 This is the same pattern as the product context document upload — the AI parses, the human reviews and confirms. Instead of "tell me about your product," it's "tell me how your team sells."
 
 This path serves three situations:
-1. Teams with a documented custom methodology — they upload it and Envision conforms to it
+1. Teams with a documented custom methodology — they upload it and Parallax conforms to it
 2. Teams with a loosely defined process — the upload forces them to articulate what they do, and the AI's interpretation helps them see their own methodology more clearly
-3. Teams transitioning between methodologies — they can upload the new playbook and have Envision help reinforce the new approach
+3. Teams transitioning between methodologies — they can upload the new playbook and have Parallax help reinforce the new approach
 
 **What the framework integration controls:**
 
 **Prospect fields and labels.** When a framework is active, the prospect context fields display the framework's language alongside or instead of the generic labels. A MEDDPICC user sees "Champion" where generic sees "Key stakeholder." A SPIN user sees discovery notes organised by Situation/Problem/Implication/Need-Payoff. The underlying data model stays the same — the framework is a lens on the same information, not a different data structure.
 
-**Discovery deepeners.** The biggest practical impact. Instead of generic "what's missing?" analysis, the deepeners map to the active methodology:
+**Discovery questions.** The biggest practical impact. Instead of generic "what's missing?" analysis, the discovery questions map to the active methodology:
 - MEDDPICC: "You haven't identified the Economic Buyer — who has final budget authority?"
 - SPIN: "You've surfaced the problem but haven't explored implications — what happens if this doesn't get solved in the next quarter?"
 - Gap Selling: "The current state is clear but the future state is vague — what does success specifically look like to them?"
 - Challenger: "What industry insight could you lead with that this prospect hasn't considered?"
-- Custom playbook: deepeners map to whatever the uploaded methodology defines as the critical discovery areas
+- Custom playbook: discovery questions map to whatever the uploaded methodology defines as the critical discovery areas
 
 **Qualification completeness.** A visual indicator on each prospect showing how complete their profile is against the active framework's criteria. A MEDDPICC prospect with no identified Champion and no Decision Process documented shows those as gaps. For custom methodologies, the qualification criteria come from whatever the playbook defines.
 
-**Envisionment narrative.** Subtle but meaningful adaptation. A Gap Selling envisionment emphasises the current-to-future-state transition explicitly. A Challenger envisionment includes a teaching moment — an insight about the prospect's industry or situation that the rep can lead with. A MEDDPICC-aligned envisionment connects the narrative to specific metrics and decision criteria. A custom methodology shapes the narrative according to whatever the playbook prioritises.
+**Prospect Brief narrative.** Subtle but meaningful adaptation. A Gap Selling prospect brief emphasises the current-to-future-state transition explicitly. A Challenger prospect brief includes a teaching moment — an insight about the prospect's industry or situation that the rep can lead with. A MEDDPICC-aligned prospect brief connects the narrative to specific metrics and decision criteria. A custom methodology shapes the narrative according to whatever the playbook prioritises.
 
 **Phase note:** For Phase 1, framework integration works at the prompt level — the selected framework (preset, customised, or uploaded) is included in the system prompt so the AI adapts its output structure and language accordingly. The UI-level field adaptation, qualification scoring view, and playbook upload parsing come in Phase 2. The Phase 1 UI includes the preset selection dropdowns (one per category — qualification / discovery / messaging) and a "coming soon" indicator for playbook upload, so the feature is visible even before it's fully built.
 
-**Phase-1 build placement (as built):** the preset pickers live in **Product Setup** ("How your team sells"), alongside output tone, because the selection is stable across prospects and feeds the same system prompt as the rest of the product/methodology context. They're stored on the product profile (`frameworks: { qualification, discovery, messaging }`) and injected via a dedicated block appended to the system prompt (`prompts/frameworks.js`), so all outputs adapt and the deepeners map to the active discovery/qualification methodology. Framework guidance never overrides Envision's honesty and specificity principles.
+**Phase-1 build placement (as built):** the preset pickers live in **Product Setup** ("How your team sells"), alongside output tone, because the selection is stable across prospects and feeds the same system prompt as the rest of the product/methodology context. They're stored on the product profile (`frameworks: { qualification, discovery, messaging }`) and injected via a dedicated block appended to the system prompt (`prompts/frameworks.js`), so all outputs adapt and the discovery questions map to the active discovery/qualification methodology. Framework guidance never overrides Parallax's honesty and specificity principles.
 
 ### 4.8 Metrics & Pipeline Tracking
 
-**What it is:** A lightweight tracking layer that lets reps measure the impact of using Envision and manage prospect-level progress.
+**What it is:** A lightweight tracking layer that lets reps measure the impact of using Parallax and manage prospect-level progress.
 
 **Prospect-Level Tracking:**
 
@@ -330,20 +330,20 @@ For each prospect, the rep can record:
 - **Pipeline stage** — customizable stages (e.g., Initial Research → Discovery → Demo → Proposal → Negotiation → Closed Won/Lost)
 - **Interaction log** — dates and types of interactions (call, email, demo, follow-up), with optional duration (e.g., call length)
 - **Context additions** — when new context was added to the prospect profile, creating a timeline of how understanding deepened
-- **Outputs generated** — which envisionments, talking points, one-pagers were generated and which were shared with the prospect
+- **Outputs generated** — which prospect briefs, talking points, one-pagers were generated and which were shared with the prospect
 - **Outcome** — won, lost, or stalled, with the rep's notes on why
 
 **Aggregate Metrics (Dashboard):**
 
 Across all prospects, the tool should surface:
 
-- **Activity metrics** — number of prospects profiled, envisionments generated, one-pagers sent
+- **Activity metrics** — number of prospects profiled, prospect briefs generated, one-pagers sent
 - **Engagement patterns** — average number of context additions per prospect, correlation between context depth and outcomes
 - **Pipeline health** — prospects by stage, average time in stage, stalled deals
-- **Outcome analysis** — win/loss rates, and (over time) patterns in what's correlated with wins (e.g., deals where the rep used discovery deepeners win at a higher rate)
+- **Outcome analysis** — win/loss rates, and (over time) patterns in what's correlated with wins (e.g., deals where the rep used discovery questions win at a higher rate)
 - **Custom metrics** — the rep should be able to define and track any metric that matters to them (call length, number of stakeholders engaged, time from first call to demo, etc.)
 
-**Why this matters for the product story:** If a rep can show their manager "since I started using Envision, my average deal cycle shortened by 2 weeks and my win rate on deals with 3+ stakeholders went up 15%," that's not just good for the rep — it's the kind of data that drives team-wide adoption.
+**Why this matters for the product story:** If a rep can show their manager "since I started using Parallax, my average deal cycle shortened by 2 weeks and my win rate on deals with 3+ stakeholders went up 15%," that's not just good for the rep — it's the kind of data that drives team-wide adoption.
 
 ---
 
@@ -383,10 +383,10 @@ Prospect Profile
 │   ├── Notes
 │   └── Context added (what new info was learned)
 ├── Generated outputs []
-│   ├── Envisionments (versioned)
+│   ├── Prospect Briefs (versioned)
 │   ├── Demo talking points
 │   ├── Follow-up one-pagers
-│   └── Discovery deepeners
+│   └── Discovery questions
 ├── Pipeline stage
 ├── Custom metrics {}
 └── Outcome (won/lost/stalled + notes)
@@ -409,7 +409,7 @@ App Shell
 ├── Prospects (list/search/filter)
 │   └── Prospect Detail
 │       ├── Context tab (structured fields + notes + research)
-│       ├── Outputs tab (envisionments, talking points, one-pagers, deepeners)
+│       ├── Outputs tab (prospect briefs, talking points, one-pagers, discovery questions)
 │       ├── Timeline tab (interaction log, context evolution)
 │       └── Metrics tab (prospect-specific tracking)
 ├── Product Setup
@@ -449,15 +449,15 @@ App Shell
 - Output: Structured research summary, presented as suggestions the rep can accept/edit/dismiss
 - Important: Always show the rep what was found and let them curate before it feeds into generation
 
-**2. Envisionment Generation**
+**2. Prospect Brief Generation**
 - Trigger: Rep requests generation (manual, not automatic — the rep should control when outputs are generated)
 - Inputs: Product context + Prospect context (structured fields, notes, accepted research)
-- Prompt strategy: System prompt establishes the envisionment philosophy (narrative, specific, honest, factual third-person — see §4.3/§9.5). User prompt provides all context. The prompt should instruct the model to ask itself "is this specific enough that it could only be about this one prospect?" as a quality check, and to separate confirmed context from inference.
-- Output: Structured narrative following the envisionment format, but adaptive — the model should adjust structure based on context depth
+- Prompt strategy: System prompt establishes the prospect brief philosophy (narrative, specific, honest, factual third-person — see §4.3/§9.5). User prompt provides all context. The prompt should instruct the model to ask itself "is this specific enough that it could only be about this one prospect?" as a quality check, and to separate confirmed context from inference.
+- Output: Structured narrative following the prospect brief format, but adaptive — the model should adjust structure based on context depth
 
 **3. Demo Talking Points Generation**
 - Trigger: Manual request from rep
-- Inputs: Same as envisionment, plus any existing envisionment (so talking points are consistent with the narrative)
+- Inputs: Same as prospect brief, plus any existing prospect brief (so talking points are consistent with the narrative)
 - Output: Pain-point-organized demo guide with branching suggestions
 
 **4. Follow-Up One-Pager Generation**
@@ -465,7 +465,7 @@ App Shell
 - Inputs: Everything above, plus interaction notes from the most recent conversation
 - Output: Formatted, shareable document
 
-**5. Discovery Deepeners Generation**
+**5. Discovery Discovery questions Generation**
 - Trigger: Manual request, or suggested when context gaps are detected
 - Inputs: Current prospect context (the model analyzes what's present and what's missing)
 - Output: Prioritized questions with reasoning and listening guidance
@@ -474,7 +474,7 @@ App Shell
 
 - **Product context goes in the system prompt** (or a persistent context block) — it's stable across prospects
 - **Prospect context goes in the user prompt** — it's specific to each generation
-- **Previous outputs should be available as context** for consistency — the envisionment should inform the talking points, the talking points should inform the follow-up
+- **Previous outputs should be available as context** for consistency — the prospect brief should inform the talking points, the talking points should inform the follow-up
 - **The model should be instructed to flag when it's speculating** — if it doesn't have enough context to be specific about something, it should say "I'm assuming X based on [industry pattern / company size / role]; confirm this with the prospect" rather than presenting assumptions as facts
 - **Tone and voice should be configurable** — different sales orgs have different communication styles, and the rep should be able to adjust
 
@@ -510,13 +510,13 @@ The tool should feel professional but warm — like a well-designed workspace, n
 These are specific failure modes the implementation should be designed to prevent:
 
 **1. The Mail Merge Problem**
-If the envisionment reads like a template with variables swapped in, it's failing. The AI should be prompted to generate *from* the context, not to fill in blanks in a template. Every output should be structurally different based on the prospect's situation — a startup founder gets a different narrative *shape* than an enterprise VP, not just different words in the same shape.
+If the prospect brief reads like a template with variables swapped in, it's failing. The AI should be prompted to generate *from* the context, not to fill in blanks in a template. Every output should be structurally different based on the prospect's situation — a startup founder gets a different narrative *shape* than an enterprise VP, not just different words in the same shape.
 
 **2. The Feature Dump**
-The envisionment is not a feature list in narrative form. It's a description of the prospect's transformed experience. Features are the mechanism, not the story. "Your team uses our automated reconciliation engine" is a feature statement; "Your analyst's Thursday afternoon frees up because the report that used to take three hours generates itself overnight" is an experience statement.
+The prospect brief is not a feature list in narrative form. It's a description of the prospect's transformed experience. Features are the mechanism, not the story. "Your team uses our automated reconciliation engine" is a feature statement; "Your analyst's Thursday afternoon frees up because the report that used to take three hours generates itself overnight" is an experience statement.
 
 **3. The Overconfidence Problem**
-If the tool doesn't have enough context, it should say so — not fill in the gaps with plausible-sounding assumptions presented as facts. The AI should be explicitly prompted to flag uncertainty and suggest what additional context would improve the output. An envisionment that says "we'd need to learn more about your data infrastructure to map this part specifically" is more credible than one that guesses.
+If the tool doesn't have enough context, it should say so — not fill in the gaps with plausible-sounding assumptions presented as facts. The AI should be explicitly prompted to flag uncertainty and suggest what additional context would improve the output. An prospect brief that says "we'd need to learn more about your data infrastructure to map this part specifically" is more credible than one that guesses.
 
 **4. The Productivity Trap**
 This tool should make reps *think more deeply* about their prospects, not think less. If it's being used to fire off generic-feeling content faster, it's failing. The design should encourage engagement with the context — reading the research, considering the gaps, reviewing the outputs critically — not just pressing "generate" and copying the result.
@@ -541,14 +541,14 @@ This section is the concrete implementation guide for Phase 1. It tells Claude C
 **Routing:** React Router (v6+). Minimal route structure.
 
 ```
-envision/
+parallax/
 ├── src/
 │   ├── components/
 │   │   ├── layout/          # Shell, nav, sidebar
 │   │   ├── product/         # Product context setup screens
 │   │   ├── prospect/        # Prospect profile, context entry
 │   │   ├── research/        # Research enrichment display
-│   │   ├── outputs/         # Envisionment, talking points, one-pager, deepeners
+│   │   ├── outputs/         # Prospect Brief, talking points, one-pager, discovery questions
 │   │   ├── editor/          # TipTap-based rich text editor wrapper
 │   │   └── common/          # Buttons, inputs, cards, loading states
 │   ├── services/
@@ -558,10 +558,10 @@ envision/
 │   │   └── export.js        # Markdown/PDF export (Phase 3, stub for now)
 │   ├── prompts/
 │   │   ├── system.js        # System prompt builder (product context → system prompt)
-│   │   ├── envisionment.js  # Envisionment generation prompt
+│   │   ├── prospect brief.js  # Prospect Brief generation prompt
 │   │   ├── talking-points.js
 │   │   ├── one-pager.js
-│   │   ├── deepeners.js
+│   │   ├── discovery questions.js
 │   │   └── research.js      # Research enrichment prompt
 │   ├── context/
 │   │   ├── AppContext.jsx    # Global state (current product, current prospect)
@@ -586,10 +586,10 @@ envision/
 /prospect/new               → New prospect creation
 /prospect/import            → CSV/spreadsheet import
 /prospect/:id               → Prospect detail (tabbed: context | outputs | notes)
-/prospect/:id/envision      → Generate/view envisionment
+/prospect/:id/brief      → Generate/view prospect brief
 /prospect/:id/talking-points → Generate/view talking points
 /prospect/:id/one-pager     → Generate/view one-pager
-/prospect/:id/deepeners     → Generate/view discovery deepeners
+/prospect/:id/discovery questions     → Generate/view discovery questions
 /settings                   → API key, output preferences
 ```
 
@@ -675,7 +675,7 @@ db.version(1).stores({
 {
   id: auto,
   prospectId: ref,
-  type: 'envisionment|talking-points|one-pager|deepeners',
+  type: 'prospect-brief|talking-points|one-pager|discovery-questions',
   version: 1,            // increments on regeneration
   content: '',           // the generated content (markdown or HTML)
   editedContent: '',     // rep's edited version (if different from generated)
@@ -688,7 +688,7 @@ db.version(1).stores({
 ### 9.4 Core User Flows (Build in This Order)
 
 **Flow 0: Welcome / Quick-start (added Phase 1)**
-New reps shouldn't have to guess the flow. A Welcome page (reachable anytime from the sidebar, and shown on the dashboard when the workspace is empty) presents a live quick-start checklist that checks itself off as the workspace fills in: (1) add your Claude API key, (2) set up your product — upload docs and let Envision extract, then review, (3) add prospects via CSV or by hand, (4) generate outputs. It describes only flows that actually exist and only lights up the "generate" step once there's a prospect to work with.
+New reps shouldn't have to guess the flow. A Welcome page (reachable anytime from the sidebar, and shown on the dashboard when the workspace is empty) presents a live quick-start checklist that checks itself off as the workspace fills in: (1) add your Claude API key, (2) set up your product — upload docs and let Parallax extract, then review, (3) add prospects via CSV or by hand, (4) generate outputs. It describes only flows that actually exist and only lights up the "generate" step once there's a prospect to work with.
 
 **Dashboard prospect list (added Phase 1):** each prospect card carries a colored pipeline-status indicator (matched by a dot in the sidebar), and the dashboard offers a stage filter — "All" plus only the stages that have prospects, each with a live count — so a rep can look at just their discovery deals, just what's in negotiation, etc. This is a lightweight Phase-1 slice of the tracking described in §4.8; the aggregate metrics dashboard remains Phase 2.
 
@@ -710,14 +710,14 @@ The rep uploads a CSV (or .xlsx) containing prospect data — typically exported
 The import flow:
 
 1. **Upload:** The rep drops a file or clicks to browse. Accept .csv, .tsv, and .xlsx formats.
-2. **AI-powered column mapping:** Send the column headers and the first 3-5 rows to Claude with a prompt like: "Here are the headers and sample data from a prospect spreadsheet. Map each column to the corresponding Envision prospect field (companyName, website, industry, companySize, contactName, contactRole, currentTools, painPoints, triggerEvent, etc.) or mark it as 'unmapped' if it doesn't correspond to anything. Return the mapping as JSON." Present the suggested mapping to the rep as a simple review screen — each CSV column paired with the Envision field it maps to, with dropdowns to change the mapping or mark a column as "skip."
+2. **AI-powered column mapping:** Send the column headers and the first 3-5 rows to Claude with a prompt like: "Here are the headers and sample data from a prospect spreadsheet. Map each column to the corresponding Parallax prospect field (companyName, website, industry, companySize, contactName, contactRole, currentTools, painPoints, triggerEvent, etc.) or mark it as 'unmapped' if it doesn't correspond to anything. Return the mapping as JSON." Present the suggested mapping to the rep as a simple review screen — each CSV column paired with the Parallax field it maps to, with dropdowns to change the mapping or mark a column as "skip."
 3. **Preview:** Show the first few prospects as they'd appear after import, so the rep can confirm the data looks right before committing.
 4. **Import:** Create prospect records in bulk. Each imported prospect gets the same minimum treatment as a manually created one — it shows up in the prospect list, ready for research enrichment and context building.
-5. **Post-import nudge:** After import, surface a message like "12 prospects imported. Most are missing pain points and discovery context — these will produce better envisionments after you add notes from your conversations."
+5. **Post-import nudge:** After import, surface a message like "12 prospects imported. Most are missing pain points and discovery context — these will produce better prospect briefs after you add notes from your conversations."
 
 **Why AI-powered mapping matters:** Reps export data from dozens of different sources. One CRM says "Account Name," another says "Company," a personal spreadsheet says "Org." A manual mapping UI where the rep has to match 15 columns is tedious enough that they won't bother. Claude reading the headers and saying "I think 'Org' is your company name and 'POC Title' is the contact role — right?" takes ten seconds and removes the friction that kills adoption of import features.
 
-**What the import should NOT do:** It should not auto-run research enrichment or generate envisionments for imported prospects. Bulk-imported data is typically thinner than manually entered data — a CRM export might have company name, contact, and industry, but no pain points, no trigger event, no discovery notes. The tool should make it easy to import and then clearly signal which prospects need more context before the AI can be useful. Generating confident envisionments from thin imported data would violate the product's core principle of specificity over generality.
+**What the import should NOT do:** It should not auto-run research enrichment or generate prospect briefs for imported prospects. Bulk-imported data is typically thinner than manually entered data — a CRM export might have company name, contact, and industry, but no pain points, no trigger event, no discovery notes. The tool should make it easy to import and then clearly signal which prospects need more context before the AI can be useful. Generating confident prospect briefs from thin imported data would violate the product's core principle of specificity over generality.
 
 **Flow 3: Research Enrichment**
 When the rep triggers research, make 2-3 Claude API calls with web search enabled:
@@ -731,10 +731,10 @@ Present results as individual cards, each with the finding summary, source attri
 
 **Identity disambiguation (added Phase 1):** A company name alone is ambiguous — many businesses share one. Before trusting any company-specific fact, the company-research prompt must confirm identity against the anchors it has (the prospect's `website`, vertical, and size) and must not blend details from same-named companies. When more than one plausible company matches and the model can't tell which is the prospect, it returns a single "confirm which company" finding listing the candidates with distinguishing details (website, HQ, size, focus) instead of guessing — the `website` field is the strongest anchor for avoiding this.
 
-**Prefer concrete, sourced stats (added Phase 1):** Research should favor specific, sourced numbers the rep can quote — a benchmark, market size, adoption rate, typical cost or time — over general observations, and never invent or approximate a figure to seem precise. Accepted stats then flow into the envisionment (woven in with brief attribution), so a rep who runs research walks into the conversation more informed even when the profile itself is thin.
+**Prefer concrete, sourced stats (added Phase 1):** Research should favor specific, sourced numbers the rep can quote — a benchmark, market size, adoption rate, typical cost or time — over general observations, and never invent or approximate a figure to seem precise. Accepted stats then flow into the prospect brief (woven in with brief attribution), so a rep who runs research walks into the conversation more informed even when the profile itself is thin.
 
-**Flow 4: Envisionment Generation**
-The core output. When the rep hits "Generate Envisionment" from a prospect's profile:
+**Flow 4: Prospect Brief Generation**
+The core output. When the rep hits "Generate Prospect Brief" from a prospect's profile:
 
 1. Build the prompt (see Prompt Architecture below)
 2. Stream the response into a rich text editor
@@ -743,21 +743,21 @@ The core output. When the rep hits "Generate Envisionment" from a prospect's pro
 5. The original generated version is always preserved; the edited version is tracked separately
 6. If the rep generates again later (after adding more context), it creates a new version, not an overwrite
 
-**The envisionment should stream.** Watching it appear word by word is part of the experience — it feels generative and intentional, not like downloading a file. Use the Claude API's streaming response.
+**The prospect brief should stream.** Watching it appear word by word is part of the experience — it feels generative and intentional, not like downloading a file. Use the Claude API's streaming response.
 
-**Flow 5: Other Outputs (Talking Points, One-Pager, Deepeners)**
-Same pattern as the envisionment: manual trigger, streaming generation into a rich text editor, editable output with version history. Each output type gets its own dedicated prompt (see prompts/ directory) but shares the same generation UI pattern.
+**Flow 5: Other Outputs (Talking Points, One-Pager, Discovery questions)**
+Same pattern as the prospect brief: manual trigger, streaming generation into a rich text editor, editable output with version history. Each output type gets its own dedicated prompt (see prompts/ directory) but shares the same generation UI pattern.
 
-**Key dependency:** If an envisionment already exists for this prospect, include it as context when generating talking points and the one-pager, so the outputs are consistent with each other. Discovery deepeners should be generated from the prospect context *without* the envisionment, since their job is to identify what's missing, not riff on what's already been generated.
+**Key dependency:** If an prospect brief already exists for this prospect, include it as context when generating talking points and the one-pager, so the outputs are consistent with each other. Discovery questions should be generated from the prospect context *without* the prospect brief, since their job is to identify what's missing, not riff on what's already been generated.
 
 ### 9.5 Prompt Architecture (Detailed)
 
-This is where the product's quality lives. Bad prompts make Envision a ChatGPT wrapper. Good prompts make it a perspective-shifting tool.
+This is where the product's quality lives. Bad prompts make Parallax a ChatGPT wrapper. Good prompts make it a perspective-shifting tool.
 
 **System Prompt (shared across all generation types):**
 
 ```
-You are Envision, a tool that helps B2B sales reps bridge the empathy gap 
+You are Parallax, a tool that helps B2B sales reps bridge the empathy gap 
 between their product expertise and their prospect's reality.
 
 Your job is to help the rep step into the prospect's shoes — to see their 
@@ -796,10 +796,10 @@ CRITICAL PRINCIPLES:
 
 > **Note:** an earlier draft of this system prompt instructed second person ("your team," "your Monday morning"). That was reversed during Phase 1 testing — see the amendments note at the top of this document and §4.3.
 
-**Envisionment Prompt:**
+**Prospect Brief Prompt:**
 
 ```
-Generate an Envisionment for this prospect — a grounded picture of their 
+Generate an Prospect Brief for this prospect — a grounded picture of their 
 world today and how it could change with our product. This is a briefing 
 for the rep: sharpen how they understand the prospect's reality, offer 
 narrative possibilities rather than firm predictions, and surface the 
@@ -843,11 +843,11 @@ actually inferring? Hedge it or move it into "Questions worth asking."
 (2) Have you slipped into "you"? Rewrite it in the factual third person.
 ```
 
-**Discovery Deepeners Prompt:**
+**Discovery Discovery questions Prompt:**
 
 ```
 Analyse the prospect context below and identify what's MISSING — the gaps 
-in understanding that, if filled, would make the envisionment significantly 
+in understanding that, if filled, would make the prospect brief significantly 
 more specific and useful.
 
 PROSPECT CONTEXT:
@@ -857,7 +857,7 @@ For each gap, provide:
 1. A suggested question — worded conversationally, as something a rep would 
    naturally ask in a discovery call. Not interrogative.
 2. Why this matters — what the rep will be able to do with the answer. How 
-   will it improve the envisionment or the sales approach?
+   will it improve the prospect brief or the sales approach?
 3. What to listen for — signals in the prospect's response that indicate 
    deeper concerns or opportunities.
 
@@ -868,7 +868,7 @@ Categorise gaps as:
   specificity
 
 Prioritise by impact on output quality. Lead with the gaps that would most 
-dramatically improve the envisionment if filled.
+dramatically improve the prospect brief if filled.
 ```
 
 (Talking points and one-pager prompts follow similar patterns — include them in the prompts/ directory with the same level of specificity.)
@@ -889,10 +889,10 @@ const getClient = () => {
   return new Anthropic({ apiKey, dangerouslyAllowBrowser: true });
 };
 
-export async function generateEnvisionment(product, prospect, onChunk) {
+export async function generateProspect Brief(product, prospect, onChunk) {
   const client = getClient();
   const systemPrompt = buildSystemPrompt(product);
-  const userPrompt = buildEnvisionmentPrompt(prospect);
+  const userPrompt = buildProspect BriefPrompt(prospect);
   
   const stream = await client.messages.stream({
     model: 'claude-sonnet-4-6',
@@ -992,7 +992,7 @@ Set up the design token layer (tokens.css) from the start:
 
 **Key design decisions for Phase 1:**
 
-1. **The envisionment output renders in the reading font** (`--font-reading`), not the UI font. This immediately differentiates it from the app chrome and signals "this is the content that matters." Everything else (nav, forms, buttons) uses the body font.
+1. **The prospect brief output renders in the reading font** (`--font-reading`), not the UI font. This immediately differentiates it from the app chrome and signals "this is the content that matters." Everything else (nav, forms, buttons) uses the body font.
 
 2. **The layout is a simple sidebar + main content area.** Sidebar has the prospect list and navigation. Main area shows whichever view is active. No complex dashboard layout — keep it simple and generous with space.
 
@@ -1015,7 +1015,7 @@ HubSpot's API is public and free. No partnership, no approval process, no fees. 
 **Authentication flow:**
 1. Register as a HubSpot developer (free) at developers.hubspot.com
 2. Create an app in the developer portal — this gives you a client ID and client secret
-3. In Envision, add a "Connect HubSpot" button that initiates OAuth 2.0
+3. In Parallax, add a "Connect HubSpot" button that initiates OAuth 2.0
 4. The user authorises access, HubSpot redirects back with a code
 5. Exchange the code for an access token + refresh token
 6. Store tokens securely; use the refresh token to maintain access
@@ -1033,11 +1033,11 @@ HubSpot Activities → Interaction log (calls, emails, meetings)
 **What you write back to HubSpot:**
 
 ```
-Envisionment created    →  Note on Deal record
+Prospect Brief created    →  Note on Deal record
 One-pager generated     →  Note on Deal record  
 Talking points created  →  Note on Deal record
 Deal stage changes      →  Deal.pipeline stage update
-Custom properties       →  "envision_depth_score", "envisionment_shared"
+Custom properties       →  "parallax_depth_score", "brief_shared"
 ```
 
 **HubSpot API endpoints you'll use:**
@@ -1052,7 +1052,7 @@ GET  /crm/v3/associations/{from}/{to} — find related records
 PATCH /crm/v3/objects/deals/{id}     — update deal properties
 ```
 
-**Sync strategy:** Pull-on-demand, not real-time sync. When the rep opens a prospect in Envision, check if it's linked to a HubSpot contact/deal, and pull the latest data. When the rep generates an output, push a note back. Don't try to build a real-time bidirectional sync — it's complex, brittle, and unnecessary for Phase 2.
+**Sync strategy:** Pull-on-demand, not real-time sync. When the rep opens a prospect in Parallax, check if it's linked to a HubSpot contact/deal, and pull the latest data. When the rep generates an output, push a note back. Don't try to build a real-time bidirectional sync — it's complex, brittle, and unnecessary for Phase 2.
 
 ### 10.2 UX for HubSpot Connection
 
@@ -1060,7 +1060,7 @@ PATCH /crm/v3/objects/deals/{id}     — update deal properties
 
 **In prospect creation:** If HubSpot is connected, show an "Import from HubSpot" option alongside manual creation. The rep searches their HubSpot contacts/deals, selects one, and the prospect profile pre-populates with everything HubSpot knows. The rep then adds the nuance (pain points from discovery, freeform observations, etc.).
 
-**In output generation:** After generating an envisionment or one-pager, show a "Save to HubSpot" button that creates a note on the linked deal record. The note should be formatted cleanly — not a raw markdown dump, but a readable note with a header like "Envision: Prospect Narrative — [date]".
+**In output generation:** After generating an prospect brief or one-pager, show a "Save to HubSpot" button that creates a note on the linked deal record. The note should be formatted cleanly — not a raw markdown dump, but a readable note with a header like "Parallax: Prospect Narrative — [date]".
 
 ### 10.3 Phase 2 Infrastructure
 
@@ -1082,7 +1082,7 @@ When you have a working product with HubSpot integration and a few real users, y
 - A demo video showing the integration
 - App review by HubSpot's team
 
-The marketplace listing becomes a discovery channel — sales teams browsing for enablement tools find Envision natively inside their HubSpot ecosystem. Zero listing fees, zero revenue share.
+The marketplace listing becomes a discovery channel — sales teams browsing for enablement tools find Parallax natively inside their HubSpot ecosystem. Zero listing fees, zero revenue share.
 
 ---
 
@@ -1106,13 +1106,13 @@ Phase 1 (portfolio piece): use it in interviews, show it to sales leaders you kn
 
 Phase 2 (soft launch): add billing (Stripe), invite 10-20 reps to use it for real. Learn whether the value loop works in practice. Iterate based on real usage patterns.
 
-Phase 3 (marketplace): list on HubSpot App Marketplace. This is your primary discovery channel. Write a positioning statement that differentiates from the content-management enablement platforms: "Those tools manage what your team already has. Envision creates what they're missing — a prospect-specific narrative that bridges the gap between your product and their reality."
+Phase 3 (marketplace): list on HubSpot App Marketplace. This is your primary discovery channel. Write a positioning statement that differentiates from the content-management enablement platforms: "Those tools manage what your team already has. Parallax creates what they're missing — a prospect-specific narrative that bridges the gap between your product and their reality."
 
 ---
 
 ## Part 12: Success Criteria
 
-How we know Envision is working:
+How we know Parallax is working:
 
 **For the rep (the perspective shift):**
 - They go into calls thinking about the prospect's world first, not their product's features
@@ -1128,7 +1128,7 @@ How we know Envision is working:
 - They can envision the transformed state specifically enough to make a confident decision — not because someone convinced them, but because someone helped them *see it*
 - The sales process feels consultative, not transactional — like working with an advisor who's invested in their outcome, not a vendor hitting quota
 
-**For the product (Envision itself):**
+**For the product (Parallax itself):**
 - It's genuinely useful enough that the rep opens it before every call
 - The outputs are good enough to share with prospects without heavy editing
 - It makes the rep's *thinking* about the prospect deeper, not just their *output* faster
@@ -1138,26 +1138,26 @@ How we know Envision is working:
 
 ## Appendix A: Naming
 
-**Working title: Envision**
+**Working title: Parallax**
 
-The name captures the core value proposition: helping people *see* themselves in a future state. It works as both a noun ("share the Envision with the prospect") and a verb ("let me Envision this for them"). It's simple, memorable, and communicates the tool's philosophy without needing explanation.
+The name captures the core value proposition: helping people *see* themselves in a future state. It works as both a noun ("share the Parallax with the prospect") and a verb ("let me Parallax this for them"). It's simple, memorable, and communicates the tool's philosophy without needing explanation.
 
-Alternative candidates if Envision is taken or doesn't land: **Resonate** (the prospect resonates with the offering), **Mirror** (reflecting the prospect's world back to them with the product in it), **Bridge** (connecting the product's world to the prospect's world).
+Alternative candidates if Parallax is taken or doesn't land: **Resonate** (the prospect resonates with the offering), **Mirror** (reflecting the prospect's world back to them with the product in it), **Bridge** (connecting the product's world to the prospect's world).
 
 ---
 
 ## Appendix B: Competitive Positioning
 
-Envision occupies a different lane than existing sales enablement tools:
+Parallax occupies a different lane than existing sales enablement tools:
 
-**Not demand gen (SalesBridge, Apollo, Outreach):** Those tools help you GET the meeting — prospecting, outreach, appointment setting. Envision helps you make the meeting MATTER.
+**Not demand gen (SalesBridge, Apollo, Outreach):** Those tools help you GET the meeting — prospecting, outreach, appointment setting. Parallax helps you make the meeting MATTER.
 
-**Not content management (Seismic, Highspot, Showpad):** Those tools manage existing sales content — decks, case studies, battlecards. Envision generates new, prospect-specific content that doesn't exist until the rep inputs context.
+**Not content management (Seismic, Highspot, Showpad):** Those tools manage existing sales content — decks, case studies, battlecards. Parallax generates new, prospect-specific content that doesn't exist until the rep inputs context.
 
-**Not call coaching (Gong, Chorus):** Those tools analyse what happened on calls after the fact. Envision prepares the rep BEFORE the call with prospect-specific insight.
+**Not call coaching (Gong, Chorus):** Those tools analyse what happened on calls after the fact. Parallax prepares the rep BEFORE the call with prospect-specific insight.
 
-**Not CRM (HubSpot, Salesforce):** CRMs track the deal. Envision deepens the rep's understanding of what the deal actually looks like from the prospect's side.
+**Not CRM (HubSpot, Salesforce):** CRMs track the deal. Parallax deepens the rep's understanding of what the deal actually looks like from the prospect's side.
 
-**Envision's unique position:** It's the only tool focused on the interpretive gap between product expertise and prospect reality. It helps reps think, not just execute. It produces something specific to each prospect, not generic to the industry. And it treats the rep's perspective shift as part of the value, not just the output.
+**Parallax's unique position:** It's the only tool focused on the interpretive gap between product expertise and prospect reality. It helps reps think, not just execute. It produces something specific to each prospect, not generic to the industry. And it treats the rep's perspective shift as part of the value, not just the output.
 
-The closest adjacent concept is "digital sales rooms" (Dock, Aligned) — shared spaces where reps and buyers collaborate. But digital sales rooms are containers for content; Envision generates the content itself. They could be complementary: Envision creates the personalized narrative, and a digital sales room is where you share it.
+The closest adjacent concept is "digital sales rooms" (Dock, Aligned) — shared spaces where reps and buyers collaborate. But digital sales rooms are containers for content; Parallax generates the content itself. They could be complementary: Parallax creates the personalized narrative, and a digital sales room is where you share it.

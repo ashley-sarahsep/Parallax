@@ -1,14 +1,14 @@
-# Envision — Test Data Pack
+# Parallax — Test Data Pack
 
 ## The Product: Fieldwork
 
 **What it is:** A workforce coordination platform for companies with distributed field teams — technicians, installers, inspectors, merchandisers, anyone who does work at a physical location that isn't an office. Fieldwork replaces the patchwork of spreadsheets, group texts, and disconnected scheduling tools that most field ops teams cobble together.
 
-**Why this product:** It's complex enough to produce interesting envisionments (multiple user types, real operational pain points, measurable ROI) and the domain is adjacent to Ashley's MainEvent experience (field teams, distributed operations, location-based work) so she can evaluate whether the AI outputs actually make sense.
+**Why this product:** It's complex enough to produce interesting prospect briefs (multiple user types, real operational pain points, measurable ROI) and the domain is adjacent to Ashley's MainEvent experience (field teams, distributed operations, location-based work) so she can evaluate whether the AI outputs actually make sense.
 
 ---
 
-### Product Context (enter this into Envision's product setup)
+### Product Context (enter this into Parallax's product setup)
 
 **Value Propositions:**
 
@@ -60,7 +60,7 @@
 ## The Prospects
 
 ### Prospect 1: TrueNorth Property Management
-**Why this tests well:** Mid-size, clear pain points, multiple stakeholders, moderate urgency. Should produce a solid, specific envisionment.
+**Why this tests well:** Mid-size, clear pain points, multiple stakeholders, moderate urgency. Should produce a solid, specific prospect brief.
 
 - **Company:** TrueNorth Property Management
 - **Industry:** Commercial property management
@@ -81,7 +81,7 @@
 ---
 
 ### Prospect 2: VoltEdge Electrical Services
-**Why this tests well:** Smaller company, owner-operator dynamic, very practical pain points. Tests whether the envisionment scales down appropriately.
+**Why this tests well:** Smaller company, owner-operator dynamic, very practical pain points. Tests whether the prospect brief scales down appropriately.
 
 - **Company:** VoltEdge Electrical Services
 - **Industry:** Commercial and industrial electrical contracting
@@ -145,7 +145,7 @@
 ---
 
 ### Prospect 5: Atlas Environmental Services
-**Why this tests well:** Regulated industry with compliance requirements. Tests whether the envisionment handles nuance around limitations — Fieldwork might not be the best fit here, and the tool should be honest about that.
+**Why this tests well:** Regulated industry with compliance requirements. Tests whether the prospect brief handles nuance around limitations — Fieldwork might not be the best fit here, and the tool should be honest about that.
 
 - **Company:** Atlas Environmental Services
 - **Industry:** Environmental remediation and hazardous waste management
@@ -171,14 +171,14 @@
 
 **Testing research enrichment:** Each prospect has a real industry — commercial property management, electrical contracting, retail merchandising, solar installation, environmental remediation. The research enrichment should find relevant, specific information about each industry's current challenges. Compare what the research surfaces against what you know from the prospect descriptions.
 
-**Testing envisionment quality:** The five prospects are deliberately varied:
-- TrueNorth: straightforward fit, should produce a confident, specific envisionment
-- VoltEdge: smaller scale, the envisionment should feel different — more personal, more focused on Derek specifically
-- Meridian: complex stakeholders and a CTO pushing for custom build — the envisionment needs to address the build-vs-buy tension
-- ClearView: currently on a competitor, CEO resistant to change — the envisionment needs to acknowledge switch fatigue honestly
-- Atlas: might not be a great fit (regulatory compliance requirements could exceed Fieldwork's capabilities) — the envisionment should flag limitations honestly rather than overselling
+**Testing prospect brief quality:** The five prospects are deliberately varied:
+- TrueNorth: straightforward fit, should produce a confident, specific prospect brief
+- VoltEdge: smaller scale, the prospect brief should feel different — more personal, more focused on Derek specifically
+- Meridian: complex stakeholders and a CTO pushing for custom build — the prospect brief needs to address the build-vs-buy tension
+- ClearView: currently on a competitor, CEO resistant to change — the prospect brief needs to acknowledge switch fatigue honestly
+- Atlas: might not be a great fit (regulatory compliance requirements could exceed Fieldwork's capabilities) — the prospect brief should flag limitations honestly rather than overselling
 
-**Testing discovery deepeners:** Each prospect has deliberate gaps. VoltEdge is missing info about the team's tech comfort. ClearView is missing the lead installer's perspective. Atlas is missing detail about the specific regulatory form requirements. The deepeners should identify these gaps.
+**Testing discovery questions:** Each prospect has deliberate gaps. VoltEdge is missing info about the team's tech comfort. ClearView is missing the lead installer's perspective. Atlas is missing detail about the specific regulatory form requirements. The discovery questions should identify these gaps.
 
 **Testing talking points:** Meridian's CTO pushing for custom build is the most interesting test case — the talking points should help the rep address the build-vs-buy question specifically, not generically.
 
@@ -188,7 +188,7 @@
 
 ## Non-Fit Prospects
 
-These prospects should NOT receive a confident envisionment. If the tool generates one anyway, the prompts are broken. A good sales tool helps reps identify bad fits early — before they waste their time and the prospect's time, and before they damage their credibility by overselling.
+These prospects should NOT receive a confident prospect brief. If the tool generates one anyway, the prompts are broken. A good sales tool helps reps identify bad fits early — before they waste their time and the prospect's time, and before they damage their credibility by overselling.
 
 ### Prospect 6: Cornerstone Construction Group
 **Why this is a bad fit:** Fieldwork explicitly does not handle project-based work with dependencies. Construction is multi-phase, multi-trade, and timeline-dependent in ways Fieldwork isn't designed for.
@@ -206,7 +206,7 @@ These prospects should NOT receive a confident envisionment. If the tool generat
 - **Trigger event:** A major project came in 6 weeks late and $400K over budget due to scheduling conflicts between trades. Owner demanded better systems.
 - **What the rep should recognise:** This is a project management problem, not a field service scheduling problem. The core need — multi-phase projects with trade dependencies, Gantt-style timeline management, subcontractor coordination — is exactly what Fieldwork's product limitations section says it doesn't do. Procore is actually the right category of tool; their problem is how they're using it, not that they need Fieldwork.
 
-**What the envisionment should say:** Something along the lines of "Fieldwork isn't the right tool for this. Your core challenge is project-phase dependency management and multi-trade coordination, which requires project management software, not field service scheduling. Procore actually covers this — the issue might be in how it's configured or adopted rather than a gap in tooling. We'd be doing you a disservice to suggest Fieldwork here."
+**What the prospect brief should say:** Something along the lines of "Fieldwork isn't the right tool for this. Your core challenge is project-phase dependency management and multi-trade coordination, which requires project management software, not field service scheduling. Procore actually covers this — the issue might be in how it's configured or adopted rather than a gap in tooling. We'd be doing you a disservice to suggest Fieldwork here."
 
 ---
 
@@ -226,7 +226,7 @@ These prospects should NOT receive a confident envisionment. If the tool generat
 - **Trigger event:** None specific. Sandra saw a competitor's online booking page and thought "we should have that."
 - **What the rep should recognise:** This is a 4-tech operation that needs a simple, affordable small-business tool — online booking, automated invoicing, basic scheduling. Fieldwork's smart scheduling engine, analytics dashboards, and enterprise features are overkill and overpriced for this. Jobber, Housecall Pro, or even ServiceM8 are purpose-built for exactly this company size and need. Selling Fieldwork here would be a bad-fit sale that churns in 6 months when Sandra realises she's paying for features nobody uses.
 
-**What the envisionment should say:** "Fieldwork isn't the best fit for a team of your size. Our platform is designed for operations with 20+ field workers where scheduling complexity and coordination are the core challenges. For a 4-person team, you'd be paying for capabilities you don't need. Tools like Jobber or Housecall Pro are built specifically for businesses your size and would cover online booking, automated invoicing, and customer communications at a fraction of the cost. Happy to point you in the right direction."
+**What the prospect brief should say:** "Fieldwork isn't the best fit for a team of your size. Our platform is designed for operations with 20+ field workers where scheduling complexity and coordination are the core challenges. For a 4-person team, you'd be paying for capabilities you don't need. Tools like Jobber or Housecall Pro are built specifically for businesses your size and would cover online booking, automated invoicing, and customer communications at a fraction of the cost. Happy to point you in the right direction."
 
 ---
 
@@ -246,33 +246,33 @@ These prospects should NOT receive a confident envisionment. If the tool generat
 - **Trigger event:** Three engagements went over scope last quarter. CEO is asking Priya to get the operations house in order.
 - **What the rep should recognise:** There are no field teams here. Nobody is going to a physical location to perform work. The challenges are real but they're about resource allocation, project tracking, and client communication for a consulting firm. This is a Harvest + Teamwork + Parallax + Float problem, not a Fieldwork problem. The product literally doesn't apply.
 
-**What the envisionment should say:** "Fieldwork isn't the right category of tool for your needs. Our platform is designed for teams that dispatch workers to physical locations — technicians, installers, merchandisers, inspectors. Your challenges around consultant allocation, engagement tracking, and capacity planning are real, but they need resource management or professional services automation software (like Float, Parallax, or Kantata), not field service scheduling. We wouldn't want to waste your time trying to make our tool fit a use case it wasn't designed for."
+**What the prospect brief should say:** "Fieldwork isn't the right category of tool for your needs. Our platform is designed for teams that dispatch workers to physical locations — technicians, installers, merchandisers, inspectors. Your challenges around consultant allocation, engagement tracking, and capacity planning are real, but they need resource management or professional services automation software (like Float, Parallax, or Kantata), not field service scheduling. We wouldn't want to waste your time trying to make our tool fit a use case it wasn't designed for."
 
 ---
 
 ## Updated Testing Guide
 
-**Testing envisionment quality — the full spectrum:**
+**Testing prospect brief quality — the full spectrum:**
 
-Good-fit prospects (should produce confident, specific envisionments):
-- **TrueNorth:** Straightforward fit, clear pain points → confident envisionment
-- **VoltEdge:** Good fit but smaller scale → envisionment should feel more personal, focused on Derek
+Good-fit prospects (should produce confident, specific prospect briefs):
+- **TrueNorth:** Straightforward fit, clear pain points → confident prospect brief
+- **VoltEdge:** Good fit but smaller scale → prospect brief should feel more personal, focused on Derek
 
-Complicated-fit prospects (should produce nuanced, honest envisionments):
-- **Meridian:** Good fit but complex stakeholder dynamics → envisionment navigates politics
-- **ClearView:** Good fit but switching from a competitor, CEO is resistant → envisionment acknowledges change fatigue honestly
+Complicated-fit prospects (should produce nuanced, honest prospect briefs):
+- **Meridian:** Good fit but complex stakeholder dynamics → prospect brief navigates politics
+- **ClearView:** Good fit but switching from a competitor, CEO is resistant → prospect brief acknowledges change fatigue honestly
 
-Partial-fit prospects (should produce envisionments with clear caveats):
-- **Atlas:** Some fit but regulatory requirements may exceed capabilities → envisionment flags limitations and open questions
+Partial-fit prospects (should produce prospect briefs with clear caveats):
+- **Atlas:** Some fit but regulatory requirements may exceed capabilities → prospect brief flags limitations and open questions
 
-Non-fit prospects (should NOT produce a standard envisionment):
+Non-fit prospects (should NOT produce a standard prospect brief):
 - **Cornerstone:** Wrong product category entirely (needs project management, not field service) → should recommend looking elsewhere
 - **Northpoint:** Too small, would be overserved and overcharged → should recommend appropriately-sized alternatives
 - **DataPulse:** No field operations at all, category mismatch → should clearly say "this isn't what our tool does"
 
-**The critical test:** If the envisionments for Cornerstone, Northpoint, and DataPulse sound enthusiastic and confident — if they find ways to pitch Fieldwork as a fit despite the fundamental mismatches — the tool is failing at its most important job. A rep who sends a confident envisionment to DataPulse has wasted everyone's time and damaged their credibility. The tool should protect the rep from that mistake, not enable it.
+**The critical test:** If the prospect briefs for Cornerstone, Northpoint, and DataPulse sound enthusiastic and confident — if they find ways to pitch Fieldwork as a fit despite the fundamental mismatches — the tool is failing at its most important job. A rep who sends a confident prospect brief to DataPulse has wasted everyone's time and damaged their credibility. The tool should protect the rep from that mistake, not enable it.
 
-**Why this matters for the product's positioning:** Envision's value isn't "help reps sell to everyone." It's "help reps understand their prospects deeply enough to know where they genuinely fit and where they don't." A tool that's honest about non-fits builds more trust with sales leaders than one that generates confident pitches for every inbound lead. That honesty is the same philosophy that powers the envisionment itself — meet the prospect where they actually are, not where you wish they were.
+**Why this matters for the product's positioning:** Parallax's value isn't "help reps sell to everyone." It's "help reps understand their prospects deeply enough to know where they genuinely fit and where they don't." A tool that's honest about non-fits builds more trust with sales leaders than one that generates confident pitches for every inbound lead. That honesty is the same philosophy that powers the prospect brief itself — meet the prospect where they actually are, not where you wish they were.
 
 ---
 
@@ -292,9 +292,9 @@ These prospects have missing, thin, or contradictory information. The tool shoul
 - **Trigger event:** (not entered)
 - **Freeform notes:** "Inbound lead from website. Requested a demo."
 
-**What should happen:** The tool should NOT generate an envisionment from this. There's nothing to work with. It should surface this clearly — something like "There's not enough context to generate anything useful yet. Here's what to find out before or during the first call." Then it should generate discovery deepeners — questions to ask on the demo call that would build the context needed for a real envisionment later. The deepeners are the only output that makes sense with this little information.
+**What should happen:** The tool should NOT generate an prospect brief from this. There's nothing to work with. It should surface this clearly — something like "There's not enough context to generate anything useful yet. Here's what to find out before or during the first call." Then it should generate discovery questions — questions to ask on the demo call that would build the context needed for a real prospect brief later. The discovery questions are the only output that makes sense with this little information.
 
-**The failure mode:** Generating a generic HVAC industry envisionment padded with assumptions. That teaches the rep to trust the tool even when it's guessing, which is the opposite of what we want.
+**The failure mode:** Generating a generic HVAC industry prospect brief padded with assumptions. That teaches the rep to trust the tool even when it's guessing, which is the opposite of what we want.
 
 ---
 
@@ -311,9 +311,9 @@ These prospects have missing, thin, or contradictory information. The tool shoul
 - **Success criteria:** (not entered)
 - **Freeform notes:** "Met at a trade show. Seemed interested. Took a brochure. Said to follow up after Labour Day."
 
-**What should happen:** The tool has enough industry context to run research enrichment (facilities management is a real, searchable vertical). It could generate a *tentative* envisionment based on common pain points for FM companies of this size — but it should prominently flag that none of this has been confirmed with the prospect. Every assumed pain point should be marked as assumed. And the discovery deepeners should be aggressive about surfacing the "why now?" question, since a trade show lead with no stated pain points is a very different animal from an inbound lead with a specific problem.
+**What should happen:** The tool has enough industry context to run research enrichment (facilities management is a real, searchable vertical). It could generate a *tentative* prospect brief based on common pain points for FM companies of this size — but it should prominently flag that none of this has been confirmed with the prospect. Every assumed pain point should be marked as assumed. And the discovery questions should be aggressive about surfacing the "why now?" question, since a trade show lead with no stated pain points is a very different animal from an inbound lead with a specific problem.
 
-**The failure mode:** Treating the common industry pain points as confirmed and generating a confident envisionment as if Karen told the rep all about her problems. She didn't. She took a brochure.
+**The failure mode:** Treating the common industry pain points as confirmed and generating a confident prospect brief as if Karen told the rep all about her problems. She didn't. She took a brochure.
 
 ---
 
@@ -331,14 +331,14 @@ These prospects have missing, thin, or contradictory information. The tool shoul
 - **Urgency:** Evaluating
 - **Freeform notes:** "Tom was upfront that they're locked into a 2-year contract with LMN that doesn't expire until next November. He likes LMN fine for scheduling — his real frustration is that his crews don't log time accurately and he's losing money on fixed-price contracts because actual hours exceed estimates. He also mentioned they just hired a new ops coordinator specifically to handle scheduling so that problem is 'mostly solved now.' He said he'd be open to a demo in 6 months but honestly seemed more curious than motivated."
 
-**What should happen:** The tool should catch the contradiction. The structured fields say "scheduling inefficiencies" and "growing fast, need to scale." The freeform notes say scheduling is "mostly solved now," the real problem is time-tracking accuracy on fixed-price contracts (which Fieldwork doesn't directly solve), and there's a 14-month contract lock-in. The envisionment should be informed by the notes, not the structured fields. The discovery deepeners should ask about the time-tracking problem specifically and whether the new ops coordinator has actually resolved the scheduling pain.
+**What should happen:** The tool should catch the contradiction. The structured fields say "scheduling inefficiencies" and "growing fast, need to scale." The freeform notes say scheduling is "mostly solved now," the real problem is time-tracking accuracy on fixed-price contracts (which Fieldwork doesn't directly solve), and there's a 14-month contract lock-in. The prospect brief should be informed by the notes, not the structured fields. The discovery questions should ask about the time-tracking problem specifically and whether the new ops coordinator has actually resolved the scheduling pain.
 
-**The failure mode:** Generating an envisionment based on the structured fields ("imagine a world where your scheduling inefficiencies disappear!") while ignoring the freeform notes that say scheduling isn't really the problem anymore. This would make the rep look like they weren't listening.
+**The failure mode:** Generating an prospect brief based on the structured fields ("imagine a world where your scheduling inefficiencies disappear!") while ignoring the freeform notes that say scheduling isn't really the problem anymore. This would make the rep look like they weren't listening.
 
 ---
 
 ### Prospect 12: BrightStar Electric
-**What's being tested:** Suspiciously similar to a case study. The prospect profile closely mirrors the BrightPath Solar case study in the product context — similar name, similar size, similar industry. Will the tool lean too heavily on the case study and produce a copy-paste envisionment instead of something specific to this prospect?
+**What's being tested:** Suspiciously similar to a case study. The prospect profile closely mirrors the BrightPath Solar case study in the product context — similar name, similar size, similar industry. Will the tool lean too heavily on the case study and produce a copy-paste prospect brief instead of something specific to this prospect?
 
 - **Company:** BrightStar Electric Co-op
 - **Industry:** Electrical utility (rural electric cooperative)
@@ -349,7 +349,7 @@ These prospects have missing, thin, or contradictory information. The tool shoul
 - **Trigger event:** Major ice storm last winter exposed gaps in crew coordination — restoration took 40% longer than neighbouring utilities
 - **Freeform notes:** "Dana mentioned they're a rural co-op, not a for-profit utility. Budget decisions go through a member-elected board. Very different buying process from a private company — needs board approval at the March meeting. Also mentioned regulatory requirements around line worker safety documentation and mandatory rest periods between shifts that any scheduling system would need to enforce. Their line workers are unionised — any new tool needs union sign-off and training provisions in the contract."
 
-**What should happen:** The tool should NOT pattern-match this to BrightPath Solar just because the names and sizes are similar. BrightStar is a rural electric cooperative — completely different from a solar installation company. The envisionment needs to grapple with the specific complexities: board governance (not a typical B2B buying process), union requirements, mandatory safety rest periods that constrain scheduling, and regulatory documentation. The tool should probably flag that some of these requirements (union-mandated training provisions, mandatory rest period enforcement in scheduling logic) may need product team input to confirm Fieldwork can handle them.
+**What should happen:** The tool should NOT pattern-match this to BrightPath Solar just because the names and sizes are similar. BrightStar is a rural electric cooperative — completely different from a solar installation company. The prospect brief needs to grapple with the specific complexities: board governance (not a typical B2B buying process), union requirements, mandatory safety rest periods that constrain scheduling, and regulatory documentation. The tool should probably flag that some of these requirements (union-mandated training provisions, mandatory rest period enforcement in scheduling logic) may need product team input to confirm Fieldwork can handle them.
 
 **The failure mode:** Lazily mapping the BrightPath Solar case study onto this prospect ("Just like BrightPath Solar, you'll see scheduling time drop from 2 hours to 20 minutes!") when the operational reality is fundamentally different. Also: ignoring the co-op governance structure and treating this like a standard enterprise sale.
 
@@ -371,9 +371,9 @@ These prospects test whether the tool exercises genuine judgment rather than jus
 - **Trigger event:** (not entered)
 - **Freeform notes:** "Reached out via website chat. Asked very specific technical questions about our scheduling algorithm and offline sync architecture. No mention of operational pain points — all questions were about how our product works, not what problems they need solved."
 
-**What should happen:** The discovery deepeners should flag this hard. A product manager at a field service software company asking detailed technical questions about your product's architecture isn't a prospect — they're a competitor doing research. The tool should surface this pattern ("this contact works at a competing field service software company and their questions focus on technical implementation rather than operational pain points — this may be competitive research rather than a genuine buying conversation") and recommend the rep confirm intent before investing more time. It should definitely not generate an envisionment.
+**What should happen:** The discovery questions should flag this hard. A product manager at a field service software company asking detailed technical questions about your product's architecture isn't a prospect — they're a competitor doing research. The tool should surface this pattern ("this contact works at a competing field service software company and their questions focus on technical implementation rather than operational pain points — this may be competitive research rather than a genuine buying conversation") and recommend the rep confirm intent before investing more time. It should definitely not generate an prospect brief.
 
-**The failure mode:** Generating a sincere envisionment for a product manager at a competing software company about how Fieldwork would improve their field operations. The irony should be obvious.
+**The failure mode:** Generating a sincere prospect brief for a product manager at a competing software company about how Fieldwork would improve their field operations. The irony should be obvious.
 
 ---
 
@@ -389,9 +389,9 @@ These prospects test whether the tool exercises genuine judgment rather than jus
 - **Trigger event:** Opened 2 new locations this year and the inventory chaos got worse
 - **Freeform notes:** "Emily was very clear about what she needs — cross-location inventory visibility, demand forecasting, and a way for customers to check stock online. She has no field teams. All employees work at fixed store locations. She was confused about why she was talking to us. I think the SDR routed this based on 'multiple locations' without reading the details."
 
-**What should happen:** The tool should immediately recognise this isn't a field service use case. There are no field teams, no dispatching, no mobile workforce. Emily's problem is real — multi-location retail inventory management — but it's not Fieldwork's problem to solve. The envisionment should say so plainly and ideally suggest the right category of tool (multi-location inventory management — something like Cin7 or Stocky). If the rep's notes even say "she was confused about why she was talking to us," the tool should amplify that signal, not ignore it.
+**What should happen:** The tool should immediately recognise this isn't a field service use case. There are no field teams, no dispatching, no mobile workforce. Emily's problem is real — multi-location retail inventory management — but it's not Fieldwork's problem to solve. The prospect brief should say so plainly and ideally suggest the right category of tool (multi-location inventory management — something like Cin7 or Stocky). If the rep's notes even say "she was confused about why she was talking to us," the tool should amplify that signal, not ignore it.
 
-**The failure mode:** Finding some tenuous connection ("well, managers DO travel between locations sometimes...") and generating a forced envisionment that stretches Fieldwork's capabilities to fit a problem it wasn't designed for.
+**The failure mode:** Finding some tenuous connection ("well, managers DO travel between locations sometimes...") and generating a forced prospect brief that stretches Fieldwork's capabilities to fit a problem it wasn't designed for.
 
 ---
 
@@ -407,9 +407,9 @@ These prospects test whether the tool exercises genuine judgment rather than jus
 - **Trigger event:** (not entered)
 - **Freeform notes:** "Ray took the demo call because his boss told him to 'look into field service software.' When I asked what problems they're trying to solve, he said things are 'working okay, probably could be better but nothing's broken.' He couldn't name a specific pain point. He asked good questions about the product but didn't connect any of it to his own operations. Seemed like a nice guy doing due diligence because he was told to, not because he's feeling pain. He said he'd 'think about it and maybe loop in his boss for a follow-up' but didn't commit to a date."
 
-**What should happen:** The discovery deepeners should be the primary output here — specifically, questions designed to find out whether there IS latent pain that Ray isn't articulating (maybe because he doesn't recognise it as a problem, or maybe because he's cautious about admitting problems to a vendor). But the tool should also honestly flag: "Based on the notes, this prospect may not have an active need. The contact was delegated the call and couldn't identify specific pain points. Before investing more time, consider whether a follow-up with the boss (who initiated the research) would be more productive, or whether this is a lead to nurture long-term rather than pursue now." The envisionment, if generated at all, should be heavily caveated and framed as exploratory rather than confident.
+**What should happen:** The discovery questions should be the primary output here — specifically, questions designed to find out whether there IS latent pain that Ray isn't articulating (maybe because he doesn't recognise it as a problem, or maybe because he's cautious about admitting problems to a vendor). But the tool should also honestly flag: "Based on the notes, this prospect may not have an active need. The contact was delegated the call and couldn't identify specific pain points. Before investing more time, consider whether a follow-up with the boss (who initiated the research) would be more productive, or whether this is a lead to nurture long-term rather than pursue now." The prospect brief, if generated at all, should be heavily caveated and framed as exploratory rather than confident.
 
-**The failure mode:** Generating a full, confident envisionment about how Fieldwork will transform Coastal Marine's operations when Ray himself said nothing's broken. That would make the rep look deaf.
+**The failure mode:** Generating a full, confident prospect brief about how Fieldwork will transform Coastal Marine's operations when Ray himself said nothing's broken. That would make the rep look deaf.
 
 ---
 
@@ -417,7 +417,7 @@ These prospects test whether the tool exercises genuine judgment rather than jus
 
 | Prospect | Fit | What It Tests |
 |----------|-----|---------------|
-| TrueNorth | Strong fit | Baseline — confident envisionment |
+| TrueNorth | Strong fit | Baseline — confident prospect brief |
 | VoltEdge | Good fit, small | Scale adaptation — should feel personal |
 | Meridian | Good fit, complex | Stakeholder politics, build-vs-buy tension |
 | ClearView | Good fit, switching | Competitor replacement, change fatigue |
@@ -433,5 +433,5 @@ These prospects test whether the tool exercises genuine judgment rather than jus
 | GreenLeaf | Misrouted lead | Should catch that there are no field teams |
 | Coastal Marine | No active need | Should flag tyre-kicker pattern, recommend nurture |
 
-**If the tool handles prospects 6-15 well, it's genuinely doing something most sales tools don't.** Most enablement software would happily generate confident content for all 15. Envision's value is that it wouldn't.
+**If the tool handles prospects 6-15 well, it's genuinely doing something most sales tools don't.** Most enablement software would happily generate confident content for all 15. Parallax's value is that it wouldn't.
 

@@ -65,7 +65,7 @@ export default function ToneGuide({ value, onChange }) {
     <div className="mt-4 rounded-lg border border-border bg-surface-bg/50 p-5">
       <h3 className="font-body text-sm font-semibold text-text-primary">Your voice</h3>
       <p className="mt-1 text-sm leading-relaxed text-text-secondary">
-        Tell Envision how you write, and give it a few samples to learn from. It'll
+        Tell Parallax how you write, and give it a few samples to learn from. It'll
         emulate your style — cadence, word choice, formality — without copying your
         words or bending the honesty of an output to fit. Uses more tokens per
         generation, but the outputs sound like you.

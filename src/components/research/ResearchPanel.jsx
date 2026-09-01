@@ -75,7 +75,7 @@ export default function ResearchPanel({ prospect, onSave }) {
             Research enrichment
           </h2>
           <p className="mt-1 text-sm leading-relaxed text-text-secondary">
-            Envision researches their industry, company, and likely pain points.
+            Parallax researches their industry, company, and likely pain points.
             Review each finding and accept what's useful — accepted findings feed
             every output you generate.
           </p>

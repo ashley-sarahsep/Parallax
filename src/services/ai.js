@@ -1,14 +1,14 @@
 /**
- * ai.js — the boundary between Envision and the Claude API.
+ * ai.js — the boundary between Parallax and the Claude API.
  *
  * Phase 1 is a client-only app, so the user supplies their own Claude API key
  * (entered in Settings, stored in localStorage) and we call the API directly
  * from the browser with `dangerouslyAllowBrowser: true`. This is a conscious,
- * documented trade-off for solo/portfolio use — see docs/envision-spec.md §9.6.
+ * documented trade-off for solo/portfolio use — see docs/parallax-spec.md §9.6.
  * In Phase 2 the key moves server-side and this file talks to a proxy instead;
  * callers of getClient()/generation helpers won't need to change.
  *
- * Generation helpers (envisionment, talking points, etc.) live here too as the
+ * Generation helpers (prospect brief, talking points, etc.) live here too as the
  * flows are built out (build order steps 4–6). For now this module owns key
  * storage, the client factory, and a connection test used by Settings.
  */
@@ -195,7 +195,7 @@ export function isSupportedDocument(file) {
   return /pdf$/i.test(type) || /\.pdf$/i.test(name) || TEXT_LIKE.test(name);
 }
 
-// ── Streaming generation (Envisionment + other outputs, steps 5–6) ─────────
+// ── Streaming generation (Prospect Brief + other outputs, steps 5–6) ─────────
 
 /**
  * Stream a generation into the UI. All AI generation streams (architecture
@@ -238,7 +238,7 @@ export async function streamGeneration({ system, user, maxTokens = 4000, onChunk
 // ── CSV / spreadsheet column mapping (Flow 2b) ─────────────────────────────
 
 /**
- * Ask Claude to map spreadsheet columns to Envision prospect fields. Returns a
+ * Ask Claude to map spreadsheet columns to Parallax prospect fields. Returns a
  * mapping keyed by header; the rep reviews and can override every entry before
  * import. Throws if no key is configured — callers fall back to the keyword
  * heuristic in that case.

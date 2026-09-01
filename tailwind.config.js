@@ -4,7 +4,7 @@
  * semantic class names (bg-surface-card, text-secondary, etc.) and the actual
  * colors/spacing resolve through CSS custom properties — so the whole visual
  * identity can be re-skinned by editing tokens.css alone, without touching
- * component code. See docs/envision-spec.md §9.7.
+ * component code. See docs/parallax-spec.md §9.7.
  */
 export default {
   content: ['./index.html', './src/**/*.{js,jsx}'],

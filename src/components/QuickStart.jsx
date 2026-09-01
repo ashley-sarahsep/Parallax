@@ -42,7 +42,7 @@ export default function QuickStart() {
     {
       done: hasProduct,
       title: 'Set up your product',
-      body: 'Upload your value sheet, deck, or sales docs and let Envision pull out your value props, differentiators, and proof points. Then review what it found for accuracy and add anything it missed — the richer this is, the more specific every output.',
+      body: 'Upload your value sheet, deck, or sales docs and let Parallax pull out your value props, differentiators, and proof points. Then review what it found for accuracy and add anything it missed — the richer this is, the more specific every output.',
       actions: [['Product setup', '/product', hasProduct ? 'secondary' : 'primary']],
     },
     {
@@ -57,7 +57,7 @@ export default function QuickStart() {
     {
       done: false,
       title: 'Generate and sell better',
-      body: 'Open a prospect and generate the envisionment, demo talking points, a follow-up one-pager, and discovery deepeners — outputs that help you understand their world, not just pitch at it. Run research first to enrich what you know.',
+      body: 'Open a prospect and generate the prospect brief, demo talking points, a follow-up one-pager, and discovery questions — outputs that help you understand their world, not just pitch at it. Run research first to enrich what you know.',
       actions: hasProspects
         ? [['Go to your prospects', '/', 'secondary']]
         : [],
@@ -68,12 +68,12 @@ export default function QuickStart() {
     <div>
       <header className="mb-8">
         <h1 className="font-body text-2xl font-semibold tracking-tight">
-          Welcome to Envision
+          Welcome to Parallax
         </h1>
         <p className="mt-2 max-w-xl text-sm leading-relaxed text-text-secondary">
-          Envision helps you step into a prospect's shoes and show them what their
-          world looks like with your product in it. Four steps to your first output —
-          you can always come back to this from the sidebar.
+          Parallax shifts your perspective so you sell from your prospect's — seeing
+          your own product the way they do. Four steps to your first brief — you can
+          always come back to this from the sidebar.
         </p>
       </header>
 

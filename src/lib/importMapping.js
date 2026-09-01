@@ -5,10 +5,10 @@
  * names ("Account", "Company", "Org"). Claude maps columns for them (see
  * services/ai.js → mapSpreadsheetColumns), but this module owns the target
  * fields, a keyword heuristic used as a no-key fallback, and the translation of
- * a mapped row into an Envision prospect record.
+ * a mapped row into an Parallax prospect record.
  *
  * Deliberately, import does NOT fabricate the deep context (pain points, trigger
- * events) that make an envisionment specific — it brings in what the sheet has
+ * events) that make an prospect brief specific — it brings in what the sheet has
  * and flags what's thin, so the rep knows which prospects still need a
  * conversation before the AI can help (spec Flow 2b).
  */
@@ -148,7 +148,7 @@ export function buildProspectFromRow(row, mapping, productId = null) {
   return { ...data, productId };
 }
 
-/** True when a prospect is too thin to produce a good envisionment yet. */
+/** True when a prospect is too thin to produce a good prospect brief yet. */
 export function needsMoreContext(prospect) {
   const hasPain = (prospect.painPoints || []).length > 0;
   const hasTrigger = String(prospect.triggerEvent || '').trim() !== '';

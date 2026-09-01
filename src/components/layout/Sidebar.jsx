@@ -29,7 +29,7 @@ export default function Sidebar() {
       {/* Wordmark */}
       <div className="px-5 py-5">
         <NavLink to="/" className="font-body text-lg font-semibold tracking-tight">
-          Envision
+          Parallax
         </NavLink>
       </div>
 

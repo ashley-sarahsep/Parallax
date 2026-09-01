@@ -1,13 +1,13 @@
 /**
  * Sales framework vocabulary (spec §4.7). Phase 1 is prompt-level: the team
  * picks the methodology they sell with, and it's injected into the system
- * prompt so every output adapts — the discovery deepeners map to it most
+ * prompt so every output adapts — the discovery questions map to it most
  * directly. UI field-relabeling, qualification scoring, and playbook upload
  * are Phase 2.
  *
  * Frameworks are grouped by what they control (spec §4.7):
  *   - qualification → how we know a deal is real
- *   - discovery     → how we uncover what matters (shapes the deepeners most)
+ *   - discovery     → how we uncover what matters (shapes the discovery questions most)
  *   - messaging     → how we position and communicate (shapes the narrative)
  *
  * Each entry carries a `blurb` (shown under the picker so a rep who doesn't
@@ -65,7 +65,7 @@ export const FRAMEWORK_META = {
   sandler: {
     blurb: 'Pain, Budget, Decision. Qualifies out early; mutual respect.',
     guidance:
-      'The team sells with Sandler. Center genuine Pain, be willing to qualify out honestly, and surface gaps around Budget and the Decision process. This aligns with Envision’s honesty-over-persuasion stance.',
+      'The team sells with Sandler. Center genuine Pain, be willing to qualify out honestly, and surface gaps around Budget and the Decision process. This aligns with Parallax’s honesty-over-persuasion stance.',
   },
   spiced: {
     blurb: 'Situation, Pain, Impact, Critical Event, Decision.',
@@ -76,12 +76,12 @@ export const FRAMEWORK_META = {
   spin: {
     blurb: 'Situation, Problem, Implication, Need-Payoff. Lets the prospect build the case for change.',
     guidance:
-      'The team runs SPIN discovery. Structure discovery questions as a progression — Situation, then Problem, then Implication, then Need-Payoff — so the prospect builds the case for change themselves. Deepeners should especially push past stated Problems into their Implications.',
+      'The team runs SPIN discovery. Structure discovery questions as a progression — Situation, then Problem, then Implication, then Need-Payoff — so the prospect builds the case for change themselves. Discovery questions should especially push past stated Problems into their Implications.',
   },
   'gap-selling': {
-    blurb: 'Current State, Future State, Gap. Envision’s philosophical twin.',
+    blurb: 'Current State, Future State, Gap. Parallax’s philosophical twin.',
     guidance:
-      'The team runs Gap Selling. Make the Current State → Future State gap explicit; the envisionment IS the gap made visible. Deepeners should sharpen a vague Future State and quantify the cost of the current one.',
+      'The team runs Gap Selling. Make the Current State → Future State gap explicit; the prospect brief IS the gap made visible. Discovery questions should sharpen a vague Future State and quantify the cost of the current one.',
   },
   // Messaging
   challenger: {

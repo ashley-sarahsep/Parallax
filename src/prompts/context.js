@@ -3,7 +3,7 @@
  * text blocks for prompts.
  *
  * Two jobs, shared across every generation type (so the product's context reads
- * the same whether it's feeding an envisionment or a one-pager):
+ * the same whether it's feeding an prospect brief or a one-pager):
  *   - productContextBlock() → goes in the SYSTEM prompt (stable across prospects)
  *   - prospectContextBlock() → goes in the USER prompt (specific per generation)
  *

@@ -1,5 +1,5 @@
 /**
- * Shared text inputs. Envision's context entry should feel like taking notes,
+ * Shared text inputs. Parallax's context entry should feel like taking notes,
  * not filling out a CRM (spec §7 / builder context — Design Sensibility), so the
  * guidance lives in the placeholder and the label is a quiet caption above the
  * field rather than a bold form label. One place to restyle every input.

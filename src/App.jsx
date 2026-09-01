@@ -15,11 +15,11 @@ import ProductSetup from './pages/ProductSetup';
 import ProspectNew from './pages/ProspectNew';
 import ProspectImport from './pages/ProspectImport';
 import ProspectDetail from './pages/ProspectDetail';
-import Envisionment from './pages/Envisionment';
+import Brief from './pages/Brief';
 import TalkingPoints from './pages/TalkingPoints';
 import Script from './pages/Script';
 import OnePager from './pages/OnePager';
-import Deepeners from './pages/Deepeners';
+import Questions from './pages/Questions';
 import Placeholder from './pages/Placeholder';
 
 export default function App() {
@@ -36,11 +36,11 @@ export default function App() {
 
         <Route path="prospect/:id" element={<ProspectDetail />} />
 
-        <Route path="prospect/:id/envision" element={<Envisionment />} />
+        <Route path="prospect/:id/brief" element={<Brief />} />
         <Route path="prospect/:id/talking-points" element={<TalkingPoints />} />
         <Route path="prospect/:id/script" element={<Script />} />
         <Route path="prospect/:id/one-pager" element={<OnePager />} />
-        <Route path="prospect/:id/deepeners" element={<Deepeners />} />
+        <Route path="prospect/:id/questions" element={<Questions />} />
 
         <Route path="settings" element={<Settings />} />
 

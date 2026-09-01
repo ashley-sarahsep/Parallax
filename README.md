@@ -1,13 +1,13 @@
-# Envision
+# Parallax
 
 A sales enablement tool that helps B2B sales reps bridge the empathy gap between
 their product expertise and a prospect's reality. It generates prospect-specific
-narratives ("envisionments") that show a prospect what their world looks like
+narratives ("prospect briefs") that show a prospect what their world looks like
 after adopting the product — in their language, about their workflows, with their
 pain points resolved in concrete terms.
 
-See [`docs/envision-spec.md`](docs/envision-spec.md) for the full product
-specification and [`docs/envision-builder-context.md`](docs/envision-builder-context.md)
+See [`docs/parallax-spec.md`](docs/parallax-spec.md) for the full product
+specification and [`docs/parallax-builder-context.md`](docs/parallax-builder-context.md)
 for the philosophy and quality standards that guide implementation. Project
 conventions live in [`CLAUDE.md`](CLAUDE.md).
 
@@ -59,11 +59,11 @@ Following the build order in `CLAUDE.md`:
    Outputs tabs), context that compounds over time.
 4. ✅ **Research enrichment** — three parallel web searches, findings streamed in
    as accept / edit / dismiss cards.
-5. ✅ **Envisionment generation** — streaming into a TipTap editor, reading view
+5. ✅ **Prospect Brief generation** — streaming into a TipTap editor, reading view
    first with edit-on-click, version history.
 6. ✅ **Other outputs** — demo talking points, follow-up one-pager, discovery
-   deepeners (talking points and one-pager use the envisionment as context;
-   deepeners deliberately do not).
+   discovery questions (talking points and one-pager use the prospect brief as context;
+   discovery questions deliberately do not).
 
 ## Branching workflow
 

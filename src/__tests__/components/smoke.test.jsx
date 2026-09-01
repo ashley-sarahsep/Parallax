@@ -20,12 +20,12 @@ function renderApp(route = '/') {
 describe('screen smoke tests', () => {
   it('empty dashboard leads with the quick-start guide', async () => {
     renderApp('/');
-    expect(await screen.findByText(/Welcome to Envision/i)).toBeInTheDocument();
+    expect(await screen.findByText(/Welcome to Parallax/i)).toBeInTheDocument();
   });
 
   it('quick-start page renders', async () => {
     renderApp('/welcome');
-    expect(await screen.findByText(/Welcome to Envision/i)).toBeInTheDocument();
+    expect(await screen.findByText(/Welcome to Parallax/i)).toBeInTheDocument();
   });
 
   it('product setup renders with the sales-framework picker', async () => {
@@ -72,18 +72,18 @@ describe('output pages', () => {
     expect(await screen.findByText(/Generate demo script/i)).toBeInTheDocument();
   });
 
-  it('envisionment page nudges the rep to run research when none is accepted', async () => {
+  it('prospect brief page nudges the rep to run research when none is accepted', async () => {
     const p = await storage.prospects.create({ companyName: 'Lakeside' });
-    renderApp(`/prospect/${p.id}/envision`);
+    renderApp(`/prospect/${p.id}/brief`);
     expect(await screen.findByRole('link', { name: /Run research/i })).toBeInTheDocument();
   });
 
-  it('envisionment page confirms accepted research is feeding the output', async () => {
+  it('prospect brief page confirms accepted research is feeding the output', async () => {
     const p = await storage.prospects.create({
       companyName: 'Lakeside',
       researchAccepted: { a: { id: 'a', title: 'x', summary: 'y' } },
     });
-    renderApp(`/prospect/${p.id}/envision`);
+    renderApp(`/prospect/${p.id}/brief`);
     expect(await screen.findByText(/accepted research finding/i)).toBeInTheDocument();
     expect(screen.queryByRole('link', { name: /Run research/i })).not.toBeInTheDocument();
   });

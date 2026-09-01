@@ -1,5 +1,5 @@
 /**
- * Demo talking points (build order step 6). Generated WITH the envisionment as
+ * Demo talking points (build order step 6). Generated WITH the prospect brief as
  * context so the demo and the narrative tell one story.
  */
 import OutputPage from '../components/outputs/OutputPage';
@@ -12,7 +12,7 @@ export default function TalkingPoints() {
       title="Demo talking points"
       description="A demo guide organized around this prospect's pain points — which features to show, how to describe them in their language, and how to handle the objections they're likely to raise."
       buildUserPrompt={(p, extra) => buildTalkingPointsPrompt(p, extra)}
-      dependsOn="envisionment"
+      dependsOn="prospect-brief"
       relatedLink={{ to: 'script', label: 'Generate demo script' }}
     />
   );
