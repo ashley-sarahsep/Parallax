@@ -10,9 +10,10 @@
 import { useMemo, useState } from 'react';
 import Button from '../common/Button';
 import FindingCard from './FindingCard';
-import { hasApiKey, providerSupportsResearch, getProviderId } from '../../services/ai';
+import ManualFinding from './ManualFinding';
+import { hasApiKey, hasResearchKey, getProviderId } from '../../services/ai';
 import { getProvider } from '../../lib/providers';
-import { runResearch, applicableResearchTasks } from '../../services/research';
+import { runResearch, runSourceResearch, applicableResearchTasks } from '../../services/research';
 import { RESEARCH_TYPES } from '../../prompts/research';
 
 const TASK_LABEL = Object.fromEntries(RESEARCH_TYPES.map((t) => [t.type, t.label]));
@@ -24,9 +25,17 @@ export default function ResearchPanel({ prospect, onSave }) {
   const [errors, setErrors] = useState({}); // { [type]: message }
   const [hasRun, setHasRun] = useState(false);
 
+  // Paste-sources research (works on any provider — no web search).
+  const [sourceText, setSourceText] = useState('');
+  const [sourceRunning, setSourceRunning] = useState(false);
+  const [sourceError, setSourceError] = useState(null);
+
   const keyed = hasApiKey();
-  const canResearch = keyed && providerSupportsResearch();
-  const providerLabel = getProvider(getProviderId()).label;
+  // Research runs on Anthropic regardless of the generation provider (hybrid).
+  const canResearch = hasResearchKey();
+  const activeProvider = getProvider(getProviderId());
+  const providerLabel = activeProvider.label;
+  const researchOnAnotherProvider = canResearch && activeProvider.id !== 'anthropic';
   const tasks = useMemo(() => applicableResearchTasks(prospect), [prospect]);
   const acceptedList = useMemo(
     () => Object.values(prospect.researchAccepted || {}),
@@ -68,6 +77,35 @@ export default function ResearchPanel({ prospect, onSave }) {
     await onSave({ researchAccepted: next });
   }
 
+  // Paste-sources research — provider-agnostic (no web search). Findings land in
+  // the same pending list for the usual accept / edit / dismiss review.
+  async function runFromSources() {
+    if (!sourceText.trim() || sourceRunning) return;
+    setSourceRunning(true);
+    setSourceError(null);
+    setHasRun(true);
+    try {
+      const findings = await runSourceResearch(prospect, sourceText);
+      if (findings.length) {
+        setPending((prev) => [...prev, ...findings]);
+        setSourceText('');
+      } else {
+        setSourceError("No findings in that text — try a richer source, or add one by hand below.");
+      }
+    } catch (err) {
+      setSourceError(err?.message || 'Could not read that text.');
+    } finally {
+      setSourceRunning(false);
+    }
+  }
+
+  // Manual findings are the rep's own input — accept straight into context.
+  async function addManual(finding) {
+    const entry = { id: crypto.randomUUID(), type: 'manual', ...finding };
+    const next = { ...(prospect.researchAccepted || {}), [entry.id]: entry };
+    await onSave({ researchAccepted: next });
+  }
+
   const anyErrors = Object.keys(errors).length > 0;
 
   return (
@@ -92,18 +130,18 @@ export default function ResearchPanel({ prospect, onSave }) {
         </Button>
       </div>
 
-      {!keyed && (
+      {!canResearch && (
         <p className="mt-3 rounded-md bg-accent-soft px-3 py-2 text-sm text-accent-strong">
-          Add your API key in Settings to run research.
+          Live web research runs on an Anthropic key — it's the only provider with
+          built-in search. Add one in Settings to enrich prospects automatically;
+          {keyed ? ` generation keeps running on ${providerLabel}.` : ' you can set your generation provider separately.'}{' '}
+          Or paste sources / add findings by hand below — those work on any provider.
         </p>
       )}
 
-      {keyed && !providerSupportsResearch() && (
-        <p className="mt-3 rounded-md bg-warning-soft px-3 py-2 text-sm text-warning">
-          {providerLabel} has no built-in web search, so automatic research is
-          off. Switch to Anthropic in Settings to enrich prospects — or add
-          findings by hand below. Everything else (briefs, talking points,
-          scripts) still works on {providerLabel}.
+      {researchOnAnotherProvider && (
+        <p className="mt-3 text-xs text-text-muted">
+          Research runs on your Anthropic key; {providerLabel} handles generation.
         </p>
       )}
 
@@ -160,14 +198,57 @@ export default function ResearchPanel({ prospect, onSave }) {
         </div>
       )}
 
-      {/* Honest empty state after a run that surfaced nothing new */}
-      {hasRun && !running && pending.length === 0 && !anyErrors && (
+      {/* Honest empty state after an automatic run that surfaced nothing new */}
+      {hasRun && !running && !sourceRunning && !sourceError && pending.length === 0 && !anyErrors && (
         <p className="mt-4 text-sm text-text-secondary">
           Nothing new to review right now. That's an honest result — the web may
           not have specifics on this company yet. Try again after adding more
           context, or move on.
         </p>
       )}
+
+      {/* Add context another way — both provider-agnostic */}
+      <div className="mt-6 border-t border-border pt-5">
+        <p className="text-xs font-semibold uppercase tracking-wide text-text-muted">
+          Add context another way
+        </p>
+
+        {/* Paste a source and let the active provider extract findings */}
+        <div className="mt-3">
+          <label className="block text-sm font-medium text-text-primary">
+            Research from pasted text
+          </label>
+          <p className="mb-2 mt-0.5 text-xs leading-relaxed text-text-muted">
+            Paste a company About page, a news article, a LinkedIn blurb, or call
+            notes — Parallax reads it and pulls out findings. No web search, so it
+            works on any provider ({providerLabel}).
+          </p>
+          <textarea
+            rows={4}
+            value={sourceText}
+            onChange={(e) => setSourceText(e.target.value)}
+            placeholder="Paste source text here…"
+            className="w-full rounded-md border border-border bg-surface-card px-3 py-2 text-sm leading-relaxed text-text-primary placeholder:text-text-muted focus:border-accent focus:outline-none focus:ring-2 focus:ring-accent/25"
+          />
+          <div className="mt-2 flex items-center gap-3">
+            <Button
+              intent="secondary"
+              size="sm"
+              onClick={runFromSources}
+              disabled={!keyed || sourceRunning || !sourceText.trim()}
+            >
+              {sourceRunning ? 'Reading…' : 'Find in text'}
+            </Button>
+            {!keyed && (
+              <span className="text-xs text-text-muted">Add an API key in Settings first.</span>
+            )}
+            {sourceError && <span className="text-sm text-red-700">{sourceError}</span>}
+          </div>
+        </div>
+
+        {/* Add a finding by hand — always available, any provider */}
+        <ManualFinding onAdd={addManual} />
+      </div>
 
       {/* Accepted findings */}
       {acceptedList.length > 0 && (

@@ -276,16 +276,25 @@ export function prospectContextBlock(prospect) {
     );
   }
 
-  // Accepted research findings — folded in as part of what we know.
+  // Accepted research findings — folded in as part of what we know, each tagged
+  // with how far it can be trusted. "unverified" items are company-specific
+  // claims the research wasn't sure of: treat them as leads to confirm, never as
+  // stated fact, and surface them in the brief's "verify" / assumptions areas.
   const research = Object.values(prospect.researchAccepted || {});
   if (research.length) {
+    const tag = (c) =>
+      c === 'confirmed' ? 'confirmed' : c === 'unverified' ? 'UNVERIFIED — needs checking' : 'inferred';
     sections.push(
-      'RESEARCH (rep-reviewed and accepted; mark anything you lean on as an assumption if it is inferred):\n' +
+      'RESEARCH (rep-reviewed and accepted). Each finding is tagged by confidence: ' +
+        'treat "confirmed" as fact, hedge "inferred" as a pattern, and present anything ' +
+        '"UNVERIFIED" only as something to confirm with the prospect — never as established fact:\n' +
         research
-          .map(
-            (r) =>
-              `- [${r.confidence === 'confirmed' ? 'confirmed' : 'inferred'}] ${r.title}: ${r.summary}`,
-          )
+          .map((r) => {
+            const caveat = String(r.caveat || '').trim();
+            return `- [${tag(r.confidence)}] ${r.title}: ${r.summary}${
+              caveat ? ` (verify: ${caveat})` : ''
+            }`;
+          })
           .join('\n'),
     );
   }

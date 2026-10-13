@@ -15,10 +15,41 @@ const TYPE_LABELS = {
   company: 'Company',
   painpoints: 'Pain point',
   competitive: 'Competitive',
+  source: 'From source',
+  manual: 'Added by you',
 };
 
 function looksLikeUrl(s) {
   return /^https?:\/\//i.test(s);
+}
+
+// Confidence badge styling — "unverified" is the accuracy flag: a dusk "Verify"
+// pill that stays on the card even once accepted, so an uncertain claim never
+// quietly reads as fact.
+const CONFIDENCE_BADGE = {
+  confirmed: { label: 'Confirmed', className: 'bg-accent-soft text-accent-strong' },
+  inferred: { label: 'Inferred', className: 'bg-surface-bg text-text-muted' },
+  unverified: { label: '⚠ Verify', className: 'bg-warning-soft text-warning' },
+};
+
+function ConfidenceBadge({ confidence }) {
+  const b = CONFIDENCE_BADGE[confidence] || CONFIDENCE_BADGE.inferred;
+  return (
+    <span className={`rounded px-1.5 py-0.5 text-[11px] font-medium ${b.className}`}>
+      {b.label}
+    </span>
+  );
+}
+
+/** The "check this before you rely on it" note on an unverified finding. */
+function Caveat({ finding }) {
+  if (finding.confidence !== 'unverified' && !finding.caveat) return null;
+  return (
+    <p className="mt-2 rounded-md border border-warning-border bg-warning-soft px-2.5 py-1.5 text-xs leading-relaxed text-warning">
+      <span className="font-semibold">Check before relying on this.</span>{' '}
+      {finding.caveat || "The research wasn't certain this is about this specific company."}
+    </p>
+  );
 }
 
 export default function FindingCard({ finding, accepted = false, onAccept, onDismiss, onRemove }) {
@@ -31,13 +62,19 @@ export default function FindingCard({ finding, accepted = false, onAccept, onDis
       <div className="rounded-lg border border-border bg-surface-card p-4">
         <div className="flex items-start justify-between gap-3">
           <div>
-            <span className="mb-1 inline-block rounded bg-surface-bg px-1.5 py-0.5 text-[11px] font-medium uppercase tracking-wide text-text-muted">
-              {TYPE_LABELS[finding.type] || 'Note'}
-            </span>
+            <div className="mb-1 flex items-center gap-1.5">
+              <span className="inline-block rounded bg-surface-bg px-1.5 py-0.5 text-[11px] font-medium uppercase tracking-wide text-text-muted">
+                {TYPE_LABELS[finding.type] || 'Note'}
+              </span>
+              {finding.confidence === 'unverified' && (
+                <ConfidenceBadge confidence={finding.confidence} />
+              )}
+            </div>
             <h4 className="font-body text-sm font-semibold text-text-primary">
               {finding.title}
             </h4>
             <p className="mt-1 text-sm leading-relaxed text-text-secondary">{finding.summary}</p>
+            <Caveat finding={finding} />
           </div>
           <button
             type="button"
@@ -57,15 +94,7 @@ export default function FindingCard({ finding, accepted = false, onAccept, onDis
         <span className="rounded bg-surface-bg px-1.5 py-0.5 text-[11px] font-medium uppercase tracking-wide text-text-muted">
           {TYPE_LABELS[finding.type] || 'Note'}
         </span>
-        <span
-          className={`rounded px-1.5 py-0.5 text-[11px] font-medium ${
-            finding.confidence === 'confirmed'
-              ? 'bg-accent-soft text-accent-strong'
-              : 'bg-surface-bg text-text-muted'
-          }`}
-        >
-          {finding.confidence === 'confirmed' ? 'Confirmed' : 'Inferred'}
-        </span>
+        <ConfidenceBadge confidence={finding.confidence} />
       </div>
 
       {editing ? (
@@ -97,6 +126,7 @@ export default function FindingCard({ finding, accepted = false, onAccept, onDis
         <>
           <h4 className="font-body text-sm font-semibold text-text-primary">{finding.title}</h4>
           <p className="mt-1 text-sm leading-relaxed text-text-secondary">{finding.summary}</p>
+          <Caveat finding={finding} />
           {finding.source && (
             <p className="mt-2 text-xs text-text-muted">
               Source:{' '}

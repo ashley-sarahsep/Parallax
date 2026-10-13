@@ -126,6 +126,16 @@ export function providerSupportsResearch(providerId = getProviderId()) {
   return Boolean(getProvider(providerId).supportsResearch);
 }
 
+/**
+ * Whether live web research is available at all — it runs on the Anthropic key
+ * regardless of which provider does generation (the hybrid model: generate on
+ * anything cheap, research on Anthropic since it's the only one with web
+ * search). True when an Anthropic key is saved.
+ */
+export function hasResearchKey() {
+  return Boolean(getApiKey('anthropic'));
+}
+
 /** The full active configuration, resolved for the client factory. */
 export function getActiveConfig() {
   const providerId = getProviderId();
@@ -172,6 +182,24 @@ export function getClient() {
     throw new Error(`No model selected for ${cfg.provider.label}. Choose one in Settings.`);
   }
   return { ...cfg, client: buildClient(cfg) };
+}
+
+/**
+ * The client for web research — always Anthropic, independent of the active
+ * generation provider (web_search is Anthropic-only). Throws a clear error when
+ * no Anthropic key is saved so the UI can route the rep to Settings.
+ */
+export function getResearchClient() {
+  const apiKey = getApiKey('anthropic');
+  if (!apiKey) {
+    throw new Error(
+      'Research needs an Anthropic key (the only provider with web search). Add one in Settings — you can still generate on your chosen provider.',
+    );
+  }
+  return {
+    client: buildClient({ family: 'anthropic', apiKey }),
+    model: getModel('anthropic') || MODEL,
+  };
 }
 
 // ── Low-level family-specific calls ─────────────────────────────────────────
@@ -421,6 +449,16 @@ export async function streamGeneration({ system, user, maxTokens = 4000, onChunk
     }
   }
   return full;
+}
+
+/**
+ * Non-streaming text generation on the ACTIVE provider. Used where we need a
+ * one-shot completion rather than a streamed one — e.g. extracting findings
+ * from pasted source text, which works on any provider (no web search).
+ */
+export async function generateText({ system, user, maxTokens = 3000 }) {
+  const { client, family, model } = getClient();
+  return completeText({ client, family, model, system, userContent: user, maxTokens });
 }
 
 // ── CSV / spreadsheet column mapping (Flow 2b) ─────────────────────────────
