@@ -120,4 +120,228 @@
     padding: 0.1em 0.35em;
     border-radius: 4px;
   }
+
+  /* ── Tables & comparison grids ──────────────────────────────────────────
+     Visual-learner win: parallel information laid side by side instead of in
+     prose. The "use tables & callouts" learning-style toggle renders here. */
+  .prose-reading table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 1.4em 0;
+    font-size: 0.95rem;
+    font-family: var(--font-body);
+  }
+  .prose-reading thead th {
+    text-align: left;
+    font-weight: 650;
+    font-size: 0.72rem;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: var(--text-secondary);
+    background: var(--surface-bg);
+    padding: 0.6em 0.8em;
+    border-bottom: 1.5px solid var(--border-strong);
+  }
+  .prose-reading tbody td {
+    padding: 0.6em 0.8em;
+    border-bottom: 1px solid var(--border-default);
+    vertical-align: top;
+    line-height: 1.5;
+  }
+  .prose-reading tbody tr:last-child td {
+    border-bottom: 0;
+  }
+  .prose-reading tbody tr:nth-child(even) {
+    background: color-mix(in srgb, var(--surface-bg) 55%, transparent);
+  }
+
+  /* ── Fit meter ──────────────────────────────────────────────────────────
+     The brief rates each product-to-pain connection (strong / partial /
+     rollout-challenge / weak). Rendered as a colored chip so a rep scans fit
+     at a glance instead of reading for it. */
+  .prose-reading .fit-line {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5em;
+  }
+  .prose-reading .fit-label {
+    font-family: var(--font-body);
+    font-size: 0.68rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+  }
+  .prose-reading .fit-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4em;
+    font-family: var(--font-body);
+    font-size: 0.8rem;
+    font-weight: 600;
+    line-height: 1;
+    padding: 0.3em 0.65em 0.3em 0.55em;
+    border-radius: var(--radius-pill);
+    border: 1px solid transparent;
+  }
+  .prose-reading .fit-dot {
+    width: 0.5em;
+    height: 0.5em;
+    border-radius: 50%;
+    background: currentColor;
+  }
+  .prose-reading .fit-strong {
+    color: var(--accent-strong);
+    background: var(--accent-soft);
+    border-color: color-mix(in srgb, var(--accent-strong) 25%, transparent);
+  }
+  .prose-reading .fit-partial {
+    color: var(--warning);
+    background: var(--warning-soft);
+    border-color: var(--warning-border);
+  }
+  .prose-reading .fit-challenge {
+    color: var(--warning);
+    background: var(--warning-soft);
+    border-color: var(--warning-border);
+  }
+  .prose-reading .fit-weak {
+    color: #9a3f1f;
+    background: #fbeadf;
+    border-color: #efc9b2;
+  }
+  .prose-reading .fit-neutral {
+    color: var(--text-secondary);
+    background: var(--surface-bg);
+    border-color: var(--border-default);
+  }
+
+  /* ── Inferred vs confirmed ──────────────────────────────────────────────
+     A wholly-italic block is inferred context (role/industry pattern), not a
+     stated fact. A dotted rule + quiet "inferred" tag makes epistemic status
+     visible — the trust layer a CRM never shows. */
+  .prose-reading .inferred {
+    position: relative;
+    border-left: 2px dotted var(--border-strong);
+    padding-left: 0.9em;
+    margin-left: -0.1em;
+  }
+  .prose-reading li.inferred {
+    list-style: none;
+    margin-left: -1.1em;
+  }
+  .prose-reading .inferred > em {
+    color: var(--text-secondary);
+  }
+  .prose-reading .inferred::after {
+    content: 'inferred';
+    display: inline-block;
+    margin-left: 0.5em;
+    font-family: var(--font-body);
+    font-style: normal;
+    font-size: 0.6rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    vertical-align: 0.15em;
+  }
+
+  /* ── PICTURE THIS card ──────────────────────────────────────────────────
+     The signature moment gets an eyebrow icon so it reads as the anchor of the
+     page, not a generic quote. */
+  .prose-reading blockquote.picture-this {
+    position: relative;
+    padding-top: 1.75em;
+  }
+  .prose-reading blockquote.picture-this::before {
+    content: '◐ picture this';
+    position: absolute;
+    top: 0.9em;
+    left: 1.75em;
+    font-family: var(--font-body);
+    font-size: 0.64rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--accent-strong);
+  }
+  .prose-reading blockquote.picture-this strong:first-child {
+    /* The inline "PICTURE THIS:" lead-in is stripped in enhancement, so the
+       eyebrow is the only accent — don't green-tint whatever bold word is now
+       first in the card. */
+    color: inherit;
+  }
+
+  /* ── Collapsible reader ─────────────────────────────────────────────────
+     Skim the headers, open what matters. Serves the "I read headers first" and
+     concise learners; thorough learners get it all open by default. */
+  .output-reader .reader-tldr {
+    margin-bottom: 1.5em;
+    padding: 1em 1.25em;
+    background: var(--accent-soft);
+    border-radius: var(--radius-lg);
+    font-size: 1rem;
+  }
+  .output-reader .reader-tldr > :last-child {
+    margin-bottom: 0;
+  }
+  .output-reader .reader-toolbar {
+    display: flex;
+    justify-content: flex-end;
+    margin-bottom: 0.25em;
+  }
+  .output-reader .reader-toolbar-btn {
+    font-family: var(--font-body);
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.03em;
+    color: var(--text-muted);
+    padding: 0.2em 0.4em;
+    border-radius: var(--radius-sm);
+  }
+  .output-reader .reader-toolbar-btn:hover {
+    color: var(--accent-strong);
+    background: var(--accent-soft);
+  }
+  .output-reader .reader-section {
+    border-top: 1px solid var(--border-default);
+  }
+  .output-reader .reader-section:first-of-type {
+    border-top: 0;
+  }
+  .output-reader .reader-section-head {
+    display: flex;
+    align-items: baseline;
+    gap: 0.5em;
+    width: 100%;
+    text-align: left;
+    cursor: pointer;
+  }
+  .output-reader .reader-section-head h2 {
+    border-bottom: 0;
+    padding-bottom: 0;
+    margin: 0.9em 0 0.5em;
+    flex: 1;
+  }
+  .output-reader .reader-chev {
+    font-family: var(--font-body);
+    font-size: 1.1rem;
+    line-height: 1;
+    color: var(--text-muted);
+    transition: transform 0.15s ease;
+    transform: translateY(0.1em);
+  }
+  .output-reader .reader-chev.is-open {
+    transform: translateY(0.1em) rotate(90deg);
+  }
+  .output-reader .reader-section-head:hover .reader-chev {
+    color: var(--accent-strong);
+  }
+  .output-reader .reader-section-body > :first-child {
+    margin-top: 0;
+  }
+  .output-reader .reader-section--glance .reader-section-body {
+    padding: 0.25em 0 0.75em;
+  }
 }

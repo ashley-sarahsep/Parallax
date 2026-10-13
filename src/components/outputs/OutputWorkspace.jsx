@@ -16,6 +16,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import Button from '../common/Button';
 import Editor from '../editor/Editor';
+import OutputReader from './OutputReader';
 import EmptyState from '../common/EmptyState';
 import { buildSystemPrompt } from '../../prompts/system';
 import { mdToHtml } from '../../lib/markdown';
@@ -224,7 +225,7 @@ export default function OutputWorkspace({
           {editing ? (
             <Editor key={`${current.id}:edit`} content={displayHtml} editable onChange={setDraftHtml} />
           ) : (
-            <Editor key={`${current.id}:read`} content={displayHtml} editable={false} />
+            <OutputReader html={displayHtml} density={product?.learningStyle?.density} />
           )}
           {!editing && (
             <p className="mt-6 border-t border-border pt-3 text-xs text-text-muted">
