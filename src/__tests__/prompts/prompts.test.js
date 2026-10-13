@@ -4,6 +4,8 @@ import { buildTalkingPointsPrompt } from '../../prompts/talking-points';
 import { buildOnePagerPrompt } from '../../prompts/one-pager';
 import { buildQuestionsPrompt } from '../../prompts/questions';
 import { buildScriptPrompt } from '../../prompts/script';
+import { buildSystemPrompt } from '../../prompts/system';
+import { learningStyleBlock } from '../../prompts/context';
 
 const prospect = { companyName: 'Lakeside Hospitality', industry: 'Hospitality' };
 
@@ -41,6 +43,49 @@ describe('discovery questions prompt', () => {
     const p = buildQuestionsPrompt(prospect);
     expect(p).toContain('## What you already have');
     expect(p).toMatch(/P1/);
+  });
+});
+
+describe('learning-style block (seller-as-learner)', () => {
+  it('is omitted entirely when the rep has set no preference', () => {
+    expect(learningStyleBlock({ name: 'Acme' })).toBeNull();
+    expect(
+      learningStyleBlock({
+        learningStyle: { structure: '', density: '', summaryFirst: false, useTables: false, notes: '' },
+      }),
+    ).toBeNull();
+    // ...and the system prompt is unchanged (no learning section leaks in).
+    expect(buildSystemPrompt({ name: 'Acme' })).not.toMatch(/HOW THIS REP LEARNS/);
+  });
+
+  it('emits directives for the chosen structure, density, and toggles', () => {
+    const b = learningStyleBlock({
+      learningStyle: {
+        structure: 'bullets',
+        density: 'concise',
+        summaryFirst: true,
+        useTables: true,
+        notes: 'I skim headers first',
+      },
+    });
+    expect(b).toMatch(/HOW THIS REP LEARNS/);
+    expect(b).toMatch(/bullet points/i);
+    expect(b).toMatch(/tight/i);
+    expect(b).toMatch(/TL;DR/);
+    expect(b).toMatch(/tables/i);
+    expect(b).toContain('I skim headers first');
+  });
+
+  it('keeps the format-over-substance guardrail', () => {
+    const b = learningStyleBlock({ learningStyle: { structure: 'tables' } });
+    expect(b).toMatch(/never override/i);
+    expect(b).toMatch(/caveat|honesty|assumption/i);
+  });
+
+  it('folds into the system prompt when set', () => {
+    const sys = buildSystemPrompt({ name: 'Acme', learningStyle: { density: 'thorough' } });
+    expect(sys).toMatch(/HOW THIS REP LEARNS/);
+    expect(sys).toMatch(/full depth/i);
   });
 });
 

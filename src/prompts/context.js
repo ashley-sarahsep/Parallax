@@ -60,6 +60,73 @@ function toneBlock(product) {
   return has(product.tone) ? `PREFERRED TONE: ${product.tone}` : null;
 }
 
+/**
+ * Render the rep's learning-style directive for the system prompt — the seller
+ * side of the audience. Parallax serves two audiences: the prospect (whose
+ * world the content describes) and the rep (who actually has to absorb these
+ * documents three minutes before a call). Tone governs HOW outputs sound; this
+ * governs HOW they are laid out, so the same brief lands differently for a rep
+ * who learns from scannable bullets than for one who learns from narrative
+ * flow. Reading is only one way people take in information, so it's framed
+ * around learning, not reading.
+ *
+ * Returns null when nothing is set, so the prompt is unchanged for reps who
+ * never open this (same opt-in convention as tone and frameworks). It is a
+ * FORMAT layer only: it never overrides an output's required sections, and the
+ * guardrail below forbids dropping a caveat or honesty flag to fit a format.
+ */
+export function learningStyleBlock(product) {
+  const rs = product?.learningStyle;
+  if (!rs) return null;
+
+  const lines = [];
+
+  const STRUCTURE = {
+    bullets:
+      'Structure: favor bullet points, lists, and scannable fragments over running paragraphs.',
+    paragraphs:
+      'Structure: favor short, broken-up paragraphs (2–3 sentences) with white space between them — avoid both long blocks and dense stacks of bullets.',
+    tables:
+      'Structure: favor tables and structured comparison grids wherever information has parallel parts (options, trade-offs, before/after, stakeholder-by-stakeholder).',
+    prose:
+      'Structure: favor connected narrative prose — this rep learns from flow, so avoid choppy fragment lists.',
+    mixed:
+      'Structure: mix formats freely — choose whichever of bullets, short paragraphs, or tables best fits each piece of content.',
+  };
+  if (STRUCTURE[rs.structure]) lines.push(`- ${STRUCTURE[rs.structure]}`);
+
+  const DENSITY = {
+    concise:
+      'Density: keep it tight — lead with the essentials, cut throat-clearing, and prefer an output a rep can absorb at a glance.',
+    balanced: 'Density: balanced — enough depth to be useful, without padding.',
+    thorough:
+      'Density: this rep wants full depth — do not truncate nuance or context to save space; completeness over brevity.',
+  };
+  if (DENSITY[rs.density]) lines.push(`- ${DENSITY[rs.density]}`);
+
+  if (rs.summaryFirst) {
+    lines.push(
+      '- Open each output with a 1–2 line bottom-line summary (a TL;DR) before the detail, so the rep gets the gist in one glance.',
+    );
+  }
+  if (rs.useTables) {
+    lines.push(
+      '- Use tables, comparison grids, and set-apart callouts wherever they would make a list or a trade-off clearer than prose. (Outputs are written documents — "visual" here means structured layout, not charts.)',
+    );
+  }
+
+  const notes = String(rs.notes || '').trim();
+  if (notes) lines.push(`- The rep's own words on how they learn best: "${notes}"`);
+
+  if (!lines.length) return null;
+
+  return [
+    "HOW THIS REP LEARNS — lay every output out to match how this specific rep best takes in information. Parallax serves two audiences: the prospect (whose world the content describes) and the rep (who actually has to absorb these documents). This section is about the rep as a learner. Reading is only one way people learn, so honor the preferences below even when they cut against a wall of text.",
+    lines.join('\n'),
+    'These preferences govern HOW content is laid out, never WHAT it says. They never override an output\'s required sections, and a gap, caveat, assumption flag, or honesty note is never dropped, softened, or buried to fit a format. When a preferred format and a required element conflict, keep the element and render it in the rep\'s preferred style.',
+  ].join('\n\n');
+}
+
 /** A "Label: value" line, or nothing if the value is empty. */
 function line(label, value) {
   return has(value) ? `${label}: ${value}` : null;

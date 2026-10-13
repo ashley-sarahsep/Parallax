@@ -15,6 +15,7 @@ import { TextInput } from '../components/common/inputs';
 import RepeatableSection from '../components/product/RepeatableSection';
 import DocumentImport from '../components/product/DocumentImport';
 import ToneGuide from '../components/product/ToneGuide';
+import LearningStyle from '../components/product/LearningStyle';
 import SalesFrameworks from '../components/product/SalesFrameworks';
 
 const TONES = [
@@ -128,6 +129,15 @@ const EMPTY_FORM = {
   name: '',
   tone: 'professional',
   toneGuide: { instructions: '', samples: [] },
+  // How the rep learns best (the seller-as-learner side). Unset = no
+  // preference, so the prompt is unchanged until the rep opts in.
+  learningStyle: {
+    structure: '',
+    density: '',
+    summaryFirst: false,
+    useTables: false,
+    notes: '',
+  },
   frameworks: { qualification: '', discovery: '', messaging: '' },
   valueProps: [],
   features: [],
@@ -278,6 +288,14 @@ export default function ProductSetup() {
       {form.tone === 'my-tone' && (
         <ToneGuide value={form.toneGuide} onChange={(toneGuide) => update({ toneGuide })} />
       )}
+
+      {/* How you learn — the seller-as-learner side of the audience */}
+      <div className="mt-4">
+        <LearningStyle
+          value={form.learningStyle}
+          onChange={(learningStyle) => update({ learningStyle })}
+        />
+      </div>
 
       {/* Sales frameworks — how the team sells (spec §4.7) */}
       <div className="mt-4">
