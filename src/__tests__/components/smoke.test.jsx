@@ -48,10 +48,13 @@ describe('screen smoke tests', () => {
     expect(screen.getByText(/CSV, TSV, or XLSX/i)).toBeInTheDocument();
   });
 
-  it('settings page renders the API key section', async () => {
+  it('settings page renders the provider + key section', async () => {
     renderApp('/settings');
     expect(await screen.findByRole('heading', { name: 'Settings', level: 1 })).toBeInTheDocument();
-    expect(screen.getByText('Claude API key')).toBeInTheDocument();
+    expect(screen.getByText('AI provider')).toBeInTheDocument();
+    // Provider picker offers the cheaper alternatives, not just Anthropic.
+    expect(screen.getByRole('option', { name: /DeepSeek/ })).toBeInTheDocument();
+    expect(screen.getByRole('option', { name: /Kimi/ })).toBeInTheDocument();
   });
 
   it('an unknown route shows a useful not-found message', async () => {

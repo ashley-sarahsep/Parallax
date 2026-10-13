@@ -6,7 +6,7 @@
  * blocking on all three (spec Flow 3). Nothing here writes to storage; the rep
  * reviews and accepts findings in the UI before any of it is kept.
  */
-import { getClient, MODEL, extractJson } from './ai';
+import { getClient, extractJson } from './ai';
 import { RESEARCH_TYPES, buildResearchPrompt } from '../prompts/research';
 
 // The web-search tool variant with dynamic filtering (current Sonnet). Kept as
@@ -24,9 +24,9 @@ export function applicableResearchTasks(prospect) {
 }
 
 /** Run one research task and return its parsed findings (may be empty). */
-async function runOneTask(client, task, prospect) {
+async function runOneTask(client, model, task, prospect) {
   const response = await client.messages.create({
-    model: MODEL,
+    model,
     max_tokens: 4000,
     tools: [WEB_SEARCH_TOOL],
     messages: [{ role: 'user', content: buildResearchPrompt(task.type, prospect) }],
@@ -54,13 +54,20 @@ async function runOneTask(client, task, prospect) {
  * }} handlers
  */
 export async function runResearch(prospect, { onFinding, onTaskDone, onTaskError } = {}) {
-  const client = getClient();
+  const { client, family, model } = getClient();
+  // Research needs the server-side web_search tool, which is Anthropic-only.
+  // The UI gates this, but guard here too so the failure is honest, not cryptic.
+  if (family !== 'anthropic') {
+    throw new Error(
+      'Research enrichment needs a provider with built-in web search. Switch to Anthropic in Settings, or add findings by hand.',
+    );
+  }
   const tasks = applicableResearchTasks(prospect);
 
   await Promise.allSettled(
     tasks.map(async (task) => {
       try {
-        const findings = await runOneTask(client, task, prospect);
+        const findings = await runOneTask(client, model, task, prospect);
         for (const finding of findings) {
           onFinding?.({
             id: crypto.randomUUID(),

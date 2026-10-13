@@ -158,7 +158,7 @@ export default function OutputWorkspace({
       {/* Gates */}
       {!keyed && (
         <p className="mb-4 rounded-md bg-accent-soft px-3 py-2 text-sm text-accent-strong">
-          Add your Claude API key in Settings to generate.
+          Add your API key in Settings to generate.
         </p>
       )}
       {disabledReason && (

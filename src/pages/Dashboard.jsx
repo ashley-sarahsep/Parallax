@@ -88,7 +88,7 @@ export default function Dashboard() {
           {needsApiKey && (
             <div className="flex items-center justify-between rounded-md border border-border bg-accent-soft px-4 py-3 text-sm">
               <span className="text-text-primary">
-                Add your Claude API key to start generating.
+                Add your API key to start generating.
               </span>
               <Link to="/settings" className="font-medium text-accent-strong">
                 Go to Settings →

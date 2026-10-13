@@ -10,7 +10,8 @@
 import { useMemo, useState } from 'react';
 import Button from '../common/Button';
 import FindingCard from './FindingCard';
-import { hasApiKey } from '../../services/ai';
+import { hasApiKey, providerSupportsResearch, getProviderId } from '../../services/ai';
+import { getProvider } from '../../lib/providers';
 import { runResearch, applicableResearchTasks } from '../../services/research';
 import { RESEARCH_TYPES } from '../../prompts/research';
 
@@ -24,6 +25,8 @@ export default function ResearchPanel({ prospect, onSave }) {
   const [hasRun, setHasRun] = useState(false);
 
   const keyed = hasApiKey();
+  const canResearch = keyed && providerSupportsResearch();
+  const providerLabel = getProvider(getProviderId()).label;
   const tasks = useMemo(() => applicableResearchTasks(prospect), [prospect]);
   const acceptedList = useMemo(
     () => Object.values(prospect.researchAccepted || {}),
@@ -83,7 +86,7 @@ export default function ResearchPanel({ prospect, onSave }) {
         <Button
           intent="secondary"
           onClick={start}
-          disabled={!keyed || running || tasks.length === 0}
+          disabled={!canResearch || running || tasks.length === 0}
         >
           {running ? 'Researching…' : hasRun ? 'Research again' : 'Research'}
         </Button>
@@ -91,11 +94,20 @@ export default function ResearchPanel({ prospect, onSave }) {
 
       {!keyed && (
         <p className="mt-3 rounded-md bg-accent-soft px-3 py-2 text-sm text-accent-strong">
-          Add your Claude API key in Settings to run research.
+          Add your API key in Settings to run research.
         </p>
       )}
 
-      {keyed && tasks.length === 0 && (
+      {keyed && !providerSupportsResearch() && (
+        <p className="mt-3 rounded-md bg-warning-soft px-3 py-2 text-sm text-warning">
+          {providerLabel} has no built-in web search, so automatic research is
+          off. Switch to Anthropic in Settings to enrich prospects — or add
+          findings by hand below. Everything else (briefs, talking points,
+          scripts) still works on {providerLabel}.
+        </p>
+      )}
+
+      {canResearch && tasks.length === 0 && (
         <p className="mt-3 text-sm text-text-muted">
           Add an industry (and a company name) to research this prospect.
         </p>

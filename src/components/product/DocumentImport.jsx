@@ -82,7 +82,7 @@ export default function DocumentImport({ onMerge }) {
 
       {!keyed && (
         <p className="mt-3 rounded-md bg-accent-soft px-3 py-2 text-sm text-accent-strong">
-          Add your Claude API key in Settings to use document import.
+          Add your API key in Settings to use document import.
         </p>
       )}
 

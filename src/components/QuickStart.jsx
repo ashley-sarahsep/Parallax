@@ -24,7 +24,7 @@ export default function QuickStart() {
 
   const keyed = hasApiKey();
   const steps = [
-    { done: keyed, title: 'Add your Claude API key', helper: "Stored only in your browser — it powers all the AI. About 30 seconds.", action: ['Open Settings', '/settings'] },
+    { done: keyed, title: 'Add your API key', helper: "Stored only in your browser — it powers all the AI. About 30 seconds.", action: ['Open Settings', '/settings'] },
     { done: products.length > 0, title: 'Set up your product', helper: 'Upload your value sheet or deck and review what Parallax pulls out.', action: ['Product setup', '/product'] },
     { done: prospects.length > 0, title: 'Add your first prospect', helper: 'Import a CSV, or add one by hand and paste your call notes.', action: ['Add a prospect', '/prospect/new'] },
     { done: false, title: 'Generate your first brief', helper: 'Open a prospect and generate the brief, talking points, and the rest.', action: prospects.length > 0 ? ['Go to your prospects', '/'] : null },

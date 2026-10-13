@@ -30,6 +30,12 @@ export default {
           soft: 'var(--accent-soft)',
           strong: 'var(--accent-strong)',
         },
+        // Dusk — warnings & gentle cautions only (never decorative).
+        warning: {
+          DEFAULT: 'var(--warning)',
+          soft: 'var(--warning-soft)',
+          border: 'var(--warning-border)',
+        },
       },
       fontFamily: {
         // Body font for all UI chrome; reading font for generated narrative.
