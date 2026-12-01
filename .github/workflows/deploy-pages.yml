@@ -1,0 +1,58 @@
+# Deploys Parallax to GitHub Pages as a shareable, keyless DEMO.
+#
+# The build is baked with VITE_DEMO=1, so the hosted site seeds the demo
+# workspace on load — anyone with the link can click through it with no API key
+# and no sign-up. VITE_BASE points assets + the router at the project sub-path
+# (https://<owner>.github.io/Envision/). Local dev and Vercel are unaffected
+# (they build with neither var).
+#
+# One-time setup: repo Settings → Pages → Source → "GitHub Actions".
+# After that, every push to `demo` (or a manual run) republishes the link.
+name: Deploy demo to GitHub Pages
+
+on:
+  push:
+    branches: [demo]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+# Let a running deploy finish; queue the newest, don't pile up.
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+      - run: npm ci
+      - name: Build (demo, sub-path)
+        run: npm run build
+        env:
+          VITE_BASE: /Envision/
+          VITE_DEMO: '1'
+      # SPA fallback: Pages serves 404.html for unknown paths, so a deep-link
+      # refresh still boots the app and the router takes over.
+      - run: cp dist/index.html dist/404.html
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
