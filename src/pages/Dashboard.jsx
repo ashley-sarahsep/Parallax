@@ -71,8 +71,8 @@ export default function Dashboard() {
   const rows = featured ? visible.filter((p) => p.id !== featured.id) : visible;
 
   return (
-    <div className="mx-auto max-w-4xl px-12 py-10">
-      <header className="mb-8 flex items-end justify-between gap-4">
+    <div className="mx-auto max-w-4xl px-5 py-8 sm:px-8 sm:py-10 lg:px-12">
+      <header className="mb-8 flex flex-wrap items-center justify-between gap-3">
         <h1 className="font-body text-2xl font-bold tracking-tight">Prospects</h1>
         <div className="flex items-center gap-2">
           <Button intent="secondary" onClick={() => navigate('/prospect/import')}>
@@ -118,11 +118,11 @@ export default function Dashboard() {
           </p>
           <Link
             to={`/prospect/${featured.id}`}
-            className="grid grid-cols-[1fr_auto] items-start gap-6 rounded-lg border border-border bg-surface-card px-8 py-7 transition-colors hover:border-border-strong"
+            className="grid grid-cols-1 gap-3 rounded-lg border border-border bg-surface-card px-5 py-5 transition-colors hover:border-border-strong sm:grid-cols-[1fr_auto] sm:items-start sm:gap-6 sm:px-8 sm:py-7"
           >
             <div className="min-w-0">
-              <div className="flex items-center gap-3">
-                <h2 className="font-body text-xl font-bold text-text-primary">
+              <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
+                <h2 className="font-body text-lg font-bold text-text-primary sm:text-xl">
                   {featured.companyName || 'Untitled prospect'}
                 </h2>
                 <StageBadge stage={featured.pipelineStage} />
@@ -131,7 +131,7 @@ export default function Dashboard() {
                 {summaryLine(featured)}
               </p>
             </div>
-            <div className="shrink-0 text-right">
+            <div className="shrink-0 sm:text-right">
               <p className="text-xs text-text-muted">Urgency</p>
               <p className="mt-0.5 text-lg font-semibold text-accent-strong">
                 {URGENCY_LABEL[featured.urgency] || 'Exploring'}
@@ -168,18 +168,24 @@ export default function Dashboard() {
             <li key={p.id}>
               <Link
                 to={`/prospect/${p.id}`}
-                className="grid grid-cols-[1fr_180px_140px_90px] items-center gap-4 border-b border-border py-3.5 transition-colors hover:bg-surface-card"
+                className="grid grid-cols-[1fr_auto] items-center gap-3 border-b border-border py-3.5 transition-colors hover:bg-surface-card sm:grid-cols-[1fr_180px_140px_90px] sm:gap-4"
               >
                 <span className="flex min-w-0 items-center gap-2.5">
                   <StageBadge stage={p.pipelineStage} variant="dot" />
-                  <span className="truncate font-medium text-text-primary">
-                    {p.companyName || 'Untitled prospect'}
+                  <span className="min-w-0">
+                    <span className="block truncate font-medium text-text-primary">
+                      {p.companyName || 'Untitled prospect'}
+                    </span>
+                    {/* Industry shows as a subline on mobile (its own column on desktop). */}
+                    <span className="block truncate text-xs text-text-muted sm:hidden">
+                      {[p.industry, p.companySize].filter(Boolean).join(' · ')}
+                    </span>
                   </span>
                 </span>
-                <span className="truncate text-sm text-text-secondary">
+                <span className="hidden truncate text-sm text-text-secondary sm:block">
                   {[p.industry, p.companySize].filter(Boolean).join(' · ')}
                 </span>
-                <span>
+                <span className="hidden sm:block">
                   <StageBadge stage={p.pipelineStage} />
                 </span>
                 <span className="text-right text-sm font-medium text-accent-strong">

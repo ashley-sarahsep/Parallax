@@ -22,70 +22,85 @@ function navClass({ isActive }) {
   }`;
 }
 
-export default function Sidebar() {
+export default function Sidebar({ open = false, onClose = () => {} }) {
   const { prospects, hydrated } = useApp();
 
   return (
-    <aside className="flex h-full w-[236px] shrink-0 flex-col border-r border-border bg-surface-bg">
-      {/* Wordmark */}
-      <div className="px-5 py-5">
-        <NavLink to="/" aria-label="Parallax — home">
-          <Wordmark className="text-lg" />
-        </NavLink>
-      </div>
+    <>
+      {/* Backdrop — only on mobile, only while the drawer is open. */}
+      {open && (
+        <div
+          className="fixed inset-0 z-30 bg-black/30 md:hidden"
+          onClick={onClose}
+          aria-hidden="true"
+        />
+      )}
 
-      {/* Primary nav */}
-      <nav className="px-3 space-y-1">
-        <NavLink to="/" end className={navClass}>
-          Dashboard
-        </NavLink>
-        <NavLink to="/welcome" className={navClass}>
-          Quick start
-        </NavLink>
-        <NavLink to="/product" className={navClass}>
-          Product setup
-        </NavLink>
-        <NavLink to="/prospect/new" className={navClass}>
-          New prospect
-        </NavLink>
-        <NavLink to="/prospect/import" className={navClass}>
-          Import prospects
-        </NavLink>
-      </nav>
-
-      {/* Prospect list */}
-      <div className="mt-6 flex-1 overflow-y-auto px-3">
-        <p className="px-3 pb-2 text-xs font-semibold uppercase tracking-wide text-text-muted">
-          Prospects
-        </p>
-        {hydrated && prospects.length === 0 && (
-          <p className="px-3 py-2 text-sm text-text-muted">None yet.</p>
-        )}
-        <div className="space-y-1">
-          {prospects.map((p) => (
-            <NavLink key={p.id} to={`/prospect/${p.id}`} className={navClass}>
-              <span className="flex items-center gap-2">
-                <StageBadge stage={p.pipelineStage} variant="dot" />
-                <span className="truncate">
-                  {p.companyName || 'Untitled prospect'}
-                </span>
-              </span>
-              {p.industry && (
-                <span className="block truncate pl-[18px] text-xs text-text-muted">
-                  {p.industry}
-                </span>
-              )}
-            </NavLink>
-          ))}
+      <aside
+        className={`fixed inset-y-0 left-0 z-40 flex w-[236px] max-w-[82vw] shrink-0 flex-col border-r border-border bg-surface-bg transition-transform duration-200 ease-out md:static md:z-auto md:max-w-none md:translate-x-0 ${
+          open ? 'translate-x-0' : '-translate-x-full'
+        }`}
+      >
+        {/* Wordmark */}
+        <div className="px-5 py-5">
+          <NavLink to="/" aria-label="Parallax — home" onClick={onClose}>
+            <Wordmark className="text-lg" />
+          </NavLink>
         </div>
-      </div>
 
-      {/* Settings pinned to the bottom */}
-      <div className="border-t border-border px-3 py-3">
-        <NavLink to="/settings" className={navClass}>
-          Settings
-        </NavLink>
-      </div>
-    </aside>
+        {/* Primary nav */}
+        <nav className="px-3 space-y-1">
+          <NavLink to="/" end className={navClass} onClick={onClose}>
+            Dashboard
+          </NavLink>
+          <NavLink to="/welcome" className={navClass} onClick={onClose}>
+            Quick start
+          </NavLink>
+          <NavLink to="/product" className={navClass} onClick={onClose}>
+            Product setup
+          </NavLink>
+          <NavLink to="/prospect/new" className={navClass} onClick={onClose}>
+            New prospect
+          </NavLink>
+          <NavLink to="/prospect/import" className={navClass} onClick={onClose}>
+            Import prospects
+          </NavLink>
+        </nav>
+
+        {/* Prospect list */}
+        <div className="mt-6 flex-1 overflow-y-auto px-3">
+          <p className="px-3 pb-2 text-xs font-semibold uppercase tracking-wide text-text-muted">
+            Prospects
+          </p>
+          {hydrated && prospects.length === 0 && (
+            <p className="px-3 py-2 text-sm text-text-muted">None yet.</p>
+          )}
+          <div className="space-y-1">
+            {prospects.map((p) => (
+              <NavLink key={p.id} to={`/prospect/${p.id}`} className={navClass} onClick={onClose}>
+                <span className="flex items-center gap-2">
+                  <StageBadge stage={p.pipelineStage} variant="dot" />
+                  <span className="truncate">
+                    {p.companyName || 'Untitled prospect'}
+                  </span>
+                </span>
+                {p.industry && (
+                  <span className="block truncate pl-[18px] text-xs text-text-muted">
+                    {p.industry}
+                  </span>
+                )}
+              </NavLink>
+            ))}
+          </div>
+        </div>
+
+        {/* Settings pinned to the bottom */}
+        <div className="border-t border-border px-3 py-3">
+          <NavLink to="/settings" className={navClass} onClick={onClose}>
+            Settings
+          </NavLink>
+        </div>
+      </aside>
+    </>
   );
 }

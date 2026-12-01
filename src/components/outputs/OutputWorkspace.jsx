@@ -272,7 +272,7 @@ export default function OutputWorkspace({
 
       {/* Settled version — reading view or editor */}
       {!streaming && !replaying && current && (
-        <article className="rounded-lg border border-border bg-surface-card px-10 py-9">
+        <article className="rounded-lg border border-border bg-surface-card px-5 py-6 sm:px-10 sm:py-9">
           {/* Editorial masthead — eyebrow, serif title, a short offset accent
               rule (echoing the "shift" concept), then a meta line. */}
           {!editing && (

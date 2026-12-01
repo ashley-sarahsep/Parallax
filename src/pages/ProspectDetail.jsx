@@ -50,7 +50,7 @@ export default function ProspectDetail() {
   const subtitle = [prospect.industry, prospect.contactRole].filter(Boolean).join(' · ');
 
   return (
-    <div className="mx-auto max-w-3xl px-8 py-10">
+    <div className="mx-auto max-w-3xl px-5 py-8 sm:px-8 sm:py-10">
       {/* Header */}
       <header className="mb-6">
         <div className="flex items-start justify-between gap-4">
