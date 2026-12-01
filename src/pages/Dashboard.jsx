@@ -13,6 +13,7 @@ import { PIPELINE_STAGES, stageLabel, URGENCY } from '../lib/prospectOptions';
 import Button from '../components/common/Button';
 import StageBadge from '../components/prospect/StageBadge';
 import QuickStart from '../components/QuickStart';
+import DemoIntro from '../components/DemoIntro';
 
 const URGENCY_LABEL = Object.fromEntries(URGENCY);
 const URGENCY_RANK = { urgent: 0, deciding: 1, evaluating: 2, exploring: 3 };
@@ -72,6 +73,9 @@ export default function Dashboard() {
 
   return (
     <div className="mx-auto max-w-4xl px-5 py-8 sm:px-8 sm:py-10 lg:px-12">
+      {/* One-time welcome in the demo. */}
+      <DemoIntro />
+
       <header className="mb-8 flex flex-wrap items-center justify-between gap-3">
         <h1 className="font-body text-2xl font-bold tracking-tight">Prospects</h1>
         <div className="flex items-center gap-2">

@@ -46,6 +46,25 @@ function splitSections(enhancedHtml) {
   };
 }
 
+/**
+ * "Lead with the bottom line": when the rep prefers a summary-first layout, lift
+ * a leading "Bottom line:" paragraph out of the first section and pin it to the
+ * top as a TL;DR band. Honest — it only moves content that's already there, and
+ * returns null when there's no such paragraph (so non-brief outputs are left
+ * alone).
+ */
+function liftBottomLine(sectionHtml) {
+  if (typeof window === 'undefined' || typeof window.DOMParser === 'undefined') return null;
+  const doc = new DOMParser().parseFromString(`<body>${sectionHtml}</body>`, 'text/html');
+  const lead = Array.from(doc.body.children).find(
+    (el) => el.tagName === 'P' && /^\s*bottom line\b/i.test(el.textContent || ''),
+  );
+  if (!lead) return null;
+  const leadHtml = lead.outerHTML;
+  lead.remove();
+  return { lead: leadHtml, rest: doc.body.innerHTML.trim() };
+}
+
 const isAtAGlance = (title) => /at a glance|snapshot|bottom line|tl;?dr/i.test(title);
 
 function Section({ section, open, onToggle, index }) {
@@ -76,8 +95,22 @@ function Section({ section, open, onToggle, index }) {
   );
 }
 
-export default function OutputReader({ html, density }) {
-  const { intro, sections } = useMemo(() => splitSections(enhanceOutputHtml(html)), [html]);
+export default function OutputReader({ html, density, summaryFirst = false }) {
+  const { tldr, sections } = useMemo(() => {
+    const parsed = splitSections(enhanceOutputHtml(html));
+    let lead = parsed.intro;
+    let secs = parsed.sections;
+    // Summary-first: pin a "Bottom line:" paragraph to the top (only if there
+    // isn't already a pre-heading intro to pin).
+    if (summaryFirst && !lead && secs.length) {
+      const lifted = liftBottomLine(secs[0].html);
+      if (lifted) {
+        lead = lifted.lead;
+        secs = [{ ...secs[0], html: lifted.rest }, ...secs.slice(1)];
+      }
+    }
+    return { tldr: lead, sections: secs };
+  }, [html, summaryFirst]);
 
   // Density drives the default: concise readers get everything but the first
   // (and any at-a-glance) section collapsed; everyone else gets it all open.
@@ -121,8 +154,8 @@ export default function OutputReader({ html, density }) {
 
   return (
     <div className="prose-reading max-w-none output-reader">
-      {intro && (
-        <div className="reader-tldr" dangerouslySetInnerHTML={{ __html: intro }} />
+      {tldr && (
+        <div className="reader-tldr" dangerouslySetInnerHTML={{ __html: tldr }} />
       )}
 
       <div className="reader-toolbar">

@@ -297,7 +297,11 @@ export default function OutputWorkspace({
           {editing ? (
             <Editor key={`${current.id}:edit`} content={displayHtml} editable onChange={setDraftHtml} />
           ) : (
-            <OutputReader html={displayHtml} density={product?.learningStyle?.density} />
+            <OutputReader
+              html={displayHtml}
+              density={product?.learningStyle?.density}
+              summaryFirst={product?.learningStyle?.summaryFirst}
+            />
           )}
           {!editing && (
             <p className="mt-6 border-t border-border pt-3 text-xs text-text-muted">
