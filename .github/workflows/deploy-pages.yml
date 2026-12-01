@@ -35,6 +35,12 @@ jobs:
           node-version: 20
           cache: npm
       - run: npm ci
+      # Enable Pages-for-Actions from the workflow itself, so publishing works
+      # regardless of how the Settings → Pages source toggle was saved.
+      - name: Configure Pages
+        uses: actions/configure-pages@v5
+        with:
+          enablement: true
       - name: Build (demo, sub-path)
         run: npm run build
         env:
