@@ -6,13 +6,15 @@
 # (https://<owner>.github.io/Envision/). Local dev and Vercel are unaffected
 # (they build with neither var).
 #
-# One-time setup: repo Settings → Pages → Source → "GitHub Actions".
-# After that, every push to `demo` (or a manual run) republishes the link.
+# Setup: repo Settings → Pages → Source → "GitHub Actions" (done).
+# Deploys from `main` — GitHub's managed `github-pages` environment only allows
+# deployments from the default branch, so `main` is the deploy branch. Push the
+# app to `main` (fast-forward from acceptance) to republish the link.
 name: Deploy demo to GitHub Pages
 
 on:
   push:
-    branches: [demo]
+    branches: [main]
   workflow_dispatch:
 
 permissions:
