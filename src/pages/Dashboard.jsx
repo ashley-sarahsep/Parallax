@@ -8,6 +8,7 @@ import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { useApp } from '../context/AppContext';
 import { hasApiKey } from '../services/ai';
+import { isDemoMode } from '../demo/seed';
 import { PIPELINE_STAGES, stageLabel, URGENCY } from '../lib/prospectOptions';
 import Button from '../components/common/Button';
 import StageBadge from '../components/prospect/StageBadge';
@@ -51,7 +52,8 @@ export default function Dashboard() {
     );
   }
 
-  const needsApiKey = !hasApiKey();
+  // In the keyless demo, don't nag for an API key — outputs are pre-populated.
+  const needsApiKey = !hasApiKey() && !isDemoMode();
   const needsProduct = products.length === 0;
 
   const stageCounts = prospects.reduce((acc, p) => {

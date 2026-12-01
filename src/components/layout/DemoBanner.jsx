@@ -18,7 +18,7 @@ export default function DemoBanner() {
   return (
     <div className="flex items-center justify-center gap-3 border-b border-border bg-accent-soft px-4 py-2 text-xs text-text-secondary">
       <span>
-        <strong className="text-accent-strong">Demo</strong> — a sample ClearSpend
+        <strong className="text-accent-strong">Demo</strong> — a sample Tracklight
         workspace. Explore freely; changes stay in your browser only.
       </span>
       <button

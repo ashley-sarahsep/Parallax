@@ -13,7 +13,7 @@
  * user prompt via buildUserPrompt. `extra` carries cross-output context (e.g. the
  * prospect brief, for outputs that should stay consistent with it).
  */
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import Button from '../common/Button';
 import Editor from '../editor/Editor';
 import OutputReader from './OutputReader';
@@ -22,6 +22,7 @@ import { buildSystemPrompt } from '../../prompts/system';
 import { mdToHtml } from '../../lib/markdown';
 import { htmlToText } from '../../lib/html';
 import { hasApiKey } from '../../services/ai';
+import { isDemoMode } from '../../demo/seed';
 import { useGenerate } from '../../hooks/useGenerate';
 import { useOutputs } from '../../hooks/useOutputs';
 
@@ -62,7 +63,63 @@ export default function OutputWorkspace({
   );
   const displayHtml = current ? (current.isEdited ? current.editedContent : current.content) : '';
 
+  // Demo-mode "generating…" reveal: the first time a seeded output is opened,
+  // replay its Markdown as a simulated stream so the demo behaves like the real
+  // product. Plays once per output per browser session (sessionStorage), never
+  // for a real user (gated on demo mode + a seeded demoMarkdown).
+  const [replayText, setReplayText] = useState(null); // string while replaying, else null
+  const replayTimer = useRef(null);
+
+  useEffect(() => {
+    if (replayTimer.current) {
+      clearInterval(replayTimer.current);
+      replayTimer.current = null;
+    }
+    setReplayText(null);
+
+    if (!isDemoMode() || !current || editing) return;
+    const md = current.inputSnapshot?.demoMarkdown;
+    if (!md) return;
+    const key = `parallax-demo-revealed:${current.id}`;
+    try {
+      if (sessionStorage.getItem(key)) return;
+    } catch {
+      /* private mode — just replay */
+    }
+
+    const DURATION = 1500;
+    const TICK = 32;
+    const chunk = Math.max(1, Math.ceil(md.length / (DURATION / TICK)));
+    let i = 0;
+    setReplayText('');
+    replayTimer.current = setInterval(() => {
+      i += chunk;
+      if (i >= md.length) {
+        clearInterval(replayTimer.current);
+        replayTimer.current = null;
+        setReplayText(null);
+        try {
+          sessionStorage.setItem(key, '1');
+        } catch {
+          /* ignore */
+        }
+      } else {
+        setReplayText(md.slice(0, i));
+      }
+    }, TICK);
+
+    return () => {
+      if (replayTimer.current) {
+        clearInterval(replayTimer.current);
+        replayTimer.current = null;
+      }
+    };
+  }, [current, editing]);
+
+  const replaying = replayText !== null;
+
   const keyed = hasApiKey();
+  const demo = isDemoMode();
   const canGenerate = keyed && !streaming && !disabledReason;
 
   async function handleGenerate() {
@@ -125,7 +182,7 @@ export default function OutputWorkspace({
         </div>
 
         <div className="flex items-center gap-2">
-          {current && !streaming && !editing && (
+          {current && !streaming && !replaying && !editing && (
             <>
               <Button
                 intent="ghost"
@@ -137,9 +194,12 @@ export default function OutputWorkspace({
               <Button intent="ghost" size="sm" onClick={startEdit}>
                 Edit
               </Button>
-              <Button intent="secondary" size="sm" onClick={handleGenerate} disabled={!canGenerate}>
-                Regenerate
-              </Button>
+              {/* Regenerate needs a key — hidden in the keyless demo. */}
+              {!demo && (
+                <Button intent="secondary" size="sm" onClick={handleGenerate} disabled={!canGenerate}>
+                  Regenerate
+                </Button>
+              )}
             </>
           )}
           {editing && (
@@ -155,8 +215,8 @@ export default function OutputWorkspace({
         </div>
       </div>
 
-      {/* Gates */}
-      {!keyed && (
+      {/* Gates — hidden in the demo, where outputs are pre-populated. */}
+      {!keyed && !demo && (
         <p className="mb-4 rounded-md bg-accent-soft px-3 py-2 text-sm text-accent-strong">
           Add your API key in Settings to generate.
         </p>
@@ -167,12 +227,21 @@ export default function OutputWorkspace({
         </p>
       )}
 
-      {/* Streaming — progressive reading view */}
+      {/* Streaming — progressive reading view (real generation) */}
       {streaming && (
         <article className="rounded-lg border border-border bg-surface-card p-8">
           <div className="prose-reading" dangerouslySetInnerHTML={{ __html: mdToHtml(text) }} />
           <span className="mt-2 inline-block h-4 w-2 animate-pulse bg-accent align-middle" aria-hidden />
           <p className="mt-4 text-xs text-text-muted">Generating — the editor unlocks when it's done.</p>
+        </article>
+      )}
+
+      {/* Demo reveal — simulated "generating…" of a pre-written output */}
+      {!streaming && replaying && (
+        <article className="rounded-lg border border-border bg-surface-card p-8">
+          <div className="prose-reading" dangerouslySetInnerHTML={{ __html: mdToHtml(replayText) }} />
+          <span className="mt-2 inline-block h-4 w-2 animate-pulse bg-accent align-middle" aria-hidden />
+          <p className="mt-4 text-xs text-text-muted">Generating…</p>
         </article>
       )}
 
@@ -202,7 +271,7 @@ export default function OutputWorkspace({
       )}
 
       {/* Settled version — reading view or editor */}
-      {!streaming && current && (
+      {!streaming && !replaying && current && (
         <article className="rounded-lg border border-border bg-surface-card px-10 py-9">
           {/* Editorial masthead — eyebrow, serif title, a short offset accent
               rule (echoing the "shift" concept), then a meta line. */}

@@ -1,5 +1,5 @@
 /**
- * Demo seeding — loads a fully populated ClearSpend workspace into IndexedDB so
+ * Demo seeding — loads a fully populated Tracklight workspace into IndexedDB so
  * a shared link shows Parallax alive with no setup and no API key.
  *
  * Because Parallax is client-only (IndexedDB, no backend), we can't pre-fill a
@@ -52,7 +52,10 @@ async function writeSeed() {
         content: mdToHtml(md),
         editedContent: '',
         isEdited: false,
-        inputSnapshot: { seeded: true },
+        // Keep the raw Markdown so the reading view can replay a simulated
+        // "generating…" reveal the first time each output is opened in demo
+        // mode — so it feels like the real product, not a static page.
+        inputSnapshot: { seeded: true, demoMarkdown: md },
       });
     }
   }
