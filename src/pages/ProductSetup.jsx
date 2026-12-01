@@ -14,6 +14,7 @@ import Button from '../components/common/Button';
 import { TextInput } from '../components/common/inputs';
 import RepeatableSection from '../components/product/RepeatableSection';
 import DocumentImport from '../components/product/DocumentImport';
+import { isDemoMode } from '../demo/seed';
 import ToneGuide from '../components/product/ToneGuide';
 import LearningStyle from '../components/product/LearningStyle';
 import SalesFrameworks from '../components/product/SalesFrameworks';
@@ -246,6 +247,18 @@ export default function ProductSetup() {
           {dirty && <span className="text-xs text-text-muted">Unsaved changes</span>}
         </div>
       </header>
+
+      {/* Demo-only: set expectations about what these settings do without a key. */}
+      {isDemoMode() && (
+        <div className="mb-6 rounded-md border border-border bg-accent-soft px-4 py-3 text-sm leading-relaxed text-text-primary">
+          <span className="font-semibold text-accent-strong">You're in the demo.</span>{' '}
+          The prospect outputs here are pre-generated samples. Your <strong>tone</strong>,{' '}
+          <strong>how you learn</strong>, and <strong>framework</strong> choices shape every
+          output when you run Parallax with your own API key. You can feel one of them right
+          now: set <strong>How you learn → how much detail</strong> to <em>Just the essentials</em>,
+          then open a prospect's brief — the sample reading view reflows to match.
+        </div>
+      )}
 
       {/* Document import shortcut */}
       <DocumentImport onMerge={mergeExtracted} />
