@@ -7,7 +7,7 @@ import './index.css';
 
 // Serve correctly from a sub-path (GitHub Pages project sites live at
 // /<repo>/). Vite's BASE_URL is '/' on Vercel and locally, so the basename is
-// empty there and nothing changes; it's '/Envision/' only in the Pages build.
+// empty there and nothing changes; it's '/Parallax/' only in the Pages build.
 const basename = import.meta.env.BASE_URL.replace(/\/$/, '') || undefined;
 
 createRoot(document.getElementById('root')).render(

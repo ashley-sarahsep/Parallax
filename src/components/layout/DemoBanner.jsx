@@ -13,7 +13,7 @@ export default function DemoBanner() {
     setResetting(true);
     await resetDemo();
     // Reload into the freshly seeded workspace. Use the app's base path
-    // (import.meta.env.BASE_URL) — '/' locally and on Vercel, '/Envision/' on
+    // (import.meta.env.BASE_URL) — '/' locally and on Vercel, '/Parallax/' on
     // GitHub Pages — so this doesn't 404 at the server root under a sub-path.
     window.location.href = import.meta.env.BASE_URL;
   }

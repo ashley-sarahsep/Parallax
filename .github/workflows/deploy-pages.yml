@@ -3,7 +3,7 @@
 # The build is baked with VITE_DEMO=1, so the hosted site seeds the demo
 # workspace on load — anyone with the link can click through it with no API key
 # and no sign-up. VITE_BASE points assets + the router at the project sub-path
-# (https://<owner>.github.io/Envision/). Local dev and Vercel are unaffected
+# (https://<owner>.github.io/Parallax/). Local dev and Vercel are unaffected
 # (they build with neither var).
 #
 # Setup: repo Settings → Pages → Source → "GitHub Actions" (done).
@@ -46,7 +46,7 @@ jobs:
       - name: Build (demo, sub-path)
         run: npm run build
         env:
-          VITE_BASE: /Envision/
+          VITE_BASE: /Parallax/
           VITE_DEMO: '1'
       # SPA fallback: Pages serves 404.html for unknown paths, so a deep-link
       # refresh still boots the app and the router takes over.
