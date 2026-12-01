@@ -17,6 +17,7 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import Button from '../common/Button';
 import Editor from '../editor/Editor';
 import OutputReader from './OutputReader';
+import OutputProvenance from './OutputProvenance';
 import EmptyState from '../common/EmptyState';
 import { buildSystemPrompt } from '../../prompts/system';
 import { mdToHtml } from '../../lib/markdown';
@@ -291,6 +292,8 @@ export default function OutputWorkspace({
               </p>
             </header>
           )}
+          {/* Demo-only: the "Generated with" debrief — what shaped this sample. */}
+          {!editing && <OutputProvenance prospect={prospect} />}
           {editing ? (
             <Editor key={`${current.id}:edit`} content={displayHtml} editable onChange={setDraftHtml} />
           ) : (
